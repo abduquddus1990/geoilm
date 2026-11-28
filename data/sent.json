@@ -1,9 +1,4 @@
 {
- "2026-11-15": [
-  "globus",
-  "poytaxt",
-  "viloyat"
- ],
  "2026-11-16": [
   "davlat",
   "globus_poytaxt",
@@ -68,5 +63,8 @@
   "davlat",
   "globus_poytaxt",
   "viloyat"
+ ],
+ "2026-11-29": [
+  "globus"
  ]
 }
