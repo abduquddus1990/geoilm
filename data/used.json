@@ -12,7 +12,7 @@
  "futbolchi:suarez": "2026-11-04",
  "futbolchi:kane": "2026-11-04",
  "futbolchi:pogba": "2026-11-04",
- "futbolchi:lampard": "2026-11-04",
+ "futbolchi:lampard": "2026-11-28",
  "futbolchi:rivaldo": "2026-11-04",
  "futbolchi:pirlo": "2026-11-21",
  "poytaxt:818": "2026-11-26",
@@ -62,7 +62,7 @@
  "788": "2026-11-20",
  "024": "2026-11-20",
  "508": "2026-11-15",
- "futbolchi:wd_Q46896": "2026-11-06",
+ "futbolchi:wd_Q46896": "2026-11-28",
  "futbolchi:wd_Q68060": "2026-11-06",
  "futbolchi:lewandowski": "2026-11-06",
  "futbolchi:wd_Q1255625": "2026-11-06",
@@ -188,7 +188,7 @@
  "futbolchi:wd_Q151269": "2026-11-11",
  "futbolchi:mahrez": "2026-11-11",
  "futbolchi:wd_Q83006": "2026-11-11",
- "futbolchi:wd_Q49704": "2026-11-11",
+ "futbolchi:wd_Q49704": "2026-11-28",
  "futbolchi:platini": "2026-11-11",
  "globus_poytaxt:032": "2026-11-25",
  "globus_poytaxt:504": "2026-11-23",
@@ -251,5 +251,8 @@
  "futbolchi:debruyne": "2026-11-26",
  "futbolchi:wd_Q48892": "2026-11-26",
  "futbolchi:wd_Q1911": "2026-11-26",
- "futbolchi:okocha": "2026-11-26"
+ "futbolchi:okocha": "2026-11-26",
+ "futbolchi:maradona": "2026-11-28",
+ "futbolchi:shevchenko": "2026-11-28",
+ "futbolchi:wd_Q107674650": "2026-11-28"
 }
