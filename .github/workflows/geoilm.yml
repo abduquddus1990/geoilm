@@ -1,16 +1,10 @@
 ﻿name: GeoIlm quiz
 
+# JADVAL O'CHIRILGAN: kunlik videolarni endi noutbuk (local_auto.py) yasaydi. Faqat qo'lda ishga tushirish qoldi.
 # Toshkent vaqti = UTC + 5. Kuniga ANIQ 3 ta video: 06:20 davlat, 19:00 futbolchi, 21:00 poytaxt.
 # Har format uchun +1 soatlik zaxira jadval bor: GitHub asosiy ishni o'tkazib yuborsa, zaxira yuboradi;
 # asosiy ish bajarilgan bo'lsa (data/sent.json), zaxira hech narsa yubormaydi.
 on:
-  schedule:
-    - cron: "20 1 * * *"    # 06:20 Toshkent (1-slot)
-    - cron: "20 2 * * *"    #   zaxira
-    - cron: "0 14 * * *"    # 19:00 Toshkent (2-slot)
-    - cron: "0 15 * * *"    #   zaxira
-    - cron: "0 16 * * *"    # 21:00 Toshkent (3-slot)
-    - cron: "0 17 * * *"    #   zaxira
   workflow_dispatch:         # qo'lda ishga tushirish (har doim yuboradi)
     inputs:
       mode:
