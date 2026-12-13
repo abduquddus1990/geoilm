@@ -1,0 +1,471 @@
+{
+ "oson": [
+  {
+   "id": "messi10",
+   "name": "Lionel Messi",
+   "nat": "AR",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "10",
+    "c1": "#a50044",
+    "c2": "#004d98",
+    "nc": "#fcd116",
+    "ns": "#000000",
+    "stripes": true
+   },
+   "clubs": [
+    [
+     "ES",
+     "Barcelona",
+     "2008–2021"
+    ]
+   ]
+  },
+  {
+   "id": "cr7mu",
+   "name": "Krishtianu Ronaldu",
+   "nat": "PT",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "7",
+    "c1": "#da291c",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Manchester United",
+     "2003–2009"
+    ]
+   ]
+  },
+  {
+   "id": "beckham7",
+   "name": "Devid Bekxem",
+   "nat": "ENG",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "7",
+    "c1": "#da291c",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Manchester United",
+     "1997–2003"
+    ]
+   ]
+  },
+  {
+   "id": "gerrard8",
+   "name": "Stiven Jerrard",
+   "nat": "ENG",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "8",
+    "c1": "#c8102e",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Liverpool",
+     "2004–2015"
+    ]
+   ]
+  },
+  {
+   "id": "salah11",
+   "name": "Muhammad Salah",
+   "nat": "EG",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "11",
+    "c1": "#c8102e",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Liverpool",
+     "2017–"
+    ]
+   ]
+  },
+  {
+   "id": "maradona10",
+   "name": "Diyego Maradona",
+   "nat": "AR",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "10",
+    "c1": "#12a0d7",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "IT",
+     "Napoli",
+     "1984–1991"
+    ]
+   ]
+  }
+ ],
+ "o‘rtacha": [
+  {
+   "id": "henry14",
+   "name": "Tyerri Anri",
+   "nat": "FR",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "14",
+    "c1": "#ef0107",
+    "c2": "#ffffff",
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Arsenal",
+     "1999–2007"
+    ]
+   ]
+  },
+  {
+   "id": "maldini3",
+   "name": "Paolo Maldini",
+   "nat": "IT",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "3",
+    "c1": "#fb090b",
+    "c2": "#000000",
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": true
+   },
+   "clubs": [
+    [
+     "IT",
+     "Milan",
+     "1985–2009"
+    ]
+   ]
+  },
+  {
+   "id": "lampard8",
+   "name": "Frank Lempard",
+   "nat": "ENG",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "8",
+    "c1": "#034694",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Chelsea",
+     "2001–2014"
+    ]
+   ]
+  },
+  {
+   "id": "drogba11",
+   "name": "Didye Drogba",
+   "nat": "CI",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "11",
+    "c1": "#034694",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Chelsea",
+     "2004–2012"
+    ]
+   ]
+  },
+  {
+   "id": "raul7",
+   "name": "Raul Gonsales",
+   "nat": "ES",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "7",
+    "c1": "#ffffff",
+    "c2": null,
+    "nc": "#1b2a4a",
+    "ns": "#c9a227",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ES",
+     "Real Madrid",
+     "1996–2010"
+    ]
+   ]
+  },
+  {
+   "id": "ramos4",
+   "name": "Serxio Ramos",
+   "nat": "ES",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "4",
+    "c1": "#ffffff",
+    "c2": null,
+    "nc": "#1b2a4a",
+    "ns": "#c9a227",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ES",
+     "Real Madrid",
+     "2005–2021"
+    ]
+   ]
+  },
+  {
+   "id": "neymar10",
+   "name": "Neymar",
+   "nat": "BR",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "10",
+    "c1": "#004170",
+    "c2": "#da291c",
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2017–2023"
+    ]
+   ]
+  },
+  {
+   "id": "kdb17",
+   "name": "Kevin de Brüyne",
+   "nat": "BE",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "17",
+    "c1": "#6cabdd",
+    "c2": null,
+    "nc": "#1c2c5b",
+    "ns": "#ffffff",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Manchester City",
+     "2015–2025"
+    ]
+   ]
+  }
+ ],
+ "qiyin": [
+  {
+   "id": "totti10",
+   "name": "Franchesko Totti",
+   "nat": "IT",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "10",
+    "c1": "#8e1f2f",
+    "c2": null,
+    "nc": "#f0bc42",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "IT",
+     "Roma",
+     "1992–2017"
+    ]
+   ]
+  },
+  {
+   "id": "delpiero10",
+   "name": "Alessandro Del Pyero",
+   "nat": "IT",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "10",
+    "c1": "#ffffff",
+    "c2": "#000000",
+    "nc": "#e8c547",
+    "ns": "#000000",
+    "stripes": true
+   },
+   "clubs": [
+    [
+     "IT",
+     "Juventus",
+     "1995–2012"
+    ]
+   ]
+  },
+  {
+   "id": "kaka22",
+   "name": "Kaka",
+   "nat": "BR",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "22",
+    "c1": "#fb090b",
+    "c2": "#000000",
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": true
+   },
+   "clubs": [
+    [
+     "IT",
+     "Milan",
+     "2003–2009"
+    ]
+   ]
+  },
+  {
+   "id": "bergkamp10",
+   "name": "Denis Berkamp",
+   "nat": "NL",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "10",
+    "c1": "#ef0107",
+    "c2": "#ffffff",
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Arsenal",
+     "1995–2006"
+    ]
+   ]
+  },
+  {
+   "id": "suarez9",
+   "name": "Luis Suares",
+   "nat": "UY",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "9",
+    "c1": "#a50044",
+    "c2": "#004d98",
+    "nc": "#fcd116",
+    "ns": "#000000",
+    "stripes": true
+   },
+   "clubs": [
+    [
+     "ES",
+     "Barcelona",
+     "2014–2020"
+    ]
+   ]
+  },
+  {
+   "id": "muller25",
+   "name": "Tomas Myuller",
+   "nat": "DE",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "25",
+    "c1": "#dc052d",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "DE",
+     "Bayern München",
+     "2008–2025"
+    ]
+   ]
+  },
+  {
+   "id": "torres9",
+   "name": "Fernando Torres",
+   "nat": "ES",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "9",
+    "c1": "#c8102e",
+    "c2": null,
+    "nc": "#ffffff",
+    "ns": "#000000",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "ENG",
+     "Liverpool",
+     "2007–2011"
+    ]
+   ]
+  },
+  {
+   "id": "haaland9",
+   "name": "Erling Xoland",
+   "nat": "NO",
+   "q": "Bu raqamda kim o‘ynagan?",
+   "shirt": {
+    "num": "9",
+    "c1": "#fde100",
+    "c2": null,
+    "nc": "#000000",
+    "ns": "#fde100",
+    "stripes": false
+   },
+   "clubs": [
+    [
+     "DE",
+     "Borussia Dortmund",
+     "2020–2022"
+    ]
+   ]
+  }
+ ],
+ "_izoh": "Klub + yillar + futbolka raqami -> futbolchi."
+}

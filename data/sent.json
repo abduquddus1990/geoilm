@@ -1,12 +1,70 @@
 {
- "2026-11-05": [
-  "davlat",
+ "2026-11-27": [
   "futbolchi",
-  "poytaxt"
+  "globus_poytaxt",
+  "viloyat"
  ],
- "2026-11-06": [
+ "2026-11-28": [
   "futbolchi",
-  "hikoya",
-  "poytaxt"
+  "globus",
+  "globus_poytaxt"
+ ],
+ "2026-11-30": [
+  "globus",
+  "globus_poytaxt",
+  "viloyat"
+ ],
+ "2026-12-01": [
+  "futbolchi",
+  "globus_poytaxt",
+  "viloyat"
+ ],
+ "2026-12-02": [
+  "futbolchi",
+  "globus",
+  "globus_poytaxt"
+ ],
+ "2026-12-03": [
+  "futbolchi",
+  "globus",
+  "viloyat"
+ ],
+ "2026-12-06": [
+  "globus",
+  "globus_poytaxt",
+  "stadion"
+ ],
+ "2026-12-07": [
+  "globus",
+  "globus_poytaxt",
+  "terma"
+ ],
+ "2026-12-08": [
+  "globus",
+  "globus_poytaxt",
+  "kimkop"
+ ],
+ "2026-12-09": [
+  "globus",
+  "globus_poytaxt",
+  "raqam"
+ ],
+ "2026-12-10": [
+  "globus",
+  "globus_poytaxt",
+  "uzbek"
+ ],
+ "2026-12-11": [
+  "globus_poytaxt"
+ ],
+ "2026-12-12": [
+  "globus",
+  "globus_poytaxt",
+  "terma"
+ ],
+ "2026-12-13": [
+  "globus",
+  "globus_poytaxt",
+  "kimkop"
  ]
 }

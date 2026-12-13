@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- GeoIlm: realistik 3D globus viktorinasi (Three.js + sun'iy yo'ldosh suratlari).
+     globe.html bilan bir xil vaqt jadvali va API: render(t), DURATION, EVENTS, READY.
+     Har savol uchun item.plan (plan.mjs hisoblaydi): {c:[lon,lat], alt, patch:{file,b:[lon0,lon1,lat0,lat1]}|null} -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+2018-201F;}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+2018-201F;}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2) format('woff2');}
+html,body{margin:0;background:#02050c;overflow:hidden;width:1080px;height:1920px}
+canvas#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg#s{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<svg id="s" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="topfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02050c" stop-opacity=".75"/><stop offset="1" stop-color="#02050c" stop-opacity="0"/></linearGradient>
+  <linearGradient id="botfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02050c" stop-opacity="0"/><stop offset="1" stop-color="#02050c" stop-opacity=".8"/></linearGradient>
+</defs>
+<rect width="720" height="300" fill="url(#topfade)"/>
+<rect y="900" width="720" height="380" fill="url(#botfade)"/>
+<g id="mk"></g>
+<g id="ui"></g>
+</svg>
+<script src="node_modules/d3/dist/d3.min.js"></script>
+<script src="node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script src="node_modules/world-atlas/world.js"></script>
+<script src="quiz.js"></script>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+const Q = window.QUIZ, LIST = Q.items, NS = 'http://www.w3.org/2000/svg', DEG = Math.PI / 180;
+const LEVEL_COLOR = { 'oson': '#46d39a', 'o‘rtacha': '#ffc94d', 'qiyin': '#ff6b6b' };
+const HL = ['#ffcf3f', '#ff7a59', '#7cf29c', '#ff6fd8', '#5ee7ff', '#ffa94d'];
+const INTRO = 1.6, PER = 5.4, OUTRO = 2.8, T_FLY = 1.5, T_CD0 = 1.6, T_REV = 4.6;
+const ALT0 = 4.6, START = [40, 22];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+// ───────── geodata ─────────
+const feats = topojson.feature(WORLD, WORLD.objects.countries).features;
+const mesh = topojson.mesh(WORLD, WORLD.objects.countries, (a, b) => a !== b);
+const byId = {}; feats.forEach(f => { const o = byId[f.id]; if (!o || d3.geoArea(f) > d3.geoArea(o)) byId[f.id] = f; });
+
+// ───────── Three.js ─────────
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.002, 200);
+const loader = new THREE.TextureLoader();
+const ANISO = renderer.capabilities.getMaxAnisotropy();
+const tex = url => new Promise((res, rej) => loader.load(url, t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = ANISO; res(t); }, undefined, rej));
+const V3 = (lon, lat, r = 1) => new THREE.Vector3(r * Math.cos(lat * DEG) * Math.cos(lon * DEG), r * Math.sin(lat * DEG), -r * Math.cos(lat * DEG) * Math.sin(lon * DEG));
+const north = (lon, lat) => new THREE.Vector3(-Math.sin(lat * DEG) * Math.cos(lon * DEG), Math.cos(lat * DEG), Math.sin(lat * DEG) * Math.sin(lon * DEG));
+const east = (lon) => new THREE.Vector3(-Math.sin(lon * DEG), 0, -Math.cos(lon * DEG));
+
+const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); blank.needsUpdate = true;
+const earthMat = new THREE.ShaderMaterial({
+  uniforms: {
+    day: { value: null }, spec: { value: null }, sun: { value: new THREE.Vector3(1, 0, 0) },
+    pTex: { value: blank }, pB: { value: new THREE.Vector4(0, 1, 0, 1) }, pA: { value: 0 },
+    oTex: { value: blank }, oB: { value: new THREE.Vector4(0, 1, 0, 1) }, oA: { value: 0 },
+  },
+  vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+    void main(){ vUv=uv; vN=normalize(normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: `uniform sampler2D day, spec, pTex, oTex; uniform vec3 sun; uniform vec4 pB, oB; uniform float pA, oA;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+    float edge(vec2 q, float m){ return smoothstep(0.,m,q.x)*smoothstep(0.,m,q.y)*smoothstep(0.,m,1.-q.x)*smoothstep(0.,m,1.-q.y); }
+    void main(){
+      float lon = vUv.x*360.-180., lat = vUv.y*180.-90.;
+      vec3 c = texture2D(day, vUv).rgb*0.92;
+      vec2 q = vec2((lon-pB.x)/(pB.y-pB.x), (lat-pB.z)/(pB.w-pB.z));
+      if (pA>0. && q.x>0. && q.x<1. && q.y>0. && q.y<1.) {
+        vec3 s = texture2D(pTex, q).rgb; s = mix(vec3(dot(s,vec3(.299,.587,.114))), s, 1.1); s = s*1.12/(1.0+0.6*s);
+        c = mix(c, s, pA*edge(q,.08));
+      }
+      vec3 n = normalize(vN); vec3 v = normalize(cameraPosition - vW);
+      float d = dot(n, sun);
+      float lit = 0.30 + 0.85*smoothstep(-0.25, 0.9, d);
+      float sp = texture2D(spec, vUv).r;
+      vec3 h = normalize(sun + v);
+      c = c*lit + vec3(0.55,0.7,0.85)*pow(max(dot(n,h),0.),60.)*sp*0.45;
+      float fr = pow(1.-max(dot(n,v),0.), 3.);
+      c = mix(c, vec3(0.38,0.62,1.0), fr*0.55);
+      vec2 o = vec2((lon-oB.x)/(oB.y-oB.x), (lat-oB.z)/(oB.w-oB.z));
+      if (oA>0. && o.x>0. && o.x<1. && o.y>0. && o.y<1.) { vec4 ov = texture2D(oTex, o); c = mix(c, ov.rgb, ov.a*oA); }
+      gl_FragColor = vec4(c,1.);
+    }`,
+});
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), earthMat); scene.add(earth);
+const cloudMat = new THREE.ShaderMaterial({
+  uniforms: { cl: { value: null }, sun: { value: new THREE.Vector3(1, 0, 0) }, k: { value: 1 }, rot: { value: 0 } },
+  transparent: true, depthWrite: false,
+  vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv=uv; vN=normalize(normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D cl; uniform vec3 sun; uniform float k, rot; varying vec2 vUv; varying vec3 vN;
+    void main(){ float a = texture2D(cl, vec2(fract(vUv.x+rot), vUv.y)).r; float d = dot(normalize(vN), sun);
+      float lit = 0.35 + 0.8*smoothstep(-0.25,0.9,d); gl_FragColor = vec4(vec3(lit), smoothstep(.12,.9,a)*0.75*k); }`,
+});
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.006, 192, 96), cloudMat); scene.add(clouds);
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.06, 96, 48), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vN=normalize(normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vW; void main(){ vec3 v=normalize(cameraPosition-vW); float f=pow(clamp(1.0-abs(dot(normalize(-vN),v))*1.0,0.,1.),2.5);
+    gl_FragColor=vec4(vec3(0.35,0.62,1.0)*f*1.1, f); }`,
+})); scene.add(atmo);
+const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 64, 32), new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: 0x8899aa })); scene.add(sky);
+
+// ───────── kamera rejasi ─────────
+const P = LIST.map(it => it.plan);
+function slerpLL(a, b, e) { return d3.geoInterpolate(a, b)(e); }
+function camAt(t) {
+  const N = LIST.length;
+  if (t < INTRO) return { i: -1, lt: t, c: [START[0] + t * 12, START[1]], alt: ALT0, mix: null };
+  if (t < INTRO + PER * N - 1e-6) {
+    const i = Math.min(N - 1, Math.floor((t - INTRO) / PER)), lt = t - INTRO - i * PER;
+    const prev = i === 0 ? { c: [START[0] + INTRO * 12, START[1]], alt: ALT0 } : { c: P[i - 1].c, alt: P[i - 1].alt * 0.9 };
+    if (lt < T_FLY) {
+      const e = eio(lt / T_FLY), dist = d3.geoDistance(prev.c, P[i].c);
+      const hump = Math.min(3.2, dist * 1.8) * Math.sin(Math.PI * e) * (i === 0 ? 0 : 1);
+      const alt = Math.exp(Math.log(prev.alt) + (Math.log(P[i].alt) - Math.log(prev.alt)) * e) + hump;
+      return { i, lt, c: slerpLL(prev.c, P[i].c, e), alt, e };
+    }
+    const k = ease((lt - T_FLY) / (PER - T_FLY));
+    return { i, lt, c: P[i].c, alt: P[i].alt * (1 - 0.1 * k), e: 1 };
+  }
+  const lt = t - INTRO - PER * N, last = P[N - 1], k = eio(clamp(lt / 1.6));
+  return { i: N, lt, c: [last.c[0] + lt * 10, last.c[1] * (1 - k) + START[1] * k], alt: Math.exp(Math.log(last.alt * 0.9) + (Math.log(ALT0) - Math.log(last.alt * 0.9)) * k) };
+}
+function placeCamera(c, alt) {
+  const [lon, lat] = c, T = V3(lon, lat), nn = north(lon, lat), ee = east(lon);
+  const tilt = 24 * DEG * clamp((1.3 - alt) / 1.1);
+  const off = T.clone().multiplyScalar(Math.cos(tilt)).addScaledVector(nn, -Math.sin(tilt)).normalize().multiplyScalar(alt);
+  const look = alt > 2 ? new THREE.Vector3().lerpVectors(T, new THREE.Vector3(), clamp((alt - 2) / 1.5)) : T;
+  camera.position.copy(T).add(off); camera.up.copy(nn); camera.lookAt(look);
+  camera.near = Math.max(0.001, alt * 0.05); camera.updateProjectionMatrix();
+  const sun = T.clone().addScaledVector(nn, 0.55).addScaledVector(ee, -0.65).normalize();
+  earthMat.uniforms.sun.value.copy(sun); cloudMat.uniforms.sun.value.copy(sun);
+}
+
+// ───────── overlay (chegaralar + belgilangan davlat) ─────────
+const ovCanvas = document.createElement('canvas'); const ovTex = new THREE.CanvasTexture(ovCanvas); ovTex.colorSpace = THREE.NoColorSpace; ovTex.anisotropy = ANISO;
+let ovKey = null;
+function buildOverlay(i) {
+  if (ovKey === i) return; ovKey = i;
+  const pl = P[i], b = pl.patch ? pl.patch.b : [-180, 180, -90, 90];
+  const spanX = b[1] - b[0], spanY = b[3] - b[2]; const W = spanX >= spanY ? 4096 : Math.round(4096 * spanX / spanY), H = Math.round(W * spanY / spanX);
+  ovCanvas.width = W; ovCanvas.height = H; const g = ovCanvas.getContext('2d'); g.clearRect(0, 0, W, H);
+  const s = W / (spanX * DEG); const proj = d3.geoEquirectangular().scale(s).translate([-b[0] * DEG * s, b[3] * DEG * s]).precision(0.2);
+  if (pl.patch) proj.clipExtent([[-50, -50], [W + 50, H + 50]]);
+  const path = d3.geoPath(proj, g); const px = W / 1400 * (pl.patch ? 1 : 0.6);
+  g.lineJoin = 'round';
+  g.beginPath(); path(mesh); g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 1.6 * px; g.stroke();
+  const col = HL[i % HL.length], f = byId[LIST[i].hl || LIST[i].id];
+  if (f) { g.beginPath(); path(f); g.fillStyle = col + '40'; g.fill();
+  g.shadowColor = col; g.shadowBlur = 18 * px; g.strokeStyle = col; g.lineWidth = 5 * px; g.stroke(); g.stroke();
+  g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 1.6 * px; g.stroke(); }
+  ovTex.dispose(); ovTex.needsUpdate = true;
+  earthMat.uniforms.oTex.value = ovTex; earthMat.uniforms.oB.value.set(b[0], b[1], b[2], b[3]);
+}
+const PT = [];
+function setPatch(i, a) {
+  const u = earthMat.uniforms;
+  if (i < 0 || !P[i].patch || a <= 0) { u.pA.value = 0; return; }
+  u.pTex.value = PT[i]; const b = P[i].patch.b; u.pB.value.set(b[0], b[1], b[2], b[3]); u.pA.value = a;
+}
+
+// ───────── SVG UI (globe.html bilan bir xil) ─────────
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+const ui = document.getElementById('ui'), mk = document.getElementById('mk');
+function text(x, y, s, size, o = {}, p = ui) { const t = el('text', { x, y, 'font-family': 'M', 'font-weight': o.w || 800, 'font-size': size, fill: o.color || '#fff', 'text-anchor': o.anchor || 'middle' }, p); t.textContent = s; return t; }
+const hdr = el('g', {}, ui);
+el('rect', { x: 70, y: 70, width: 580, height: 150, rx: 28, fill: '#06142c', 'fill-opacity': .62, stroke: '#8fd0ff', 'stroke-opacity': .45, 'stroke-width': 2 }, hdr);
+const TT = Q.title || 'Bu qaysi davlat?'; text(360, 145, TT, Math.min(54, Math.floor(540 / (TT.length * .56))), {}, hdr);
+const lvl = text(360, 192, '', 28, { w: 700 }, hdr);
+const counter = text(650, 1235, '', 30, { w: 700, color: '#bcd6ff', anchor: 'end' });
+text(70, 1235, Q.handle || '@geoilm', 30, { w: 700, color: '#bcd6ff', anchor: 'start' });
+const tg = el('g', {}, ui); const TX = 360, TY = 1060, TR = 58;
+el('circle', { cx: TX, cy: TY, r: TR, fill: '#06142c', 'fill-opacity': .75, stroke: '#ffffff', 'stroke-opacity': .2, 'stroke-width': 8 }, tg);
+const tarc = el('circle', { cx: TX, cy: TY, r: TR, fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round', transform: `rotate(-90 ${TX} ${TY})` }, tg);
+const tnum = text(TX, TY + 24, '3', 68, {}, tg); const ARC = 2 * Math.PI * TR; tarc.setAttribute('stroke-dasharray', ARC);
+const FLAG = { ENG: 'gb-eng', SCT: 'gb-sct', WLS: 'gb-wls' }; const STAD = Q.mode === 'stadium', CAP = Q.mode === 'capital' || STAD;
+// Stadion rejimi: tepada stadion surati, javobda pastki qismida stadion nomi chiqadi
+const slabs = [];
+const defs = el('defs', {}, ui); el('rect', { x: 90, y: 238, width: 540, height: 330, rx: 24 }, el('clipPath', { id: 'phc' }, defs));
+const clabs = LIST.map((it, i) => { if (!CAP) return null; const g = el('g', { opacity: 0 }, ui);
+  if (STAD) {
+    el('image', { href: it.photo, x: 90, y: 238, width: 540, height: 330, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#phc)' }, g);
+    el('rect', { x: 90, y: 238, width: 540, height: 330, rx: 24, fill: 'none', stroke: '#ffffff', 'stroke-opacity': .85, 'stroke-width': 4 }, g);
+    const sl = el('g', { opacity: 0 }, g);
+    el('rect', { x: 90, y: 506, width: 540, height: 62, fill: '#06142c', 'fill-opacity': .82, 'clip-path': 'url(#phc)' }, sl);
+    text(360, 547, '🏟 ' + it.stadium, it.stadium.length > 22 ? 26 : 32, { w: 700 }, sl); slabs[i] = sl;
+    return g;
+  }
+  const fs = it.name.length > 14 ? 34 : 40, w = Math.min(600, Math.max(300, it.name.length * fs * .62 + 130));
+  el('rect', { x: 360 - w / 2, y: 245, width: w, height: 84, rx: 22, fill: '#06142c', 'fill-opacity': .78, stroke: '#ffffff', 'stroke-opacity': .35, 'stroke-width': 2 }, g);
+  el('image', { href: `node_modules/flag-icons/flags/4x3/${(FLAG[it.a2] || it.a2.toLowerCase())}.svg`, x: 360 - w / 2 + 22, y: 266, width: 56, height: 42, preserveAspectRatio: 'none' }, g);
+  text((360 - w / 2 + 92 + 360 + w / 2 - 18) / 2, 301, it.name, fs, {}, g); return g; });
+const capG = el('g', { opacity: 0 }, mk);
+const capStar = el('path', { d: 'M0,-22 L6,-7 L22,-7 L9,3 L14,19 L0,9 L-14,19 L-9,3 L-22,-7 L-6,-7 Z', fill: '#ffd84d', stroke: '#fff', 'stroke-width': 2.5, filter: 'url(#glow)' }, capG);
+const capRing = el('circle', { r: 30, fill: 'none', stroke: '#ffd84d', 'stroke-width': 3 }, capG);
+const pulse = el('circle', { fill: 'none', stroke: '#fff', 'stroke-width': 3, opacity: 0 }, mk);
+const revs = LIST.map((it, i) => { const g = el('g', { opacity: 0 }, ui); const nm = STAD ? it.club : CAP ? it.cap : it.name; const fs = nm.length > 22 ? Math.max(26, Math.floor(510 / (nm.length * .6))) : nm.length > 14 ? 42 : 52, w = Math.min(680, Math.max(380, nm.length * fs * .62 + 150));
+  el('rect', { x: 360 - w / 2, y: 1000, width: w, height: 120, rx: 26, fill: '#06142c', 'fill-opacity': .85, stroke: HL[i % HL.length], 'stroke-width': 3 }, g);
+  el('image', { href: `node_modules/flag-icons/flags/4x3/${FLAG[it.a2] || it.a2.toLowerCase()}.svg`, x: 360 - w / 2 + 28, y: 1036, width: 64, height: 48, preserveAspectRatio: 'none' }, g);
+  text((360 - w / 2 + 110 + 360 + w / 2 - 24) / 2, 1080, nm, fs, {}, g); return g; });
+const outro = el('g', { opacity: 0 }, ui);
+el('rect', { x: 80, y: 930, width: 560, height: 250, rx: 30, fill: '#06142c', 'fill-opacity': .85, stroke: '#8fd0ff', 'stroke-opacity': .6, 'stroke-width': 2 }, outro);
+text(360, 1010, 'Nechtasini topdingiz?', 44, {}, outro);
+text(360, 1075, 'Izohda yozing 👇', 40, { color: '#ffcf3f' }, outro);
+text(360, 1135, 'Obuna bo‘ling — ertaga yangisi!', 28, { w: 700, color: '#bcd6ff' }, outro);
+// Reklama (Q.promo = "@botnomi"): savollar paytida pastki lenta, yakunda katta chaqiriq
+const PROMO = Q.promo || '';
+let promoBar = null;
+if (PROMO) {
+  outro.innerHTML = '';
+  el('rect', { x: 70, y: 820, width: 580, height: 370, rx: 32, fill: '#06142c', 'fill-opacity': .88, stroke: '#8fd0ff', 'stroke-opacity': .6, 'stroke-width': 2 }, outro);
+  text(360, 890, 'Nechtasini topdingiz?', 44, {}, outro);
+  text(360, 945, 'Izohda yozing 👇', 36, { color: '#ffcf3f' }, outro);
+  el('rect', { x: 100, y: 990, width: 520, height: 170, rx: 26, fill: '#ffcf3f', 'fill-opacity': .12, stroke: '#ffcf3f', 'stroke-width': 3 }, outro);
+  text(360, 1042, '🎮 Bilimingizni sinang!', 34, {}, outro);
+  text(360, 1100, PROMO, 46, { color: '#ffcf3f' }, outro);
+  text(360, 1140, 'Telegram botda o‘ynang — bepul', 24, { w: 700, color: '#bcd6ff' }, outro);
+  promoBar = el('g', {}, ui);
+  el('rect', { x: 60, y: 1146, width: 600, height: 52, rx: 26, fill: '#06142c', 'fill-opacity': .82, stroke: '#ffcf3f', 'stroke-opacity': .8, 'stroke-width': 2 }, promoBar);
+  const pt = text(360, 1181, '🎮 Bilimingizni sinang: ', 25, { w: 700 }, promoBar);
+  const ts = document.createElementNS(NS, 'tspan'); ts.setAttribute('fill', '#ffcf3f'); ts.textContent = PROMO; pt.appendChild(ts);
+}
+function scr(lon, lat) { const v = V3(lon, lat); if (v.clone().sub(camera.position).dot(v) > 0) return null; v.project(camera); return [(v.x + 1) * 360, (1 - v.y) * 640]; }
+
+// ───────── kadr ─────────
+window.render = function (t) {
+  const N = LIST.length, cm = camAt(t), { i, lt } = cm;
+  placeCamera(cm.c, cm.alt);
+  cloudMat.uniforms.k.value = clamp((cm.alt - 0.5) / 1.2); cloudMat.uniforms.rot.value = t * 0.0015;
+  // sun'iy yo'ldosh patchi va overlay: parvozning 1-yarmida oldingisi so'nadi, 2-yarmida yangisi chiqadi
+  let ovA = 0;
+  if (i >= 0 && i < N) {
+    if (lt < T_FLY * 0.5 && i > 0) { setPatch(i - 1, 1 - ease(lt / (T_FLY * 0.4))); buildOverlay(i - 1); ovA = 1 - ease(lt / (T_FLY * 0.35)); }
+    else { setPatch(i, ease((lt - T_FLY * 0.55) / (T_FLY * 0.45))); buildOverlay(i); ovA = ease((lt - T_FLY + .25) / .5); }
+  } else if (i >= N) { setPatch(N - 1, 1 - ease(lt / 1.0)); buildOverlay(N - 1); ovA = 1 - ease(lt / 0.8); }
+  else setPatch(-1, 0);
+  earthMat.uniforms.oA.value = ovA;
+  renderer.render(scene, camera);
+
+  revs.forEach(g => g.setAttribute('opacity', 0)); tg.setAttribute('opacity', 0);
+  if (i >= 0 && i < N) {
+    const it = LIST[i], a = ease((lt - T_FLY + .25) / .5);
+    const pc = scr(P[i].c[0], P[i].c[1]); const ph = ((lt - T_FLY) % 1.2) / 1.2;
+    if (pc && lt > T_FLY && !CAP) { pulse.setAttribute('cx', pc[0]); pulse.setAttribute('cy', pc[1]); pulse.setAttribute('r', 20 + ph * 90); pulse.setAttribute('stroke', HL[i % HL.length]); pulse.setAttribute('opacity', (1 - ph) * .8 * a); } else pulse.setAttribute('opacity', 0);
+    const cd = lt - T_CD0; if (cd >= 0 && lt < T_REV) { tg.setAttribute('opacity', 1); const n = 3 - Math.floor(cd), fr = cd % 1; tnum.textContent = n;
+      tarc.setAttribute('stroke', n === 3 ? '#46d39a' : n === 2 ? '#ffc94d' : '#ff6b6b'); tarc.setAttribute('stroke-dashoffset', ARC * fr);
+      const sc = 1 + .12 * Math.max(0, 1 - fr * 5); tg.setAttribute('transform', `translate(${TX} ${TY}) scale(${sc}) translate(${-TX} ${-TY})`); }
+    if (CAP) { clabs.forEach(g => g.setAttribute('opacity', 0)); clabs[i].setAttribute('opacity', ease((lt - T_FLY + .2) / .35) * ease((PER - lt) / .2));
+      const p = scr(it.lon, it.lat); const r = ease((lt - T_REV) / .3);
+      if (p && lt >= T_REV) { capG.setAttribute('opacity', r * ease((PER - lt) / .2)); capStar.setAttribute('transform', `translate(${p[0]} ${p[1]}) scale(${.6 + .4 * r})`);
+        capRing.setAttribute('cx', p[0]); capRing.setAttribute('cy', p[1]); capRing.setAttribute('r', 30 + 30 * (1 - r)); } else capG.setAttribute('opacity', 0); }
+    if (STAD) slabs.forEach((g, k) => g.setAttribute('opacity', k === i ? ease((lt - T_REV) / .3) : 0));
+    if (lt >= T_REV) { const r = ease((lt - T_REV) / .25); revs[i].setAttribute('opacity', r * ease((PER - lt) / .2));
+      const sc = .85 + .15 * r; revs[i].setAttribute('transform', `translate(360 1060) scale(${sc}) translate(-360 -1060)`); }
+    const lv = it.level; lvl.textContent = Q.subtitle || ('Daraja: ' + lv); lvl.setAttribute('fill', LEVEL_COLOR[lv] || '#fff');
+    counter.textContent = (i + 1) + '/' + N; outro.setAttribute('opacity', 0);
+  } else {
+    pulse.setAttribute('opacity', 0); counter.textContent = ''; capG.setAttribute('opacity', 0); clabs.forEach(g => g && g.setAttribute('opacity', 0));
+    outro.setAttribute('opacity', i >= N ? ease(lt / .4) : 0);
+    if (promoBar) promoBar.setAttribute('opacity', i >= N ? 1 - ease(lt / .3) : 1);
+    lvl.textContent = i < 0 ? (Q.subtitle || 'Daraja: ' + LIST[0].level) : ''; lvl.setAttribute('fill', LEVEL_COLOR[LIST[0].level] || '#fff');
+  }
+};
+window.DURATION = INTRO + PER * LIST.length + OUTRO + (PROMO ? 1.2 : 0);
+window.EVENTS = LIST.map((it, i) => ({ start: INTRO + i * PER, cd: INTRO + i * PER + T_CD0, rev: INTRO + i * PER + T_REV, level: it.level, levelChange: i > 0 && LIST[i - 1].level !== it.level }));
+
+const [day, spec, cl, stars] = await Promise.all(['tex/day.jpg', 'tex/spec.jpg', 'tex/clouds.jpg', 'tex/stars.jpg'].map(tex));
+earthMat.uniforms.day.value = day; earthMat.uniforms.spec.value = spec; cloudMat.uniforms.cl.value = cl; sky.material.map = stars; sky.material.needsUpdate = true;
+for (let i = 0; i < P.length; i++) PT[i] = P[i].patch ? await tex(P[i].patch.file) : null;
+await Promise.all([document.fonts.load('800 48px M', 'Ao‘'), document.fonts.load('700 28px M', 'Ao‘')]);
+for (let i = 0; i < P.length; i++) { if (PT[i]) { setPatch(i, 1); renderer.compile(scene, camera); renderer.render(scene, camera); } }
+render(0); window.READY = true;
+</script></body></html>

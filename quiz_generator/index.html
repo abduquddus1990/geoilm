@@ -155,6 +155,19 @@ outro.appendChild(rc.rectangle(90,470,540,300,R({fill:'#fffdf6',fillStyle:'solid
 text(360,560,'Nechtasini topdingiz?',62,{},outro);
 text(360,650,'Izohda yozing 👇',56,{color:'#c0392b'},outro);
 text(360,725,'Obuna bo‘ling — ertaga yangisi!',38,{color:'#5a6390'},outro);
+// Reklama (Q.promo = "@botnomi"): savollar paytida pastki lenta, yakunda chaqiriq kartasi
+const PROMO=Q.promo||''; let promoBar=null;
+if(PROMO){
+  el('rect',{x:110,y:800,width:500,height:170,rx:26,fill:'#0b1a33','fill-opacity':.92,stroke:'#ffcf3f','stroke-width':3},outro);
+  text(360,852,'🎮 Bilimingizni sinang!',40,{color:'#ffffff'},outro);
+  text(360,912,PROMO,52,{color:'#ffcf3f'},outro);
+  text(360,950,'Telegram botda o‘ynang — bepul',26,{color:'#bcd6ff'},outro);
+  promoBar=el('g',{},ui);
+  el('rect',{x:200,y:1146,width:480,height:52,rx:26,fill:'#0b1a33','fill-opacity':.85,stroke:'#ffcf3f','stroke-width':2},promoBar);
+  const pt=text(440,1182,'🎮 Bilimingizni sinang: ',27,{color:'#ffffff'},promoBar);
+  const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan'); ts.setAttribute('fill','#ffcf3f'); ts.textContent=PROMO; pt.appendChild(ts);
+}
+
 // ajratilgan davlat
 let hlCache={idx:-1};
 function buildHL(i){
@@ -231,7 +244,7 @@ window.render=function(t){
     counter.textContent=(i+1)+'/'+N; outro.setAttribute('opacity',0);
   } else {
     hl.style.display=i>=N?'':'none'; labelsG.style.display='none'; Object.values(cLab).forEach(g=>g.setAttribute('opacity',0)); timerG.setAttribute('opacity',0);
-    outro.setAttribute('opacity',i>=N?ease(lt/.4):0); counter.textContent='';
+    outro.setAttribute('opacity',i>=N?ease(lt/.4):0); if(promoBar) promoBar.setAttribute('opacity',i>=N?1-ease(lt/.3):1); counter.textContent='';
     levelTxt.textContent=i<0?(Q.subtitle||'Daraja: '+LIST[0].level):''; levelTxt.setAttribute('fill',LEVEL_COLOR[LIST[0].level]);
   }
 };

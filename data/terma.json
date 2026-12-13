@@ -1,0 +1,476 @@
+{
+ "oson": [
+  {
+   "id": "es2010",
+   "name": "Ispaniya",
+   "nat": "ES",
+   "q": "Jahon chempionati-2010 finali · 1:0",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    "Kasilyas",
+    "Kapdevila",
+    "Puyol",
+    "Pike",
+    "Ramos",
+    "Shabi Alonso",
+    "Buskets",
+    "Iniesta",
+    "Xavi",
+    "Pedro",
+    "Vilya"
+   ]
+  },
+  {
+   "id": "de2014",
+   "name": "Germaniya",
+   "nat": "DE",
+   "q": "Jahon chempionati-2014 finali · 1:0",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    "Noyer",
+    "Xyovedes",
+    "Hummels",
+    "Boateng",
+    "Lam",
+    "Kramer",
+    "Shvaynshtayger",
+    "Ozil",
+    "Kroos",
+    "Myuller",
+    "Kloze"
+   ]
+  },
+  {
+   "id": "fr2018",
+   "name": "Fransiya",
+   "nat": "FR",
+   "q": "Jahon chempionati-2018 finali · 4:2",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    "Lloris",
+    "Ernandes",
+    "Umtiti",
+    "Varan",
+    "Pavar",
+    "Kante",
+    "Pogba",
+    "Matyuidi",
+    "Grizman",
+    "Mbappe",
+    "Jiru"
+   ]
+  },
+  {
+   "id": "ar2022",
+   "name": "Argentina",
+   "nat": "AR",
+   "q": "Jahon chempionati-2022 finali · 3:3 (pen. 4:2)",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    "E. Martines",
+    "Talyafiko",
+    "Otamendi",
+    "Romero",
+    "Molina",
+    "Mak Allister",
+    "Fernandes",
+    "De Pol",
+    "Di Mariya",
+    "Alvares",
+    "Messi"
+   ]
+  },
+  {
+   "id": "br2002",
+   "name": "Braziliya",
+   "nat": "BR",
+   "q": "Jahon chempionati-2002 finali · 2:0",
+   "lines": [
+    3,
+    4,
+    2,
+    1
+   ],
+   "xi": [
+    "Markos",
+    "Roke Junior",
+    "Edmilson",
+    "Lusio",
+    "Roberto Karlos",
+    "Kleberson",
+    "Gilberto Silva",
+    "Kafu",
+    "Rivaldu",
+    "Ronaldinyo",
+    "Ronaldu"
+   ]
+  }
+ ],
+ "o‘rtacha": [
+  {
+   "id": "it2006",
+   "name": "Italiya",
+   "nat": "IT",
+   "q": "Jahon chempionati-2006 finali · 1:1 (pen. 5:3)",
+   "lines": [
+    4,
+    4,
+    1,
+    1
+   ],
+   "xi": [
+    "Buffon",
+    "Grosso",
+    "Materatstsi",
+    "Kannavaro",
+    "Dzambrotta",
+    "Perrotta",
+    "Pirlo",
+    "Gattuzo",
+    "Kamoranezi",
+    "Totti",
+    "Toni"
+   ]
+  },
+  {
+   "id": "nl2010",
+   "name": "Niderlandiya",
+   "nat": "NL",
+   "q": "Jahon chempionati-2010 finali · 0:1",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    "Stekelenburg",
+    "Van Bronkhorst",
+    "Matheysen",
+    "Xeytinga",
+    "Van der Vil",
+    "De Yong",
+    "Van Bommel",
+    "Kaut",
+    "Sneydeyr",
+    "Robben",
+    "Van Persi"
+   ]
+  },
+  {
+   "id": "hr2018",
+   "name": "Xorvatiya",
+   "nat": "HR",
+   "q": "Jahon chempionati-2018 finali · 2:4",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    "Subashich",
+    "Strinich",
+    "Vida",
+    "Lovren",
+    "Vrsalko",
+    "Rakitich",
+    "Brozovich",
+    "Perishich",
+    "Modrich",
+    "Rebich",
+    "Mandjukich"
+   ]
+  },
+  {
+   "id": "pt2016",
+   "name": "Portugaliya",
+   "nat": "PT",
+   "q": "Yevropa chempionati-2016 finali · 1:0 (q.v.)",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    "Rui Patrisiu",
+    "Gerreyru",
+    "Fonte",
+    "Pepe",
+    "Sedrik",
+    "Joau Mariu",
+    "Adrien Silva",
+    "Uilyam Karvalyu",
+    "Renatu Sanches",
+    "Nani",
+    "Ronaldu"
+   ]
+  },
+  {
+   "id": "es2024",
+   "name": "Ispaniya",
+   "nat": "ES",
+   "q": "Yevropa chempionati-2024 finali · 2:1",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    "Unai Simon",
+    "Kukurelya",
+    "Laporte",
+    "Le Normand",
+    "Karvaxal",
+    "Fabian Ruis",
+    "Rodri",
+    "Niko Uilyams",
+    "Olmo",
+    "Yamal",
+    "Morata"
+   ]
+  },
+  {
+   "id": "it2020",
+   "name": "Italiya",
+   "nat": "IT",
+   "q": "Yevropa chempionati-2020 finali · 1:1 (pen. 3:2)",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    "Donnarumma",
+    "Emerson",
+    "Kyellini",
+    "Bonuchchi",
+    "Di Lorentso",
+    "Verratti",
+    "Jorjinyo",
+    "Barella",
+    "Insinye",
+    "Immobile",
+    "Kyeza"
+   ]
+  },
+  {
+   "id": "eng2020",
+   "name": "Angliya",
+   "nat": "ENG",
+   "q": "Yevropa chempionati-2020 finali · 1:1 (pen. 2:3)",
+   "lines": [
+    3,
+    4,
+    2,
+    1
+   ],
+   "xi": [
+    "Pikford",
+    "Maguayr",
+    "Stouns",
+    "Uoker",
+    "Shou",
+    "Fillips",
+    "Rays",
+    "Tripper",
+    "Sterling",
+    "Maunt",
+    "Keyn"
+   ]
+  },
+  {
+   "id": "es2012",
+   "name": "Ispaniya",
+   "nat": "ES",
+   "q": "Yevropa chempionati-2012 finali · 4:0",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    "Kasilyas",
+    "Jordi Alba",
+    "Ramos",
+    "Pike",
+    "Arbeloa",
+    "Shabi Alonso",
+    "Buskets",
+    "Xavi",
+    "Iniesta",
+    "Fabregas",
+    "Silva"
+   ]
+  }
+ ],
+ "qiyin": [
+  {
+   "id": "ar1986",
+   "name": "Argentina",
+   "nat": "AR",
+   "q": "Jahon chempionati-1986 finali · 3:2",
+   "lines": [
+    3,
+    5,
+    2
+   ],
+   "xi": [
+    "Pumpido",
+    "Rudjeri",
+    "Braun",
+    "Kuchuffo",
+    "Olartikoechea",
+    "Enrike",
+    "Batista",
+    "Djusti",
+    "Burruchaga",
+    "Maradona",
+    "Valdano"
+   ]
+  },
+  {
+   "id": "fr1998",
+   "name": "Fransiya",
+   "nat": "FR",
+   "q": "Jahon chempionati-1998 finali · 3:0",
+   "lines": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "xi": [
+    "Bartez",
+    "Lizarazyu",
+    "Desayi",
+    "Lebyof",
+    "Tyuram",
+    "Peti",
+    "Deshan",
+    "Karembyo",
+    "Zidan",
+    "Jorkaeff",
+    "Givarsh"
+   ]
+  },
+  {
+   "id": "br1994",
+   "name": "Braziliya",
+   "nat": "BR",
+   "q": "Jahon chempionati-1994 finali · 0:0 (pen. 3:2)",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    "Taffarel",
+    "Branku",
+    "Marsiu Santus",
+    "Aldair",
+    "Jorjinyo",
+    "Zinyo",
+    "Dunga",
+    "Mauru Silva",
+    "Mazinyo",
+    "Romariu",
+    "Bebetu"
+   ]
+  },
+  {
+   "id": "de2002",
+   "name": "Germaniya",
+   "nat": "DE",
+   "q": "Jahon chempionati-2002 finali · 0:2",
+   "lines": [
+    3,
+    5,
+    2
+   ],
+   "xi": [
+    "Kan",
+    "Metsselder",
+    "Ramelov",
+    "Linke",
+    "Bode",
+    "Yeremis",
+    "Hamann",
+    "Frings",
+    "Shnayder",
+    "Kloze",
+    "Noyvil"
+   ]
+  },
+  {
+   "id": "es2008",
+   "name": "Ispaniya",
+   "nat": "ES",
+   "q": "Yevropa chempionati-2008 finali · 1:0",
+   "lines": [
+    4,
+    1,
+    4,
+    1
+   ],
+   "xi": [
+    "Kasilyas",
+    "Kapdevila",
+    "Puyol",
+    "Marchena",
+    "Ramos",
+    "Senna",
+    "Silva",
+    "Fabregas",
+    "Xavi",
+    "Iniesta",
+    "Torres"
+   ]
+  },
+  {
+   "id": "nl1988",
+   "name": "Niderlandiya",
+   "nat": "NL",
+   "q": "Yevropa chempionati-1988 finali · 2:0",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    "Van Breykelen",
+    "Van Tiggelen",
+    "R. Kuman",
+    "Rayxard",
+    "Van Arle",
+    "E. Kuman",
+    "Myuren",
+    "Vouters",
+    "Vanenburg",
+    "Gullit",
+    "Van Basten"
+   ]
+  }
+ ],
+ "_izoh": "Turnir + 5 asosiy futbolchi (o'sha turnirdagi klubi). Javob: terma jamoa."
+}

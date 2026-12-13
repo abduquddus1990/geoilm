@@ -5,3 +5,9 @@ node_modules/
 quiz_generator/quiz.js
 __pycache__/
 *.pyc
+episodes/
+quiz_generator/tex/tiles/
+quiz_generator/tex/patch/
+data/local_runs.json
+globe3d_test.py
+quiz_generator/bg_mockups.html

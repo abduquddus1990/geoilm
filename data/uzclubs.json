@@ -1,0 +1,161 @@
+{
+ "oson": [
+  {
+   "id": "paxtakor",
+   "a2": "UZ",
+   "name": "Paxtakor",
+   "cap": "Toshkent",
+   "lat": 41.311,
+   "lon": 69.24
+  },
+  {
+   "id": "navbahor",
+   "a2": "UZ",
+   "name": "Navbahor",
+   "cap": "Namangan",
+   "lat": 40.998,
+   "lon": 71.672
+  },
+  {
+   "id": "neftchi",
+   "a2": "UZ",
+   "name": "Neftchi",
+   "cap": "Farg‘ona",
+   "lat": 40.384,
+   "lon": 71.787
+  },
+  {
+   "id": "andijon",
+   "a2": "UZ",
+   "name": "Andijon",
+   "cap": "Andijon",
+   "lat": 40.783,
+   "lon": 72.344
+  },
+  {
+   "id": "buxoro",
+   "a2": "UZ",
+   "name": "Buxoro",
+   "cap": "Buxoro",
+   "lat": 39.768,
+   "lon": 64.421
+  },
+  {
+   "id": "qoqon",
+   "a2": "UZ",
+   "name": "Qo‘qon 1912",
+   "cap": "Qo‘qon",
+   "lat": 40.529,
+   "lon": 70.943
+  }
+ ],
+ "o‘rtacha": [
+  {
+   "id": "nasaf",
+   "a2": "UZ",
+   "name": "Nasaf",
+   "cap": "Qarshi",
+   "lat": 38.861,
+   "lon": 65.789
+  },
+  {
+   "id": "sogdiyona",
+   "a2": "UZ",
+   "name": "So‘g‘diyona",
+   "cap": "Jizzax",
+   "lat": 40.116,
+   "lon": 67.842
+  },
+  {
+   "id": "surxon",
+   "a2": "UZ",
+   "name": "Surxon",
+   "cap": "Termiz",
+   "lat": 37.224,
+   "lon": 67.278
+  },
+  {
+   "id": "dinamo",
+   "a2": "UZ",
+   "name": "Dinamo",
+   "cap": "Samarqand",
+   "lat": 39.654,
+   "lon": 66.959
+  },
+  {
+   "id": "xorazm",
+   "a2": "UZ",
+   "name": "Xorazm",
+   "cap": "Urganch",
+   "lat": 41.55,
+   "lon": 60.631
+  },
+  {
+   "id": "bunyodkor",
+   "a2": "UZ",
+   "name": "Bunyodkor",
+   "cap": "Toshkent",
+   "lat": 41.311,
+   "lon": 69.24
+  },
+  {
+   "id": "lokomotiv",
+   "a2": "UZ",
+   "name": "Lokomotiv",
+   "cap": "Toshkent",
+   "lat": 41.311,
+   "lon": 69.24
+  }
+ ],
+ "qiyin": [
+  {
+   "id": "qizilqum",
+   "a2": "UZ",
+   "name": "Qizilqum",
+   "cap": "Zarafshon",
+   "lat": 41.574,
+   "lon": 64.204
+  },
+  {
+   "id": "metallurg",
+   "a2": "UZ",
+   "name": "Metallurg",
+   "cap": "Bekobod",
+   "lat": 40.221,
+   "lon": 69.269
+  },
+  {
+   "id": "mashal",
+   "a2": "UZ",
+   "name": "Mash’al",
+   "cap": "Muborak",
+   "lat": 39.255,
+   "lon": 65.153
+  },
+  {
+   "id": "agmk",
+   "a2": "UZ",
+   "name": "AGMK",
+   "cap": "Olmaliq",
+   "lat": 40.844,
+   "lon": 69.598
+  },
+  {
+   "id": "turon",
+   "a2": "UZ",
+   "name": "Turon",
+   "cap": "Yaypan",
+   "lat": 40.375,
+   "lon": 70.815
+  },
+  {
+   "id": "shortan",
+   "a2": "UZ",
+   "name": "Sho‘rtan",
+   "cap": "G‘uzor",
+   "lat": 38.621,
+   "lon": 66.248
+  }
+ ],
+ "_izoh": "O'zbekiston klublari va shaharlari (3D globus, poytaxt rejimi)."
+}

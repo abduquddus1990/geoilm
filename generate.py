@@ -17,20 +17,34 @@ USED = DATA / "used.json"
 REPEAT_DAYS = 14
 
 MODES = {
-    "davlat":    {"title": "Bu qaysi davlat?",    "page": "index.html",  "plan": {"oson": 3, "o‘rtacha": 4, "qiyin": 3}},
-    "poytaxt":   {"title": "Poytaxti qaysi?",     "page": "index.html",  "plan": {"oson": 3, "o‘rtacha": 4, "qiyin": 3}},
+    "davlat":    {"title": "Bu qaysi davlat?",    "page": "index.html",  "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
+    "poytaxt":   {"title": "Poytaxti qaysi?",     "page": "index.html",  "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
     "futbolchi": {"title": "Bu qaysi futbolchi?", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
     "viloyat":   {"title": "Bu qaysi viloyat?",   "page": "index.html",  "plan": {"oson": 3, "o‘rtacha": 4, "qiyin": 3}},
-    "globus":    {"title": "Bu qaysi davlat?",    "page": "globe.html",  "plan": {"oson": 3, "o‘rtacha": 4, "qiyin": 3}},
+    "globus":    {"title": "Bu qaysi davlat?",    "page": "globe.html",  "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
     "futbolchi_globus": {"title": "Bu qaysi futbolchi?", "page": "path.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
     "hikoya":    {"title": "", "page": "story.html", "plan": {}},
-    "globus_poytaxt": {"title": "Poytaxti qaysi?", "page": "globe.html", "plan": {"oson": 3, "o‘rtacha": 4, "qiyin": 3}},
+    "globus_poytaxt": {"title": "Poytaxti qaysi?", "page": "globe.html", "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
+    "stadion":   {"title": "Qaysi klubning stadioni?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
+    "terma":     {"title": "Qaysi terma jamoa?", "subtitle": "futbolchilari bo‘yicha toping", "page": "player.html", "plan": {"oson": 1, "o‘rtacha": 2, "qiyin": 2}},
+    "kimkop":    {"title": "Kim ko‘proq?", "subtitle": "3 soniyada tanlang", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
+    "raqam":     {"title": "Bu qaysi futbolchi?", "subtitle": "klub, yillar va raqam bo‘yicha", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
+    "uzbek":     {"title": "Bu klub qaysi shahardan?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
     "tuman":     {"title": "Bu qaysi tuman?",     "page": "index.html",  "plan": {"qiyin": 8}},
 }
 # Avtomatik jadval: kuniga 3 ta slot, TOSHKENT vaqti bilan (06:20, 19:00, 21:00). Formatlar navbat bilan
 # almashadi, shuning uchun har kuni boshqacha kombinatsiya chiqadi.
-SLOT_HOURS_TASHKENT = [6, 19, 21]
-ROTATION = ["globus", "futbolchi", "globus_poytaxt", "davlat", "tuman", "viloyat", "poytaxt"]  # hikoya — alohida jadval (2 kunda 1)
+SLOT_HOURS_TASHKENT = [7, 12, 19]   # 07:00 / 12:00 / 19:00 Toshkent (2026-12-13)
+ROTATION = ["globus", "futbolchi", "globus_poytaxt"]  # har kuni: davlat + futbol + poytaxt (viloyat/tuman olib tashlandi, 2026-12-06)
+
+# Futbol sloti har kuni navbatdagi formatda chiqadi (2026-12-06 dan boshlab, 6 kunlik aylana)
+FOOTBALL_SEQ = ["terma", "kimkop", "raqam", "uzbek", "futbolchi"]   # stadion olib tashlandi (2026-12-06)
+FOOTBALL_START = dt.date(2026, 12, 7)
+
+
+def football_mode(day: dt.date | None = None) -> str:
+    day = day or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5)).date()
+    return FOOTBALL_SEQ[(day - FOOTBALL_START).days % len(FOOTBALL_SEQ)]
 
 STYLE = {  # xarita ko'rinishi: theme = notebook | clean | pastel | chalk
     "theme": os.getenv("GEOILM_THEME", "clean"),
@@ -38,6 +52,15 @@ STYLE = {  # xarita ko'rinishi: theme = notebook | clean | pastel | chalk
     "labels": os.getenv("GEOILM_LABELS", "0") == "1",
     "zoom": float(os.getenv("GEOILM_ZOOM", "0.6")),
 }
+
+
+ALIASES = {"davlat": "globus", "poytaxt": "globus_poytaxt"}   # davlat va poytaxt videolari doim aylanuvchi globusda
+
+
+def slot_mode(slot: int) -> str:
+    """Slot uchun bugungi aniq format (futbol sloti -> kunlik futbol formati)."""
+    m = mode_for_now(slot); m = ALIASES.get(m, m)
+    return football_mode() if m == "futbolchi" else m
 
 
 def mode_for_now(slot: int | None = None) -> str:
@@ -71,8 +94,8 @@ def _players_with_coords() -> dict:
 def _players() -> dict:
     """Qo'lda yozilgan players.json + Wikidata'dan olingan players_auto.json (qo'ldagi ustun)."""
     db = {k: v for k, v in _load("players.json").items() if not k.startswith("_")}
-    auto = DATA / "players_auto.json"
-    if auto.exists():
+    auto = DATA / "players_auto.json"   # Wikidata bazasi klublarni tushirib qoldiradi (masalan, Angliya klublari) — o'chirilgan
+    if auto.exists() and os.getenv("GEOILM_PLAYERS_AUTO") == "1":
         known = {p["id"] for lvl in db.values() for p in lvl}
         for lvl, lst in json.loads(auto.read_text(encoding="utf-8")).items():
             if lvl.startswith("_"):
@@ -136,6 +159,9 @@ def pick_questions(mode="davlat", seed=None, region=None) -> list[dict]:
     elif mode in ("poytaxt", "globus_poytaxt"):
         db ={k: [{"id": c[0], "a2": c[1], "name": c[2], "cap": c[3], "lat": c[4], "lon": c[5]} for c in v]
               for k, v in _load("capitals.json").items()}
+    elif mode in ("stadion", "terma", "kimkop", "raqam", "uzbek"):
+        f = {"stadion": "stadiums.json", "uzbek": "uzclubs.json"}.get(mode, f"{mode}.json")
+        db = {k: v for k, v in _load(f).items() if not k.startswith("_")}
     elif mode == "viloyat":
         db = {k: [{"id": c[0], "a2": "UZ", "name": c[1]} for c in v]
               for k, v in _load("regions.json").items() if not k.startswith("_")}
@@ -200,6 +226,56 @@ def build_story_video(st: dict) -> Path:
     return final
 
 
+# Realistik 3D globus (Three.js + Sentinel-2 suratlar). GPU kerak — noutbukda yoqilgan (.env: GEOILM_GLOBE3D=1)
+GLOBE3D = os.getenv("GEOILM_GLOBE3D", "0") == "1"
+PROMO = os.getenv("GEOILM_PROMO", "@gamebozorbot")   # video ostidagi reklama (bo'sh qiymat = o'chiq)
+
+
+def _globe3d_plan(items: list[dict]) -> None:
+    """Har savolga kamera rejasi (item["plan"]) va kerak bo'lsa sun'iy yo'ldosh mozaikasi."""
+    OUT.mkdir(exist_ok=True)
+    fi, fp = OUT / "g3d_items.json", OUT / "g3d_plan.json"
+    fi.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+    _run(["node", GEN / "plan.mjs", fi, fp])
+    sys.path.insert(0, str(GEN))
+    from tiles import mosaic
+    (GEN / "tex" / "patch").mkdir(parents=True, exist_ok=True)
+    for it, p in zip(items, json.loads(fp.read_text())):
+        if p["patch"]:
+            f = GEN / "tex" / "patch" / f"{it['id']}_{p['patch']['z']}.jpg"
+            if not f.exists():
+                mosaic(str(f), p["patch"]["z"], *p["patch"]["b"], p["patch"]["ppd"])
+            p["patch"]["file"] = f"tex/patch/{f.name}"
+        it["plan"] = p
+
+
+def _point_plan(items: list[dict], alt: float = 0.9) -> None:
+    """Nuqtali savollar (stadion va h.k.): kamera nuqtaga, atrofiga sun'iy yo'ldosh mozaikasi."""
+    import math
+    sys.path.insert(0, str(GEN))
+    from tiles import mosaic
+    (GEN / "tex" / "patch").mkdir(parents=True, exist_ok=True)
+    for it in items:
+        lon, lat = it["lon"], it["lat"]; cos = max(.2, math.cos(math.radians(lat)))
+        lh, ah = 11.7 * alt * 2.2 / cos, 20.8 * alt * 1.7
+        b = [lon - lh, lon + lh, max(-80, lat - ah * .85), min(80, lat + ah * 1.2)]
+        plan = {"c": [lon, lat], "alt": alt, "patch": None}
+        if b[0] > -180 and b[1] < 180:
+            ppd = min(52 / alt, 4800 / (b[1] - b[0]), 4800 / (b[3] - b[2]))
+            z = min(12, max(3, math.ceil(math.log2(ppd * 360 / 256 * cos))))
+            f = GEN / "tex" / "patch" / f"pt_{it['id']}_{z}.jpg"
+            if not f.exists():
+                mosaic(str(f), z, *[round(x, 4) for x in b], round(ppd, 2))
+            plan["patch"] = {"b": [round(x, 4) for x in b], "ppd": round(ppd, 2), "z": z, "file": f"tex/patch/{f.name}"}
+        it["plan"] = plan
+
+
+def _point_plan_cache() -> dict:
+    tmp = [dict(id="uz_markaz", lat=41.0, lon=65.6)]
+    _point_plan(tmp, alt=0.95)
+    return tmp[0]["plan"]
+
+
 def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
     if mode == "hikoya":
         return build_story_video(items[0]["story"])
@@ -207,8 +283,10 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
     cfg = MODES[mode]
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M")
     style = dict(STYLE, globe=False, labels=False) if mode in ("viloyat", "tuman") else STYLE
-    quiz = {"title": cfg["title"], "handle": handle, "items": items, "style": style, "names": _names(),
-            "mode": {"poytaxt": "capital", "globus_poytaxt": "capital", "viloyat": "region"}.get(mode, mode)}
+    quiz = {"title": cfg["title"], "handle": handle, "items": items, "style": style, "names": _names(), "promo": PROMO,
+            "mode": {"poytaxt": "capital", "globus_poytaxt": "capital", "viloyat": "region", "stadion": "stadium", "uzbek": "capital"}.get(mode, mode)}
+    if cfg.get("subtitle"):
+        quiz["subtitle"] = cfg["subtitle"]
     if mode == "viloyat":
         quiz["regions"] = json.loads((DATA / "uz_regions.geojson").read_text(encoding="utf-8"))
     if mode == "tuman":
@@ -219,10 +297,20 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
         quiz["area"] = next(f for f in json.loads((DATA / "uz_regions.geojson").read_text(encoding="utf-8"))["features"]
                             if f["properties"]["shapeISO"] == reg)
         quiz["subtitle"] = _region_names().get(reg, "")
+    page = cfg["page"]
+    if mode in ("globus", "globus_poytaxt") and GLOBE3D:
+        page = "globe3d.html"
+        _globe3d_plan(items)
+    if mode == "stadion":
+        _point_plan(items)
+    if mode == "uzbek":   # kamera O'zbekiston ustida turadi, javobda shahar yulduzcha bilan chiqadi
+        _point_plan([dict(id="uz_markaz", lat=41.0, lon=65.6)], alt=0.95)
+        for it in items:
+            it["plan"] = _point_plan_cache(); it["hl"] = "860"
     (GEN / "quiz.js").write_text("window.QUIZ=" + json.dumps(quiz, ensure_ascii=False) + ";", encoding="utf-8")
 
     silent, events, sfx = OUT / "silent.mp4", OUT / "events.json", OUT / "sfx.wav"
-    _run(["node", GEN / "render.js", silent, events, cfg["page"]])
+    _run(["node", GEN / "render.js", silent, events, page])
 
     # ovoz: 1) voice/<mode>.mp3 — o'zing yozgan savol ovozi; 2) voice/lines/*.wav — Navoiy TTS kutubxonasi
     vtmp = OUT / "vtmp"; vtmp.mkdir(exist_ok=True)
@@ -287,6 +375,21 @@ def captions(mode: str, items: list[dict]) -> dict:
     if mode in ("futbolchi", "futbolchi_globus"):
         head, tags, what = "⚽ Bu qaysi futbolchi? Klublaridan toping!", "#futbol #football #futbolchi " + base, "futbolchi"
         answers = "\n".join(f"{i+1}. {it['name']}" for i, it in enumerate(items))
+    elif mode == "stadion":
+        head, tags, what = "🏟 Qaysi klubning stadioni?", "#futbol #football #stadion " + base, "stadion"
+        answers = "\n".join(f"{i+1}. {it['club']} — {it['stadium']}" for i, it in enumerate(items))
+    elif mode == "terma":
+        head, tags, what = "⚽ Qaysi terma jamoa? Futbolchilaridan toping!", "#futbol #football #jahonchempionati " + base, "terma"
+        answers = "\n".join(f"{i+1}. {it['name']} ({it['q']})" for i, it in enumerate(items))
+    elif mode == "kimkop":
+        head, tags, what = "⚽ Kim ko‘proq? Futbol rekordlari!", "#futbol #football #rekord " + base, "javob"
+        answers = "\n".join(f"{i+1}. {it['q']} — {it['name']}" for i, it in enumerate(items))
+    elif mode == "raqam":
+        head, tags, what = "👕 Klub, yillar va raqam: bu qaysi futbolchi?", "#futbol #football #futbolchi " + base, "futbolchi"
+        answers = "\n".join(f"{i+1}. {it['clubs'][0][1]}, {it['shirt']['num']} — {it['name']}" for i, it in enumerate(items))
+    elif mode == "uzbek":
+        head, tags, what = "🇺🇿 Bu klub qaysi shahardan?", "#oʻzbekfutboli #superliga #futbol " + base, "klub"
+        answers = "\n".join(f"{i+1}. {it['name']} — {it['cap']}" for i, it in enumerate(items))
     elif mode == "tuman":
         rname = _region_names().get(items[0]["region"], "") if items else ""
         head, tags, what = f"🇺🇿 {rname}: bu qaysi tuman?", "#oʻzbekiston #tumanlar #geografiya " + base, "tuman"
@@ -300,13 +403,18 @@ def captions(mode: str, items: list[dict]) -> dict:
     else:  # davlat, globus
         head, tags, what = "🌍 Bu qaysi davlat?", "#geografiya #buqaysidavlat " + base, "davlat"
         answers = "\n".join(f"{i+1}. {it['name']}" for i, it in enumerate(items))
-    insta = f"{head} {n} ta savol — osondan qiyinga!\nNechtasini topdingiz? Izohda yozing 👇\n\nHar kuni yangi viktorina — obuna bo‘ling: @geoilm\n\n{tags}"
+    promo = f"Bu savollar sizga oson tuyuldimi? 😏\nQiyinroqlari {PROMO}'da kutmoqda 🎮\n\n" if PROMO else ""
+    insta = f"{head} {n} ta savol — osondan qiyinga!\nNechtasini topdingiz? Izohda yozing 👇\n\n{promo}Har kuni yangi viktorina — obuna bo‘ling: @geoilm\n\n{tags}"
     title = {"davlat": "Bu qaysi davlat? 🌍", "poytaxt": "Poytaxti qaysi? 🏛", "futbolchi": "Bu qaysi futbolchi? ⚽",
              "viloyat": "Bu qaysi viloyat? 🇺🇿", "tuman": "Bu qaysi tuman? 🇺🇿", "globus": "Globusdan toping: bu qaysi davlat? 🌍",
-             "globus_poytaxt": "Poytaxti qaysi? 🌍🏛",
+             "globus_poytaxt": "Poytaxti qaysi? 🌍🏛", "stadion": "Qaysi klubning stadioni? 🏟",
+             "terma": "Qaysi terma jamoa? ⚽", "kimkop": "Kim ko‘proq? ⚽", "raqam": "Raqamdan toping: bu qaysi futbolchi? 👕",
+             "uzbek": "Bu klub qaysi shahardan? 🇺🇿⚽",
              "futbolchi_globus": "Transfer yo‘lidan toping: bu qaysi futbolchi? ⚽🌍"}[mode]
     credit = {"viloyat": "\n\nXarita: geoBoundaries, © OpenStreetMap hissadorlari (ODbL)",
               "tuman": "\n\nXarita: © OpenStreetMap hissadorlari (ODbL)"}.get(mode, "")
+    if mode == "stadion":
+        credit = "\n\nSuratlar (Wikimedia Commons): " + "; ".join(f"{it['stadium']} — {it['author'] or 'muallif'} ({it['license']})" for it in items)
     flag = OUT / "tts_used.flag"
     if flag.exists() and flag.read_text() == "1":
         credit += "\nOvoz: Navoiy TTS (sun’iy intellekt)"

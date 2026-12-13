@@ -1,23 +1,28 @@
 ﻿name: GeoIlm quiz
 
-# Toshkent vaqti = UTC + 5. Kuniga ANIQ 3 ta video: 06:20 davlat, 19:00 futbolchi, 21:00 poytaxt.
-# Har format uchun +1 soatlik zaxira jadval bor: GitHub asosiy ishni o'tkazib yuborsa, zaxira yuboradi;
-# asosiy ish bajarilgan bo'lsa (data/sent.json), zaxira hech narsa yubormaydi.
+# Kuniga 3 ta video, Toshkent vaqti (UTC+5) bilan ANIQ 07:00, 12:00, 19:00 da botga keladi.
+# Ish ~1,5 soat oldin boshlanadi: video oldindan yasaladi va aniq vaqtgacha kutib turadi
+# (GitHub jadvali ba'zan 10-40 daqiqa kechikadi). Zaxira ish: asosiy ish ishlamay qolsa yuboradi,
+# yuborilgan bo'lsa (data/sent.json) hech narsa qilmaydi. Noutbuk yoqiq bo'lishi shart emas.
 on:
   schedule:
-    - cron: "20 1 * * *"    # 06:20 Toshkent (1-slot)
-    - cron: "20 2 * * *"    #   zaxira
-    - cron: "0 14 * * *"    # 19:00 Toshkent (2-slot)
-    - cron: "0 15 * * *"    #   zaxira
-    - cron: "0 16 * * *"    # 21:00 Toshkent (3-slot)
-    - cron: "0 17 * * *"    #   zaxira
-  workflow_dispatch:         # qo'lda ishga tushirish (har doim yuboradi)
+    - cron: "27 0 * * *"     # 05:27 -> 07:00 video (0-slot)
+    - cron: "7 1 * * *"      #   zaxira
+    - cron: "27 5 * * *"     # 10:27 -> 12:00 video (1-slot)
+    - cron: "7 6 * * *"      #   zaxira
+    - cron: "27 12 * * *"    # 17:27 -> 19:00 video (2-slot)
+    - cron: "7 13 * * *"     #   zaxira
+  workflow_dispatch:          # qo'lda: Actions -> GeoIlm quiz -> Run workflow
     inputs:
-      mode:
-        description: "Format"
+      slot:
+        description: "Slot: 0 = 07:00, 1 = 12:00, 2 = 19:00"
         type: choice
-        default: globus
-        options: [globus, globus_poytaxt, futbolchi, poytaxt, davlat, viloyat, tuman]
+        default: "0"
+        options: ["0", "1", "2"]
+      now:
+        description: "Kutmasdan darrov yuborish"
+        type: boolean
+        default: true
 
 permissions:
   contents: write            # data/used.json va data/sent.json ni repoga qaytarib yozish uchun
@@ -29,42 +34,46 @@ concurrency:
 jobs:
   quiz:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 170
+    env:
+      GEOILM_GLOBE3D: "1"
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      TG_MANUAL_CHAT_IDS: ${{ secrets.TG_MANUAL_CHAT_IDS }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }    # zaxira ish eng so'nggi sent.json ni ko'rishi uchun
 
-      - name: Format va takror tekshiruvi
+      - name: Slot va takror tekshiruvi
         id: plan
         env:
           EVENT: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
-          INPUT_MODE: ${{ github.event.inputs.mode }}
+          IN_SLOT: ${{ github.event.inputs.slot }}
+          IN_NOW: ${{ github.event.inputs.now }}
         run: |
           if [ "$EVENT" = "schedule" ]; then
             case "$CRON" in
-              "20 1 * * *"|"20 2 * * *") SLOT=0 ;;   # 06:20 (zaxira 07:20)
-              "0 14 * * *"|"0 15 * * *") SLOT=1 ;;   # 19:00 (zaxira 20:00)
-              "0 16 * * *"|"0 17 * * *") SLOT=2 ;;   # 21:00 (zaxira 22:00)
+              "27 0 * * *"|"7 1 * * *") SLOT=0 ;;
+              "27 5 * * *"|"7 6 * * *") SLOT=1 ;;
+              "27 12 * * *"|"7 13 * * *") SLOT=2 ;;
               *) echo "::error::Noma'lum jadval: $CRON"; exit 1 ;;
             esac
-            MODE=$(python3 -c "import generate; print(generate.mode_for_now($SLOT))")
-            python3 sent_log.py check "$MODE" >> "$GITHUB_OUTPUT"
+            NOW=""
           else
-            MODE="${INPUT_MODE:-davlat}"
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+            SLOT="$IN_SLOT"; [ "$IN_NOW" = "true" ] && NOW="--now" || NOW=""
           fi
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          echo "Format: $MODE"
+          MODE=$(python3 -c "import generate; print(generate.slot_mode($SLOT))")
+          python3 sent_log.py check "$MODE" >> "$GITHUB_OUTPUT"
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "now=$NOW" >> "$GITHUB_OUTPUT"
+          echo "Slot $SLOT, format: $MODE"
 
       - name: Bugun allaqachon yuborilgan
         if: steps.plan.outputs.skip == 'true'
-        run: echo "Bugungi ${{ steps.plan.outputs.mode }} videosi yuborilgan, zaxira ish o'tkazib yuboriladi."
+        run: echo "Bu slot videosi bugun yuborilgan, zaxira ish o'tkazib yuboriladi."
 
-      - name: Secretlar tekshiruvi (bo'sh bo'lsa darrov to'xtaydi)
+      - name: Secretlar tekshiruvi
         if: steps.plan.outputs.skip != 'true'
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_MANUAL_CHAT_IDS: ${{ secrets.TG_MANUAL_CHAT_IDS }}
         run: |
           for v in TG_BOT_TOKEN TG_MANUAL_CHAT_IDS; do
             if [ -z "${!v}" ]; then echo "::error::Secret $v kiritilmagan: Settings -> Secrets and variables -> Actions"; exit 1; fi
@@ -78,9 +87,19 @@ jobs:
         if: steps.plan.outputs.skip != 'true'
         with: { node-version: 20, cache: npm, cache-dependency-path: quiz_generator/package-lock.json }
 
-      - name: Tizim paketlari (ffmpeg, emoji shrift)
+      - name: Sun'iy yo'ldosh plitkalari keshi
         if: steps.plan.outputs.skip != 'true'
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+        uses: actions/cache@v4
+        with:
+          path: |
+            quiz_generator/tex/tiles
+            quiz_generator/tex/patch
+          key: tex-${{ github.run_id }}
+          restore-keys: tex-
+
+      - name: Tizim paketlari (ffmpeg, shriftlar)
+        if: steps.plan.outputs.skip != 'true'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji fonts-noto-core
 
       - name: Kutubxonalar
         if: steps.plan.outputs.skip != 'true'
@@ -89,13 +108,9 @@ jobs:
           npm ci --prefix quiz_generator
           npx --prefix quiz_generator playwright install --with-deps chromium
 
-      - name: Video yasash va joylash
+      - name: Video yasash va vaqtida yuborish
         if: steps.plan.outputs.skip != 'true'
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
-          TG_MANUAL_CHAT_IDS: ${{ secrets.TG_MANUAL_CHAT_IDS }}
-        run: python run_quiz.py --manual --mode ${{ steps.plan.outputs.mode }}
+        run: python cloud_slot.py ${{ steps.plan.outputs.slot }} ${{ steps.plan.outputs.now }}
 
       - name: Holatni saqlash (used.json, sent.json)
         if: always() && steps.plan.outputs.skip != 'true'
@@ -107,8 +122,5 @@ jobs:
 
       - name: Xato bo'lsa Telegramga xabar
         if: failure()
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
         run: |
           [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_ADMIN_CHAT_ID" ] && curl -s "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" -d chat_id="$TG_ADMIN_CHAT_ID" -d text="GeoIlm: video yasashda xato. Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true

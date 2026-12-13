@@ -261,6 +261,11 @@
      "2007–2012"
     ],
     [
+     "IT",
+     "Milan",
+     "2009–2010"
+    ],
+    [
      "FR",
      "Paris Saint-Germain",
      "2013"
@@ -293,9 +298,14 @@
      "2013–2014"
     ],
     [
+     "BR",
+     "São Paulo",
+     "2014"
+    ],
+    [
      "US",
      "Orlando City",
-     "2015–2017"
+     "2014–2017"
     ]
    ]
   },
@@ -323,6 +333,11 @@
      "US",
      "D.C. United",
      "2018–2019"
+    ],
+    [
+     "ENG",
+     "Derby County",
+     "2020–2021"
     ]
    ]
   },
@@ -340,6 +355,11 @@
      "ENG",
      "Chelsea",
      "2014–2016"
+    ],
+    [
+     "IT",
+     "Fiorentina",
+     "2015"
     ],
     [
      "IT",
@@ -387,6 +407,11 @@
      "ES",
      "Atlético Madrid",
      "2020–2022"
+    ],
+    [
+     "UY",
+     "Nacional",
+     "2022"
     ],
     [
      "BR",
@@ -440,12 +465,17 @@
     [
      "BE",
      "Genk",
-     "2010–2012"
+     "2008–2012"
     ],
     [
      "ENG",
      "Chelsea",
      "2012–2014"
+    ],
+    [
+     "DE",
+     "Werder Bremen",
+     "2012–2013"
     ],
     [
      "DE",
@@ -512,6 +542,11 @@
    "clubs": [
     [
      "NO",
+     "Bryne",
+     "2016–2017"
+    ],
+    [
+     "NO",
      "Molde",
      "2017–2019"
     ],
@@ -537,6 +572,11 @@
    "name": "Robert Levandovski",
    "nat": "PL",
    "clubs": [
+    [
+     "PL",
+     "Znicz Pruszków",
+     "2006–2008"
+    ],
     [
      "PL",
      "Lech Poznań",
@@ -582,7 +622,7 @@
     [
      "IT",
      "Milan",
-     "2014–2016"
+     "2014–2015"
     ],
     [
      "ES",
@@ -677,6 +717,11 @@
    "clubs": [
     [
      "ES",
+     "Real Madrid",
+     "1997–2000"
+    ],
+    [
+     "ES",
      "Mallorca",
      "2000–2004"
     ],
@@ -701,9 +746,29 @@
      "2013–2014"
     ],
     [
+     "ENG",
+     "Everton",
+     "2014–2015"
+    ],
+    [
+     "IT",
+     "Sampdoria",
+     "2015"
+    ],
+    [
      "TR",
      "Antalyaspor",
      "2015–2018"
+    ],
+    [
+     "TR",
+     "Konyaspor",
+     "2018"
+    ],
+    [
+     "QA",
+     "Qatar SC",
+     "2018–2019"
     ]
    ]
   },
@@ -782,6 +847,11 @@
      "2006–2009"
     ],
     [
+     "IT",
+     "Milan",
+     "2008–2009"
+    ],
+    [
      "UA",
      "Dynamo Kyiv",
      "2009–2012"
@@ -816,7 +886,12 @@
     [
      "TR",
      "Fenerbahçe",
-     "2021–2023"
+     "2021–2022"
+    ],
+    [
+     "TR",
+     "Başakşehir",
+     "2022–2023"
     ]
    ]
   },
@@ -828,7 +903,7 @@
     [
      "ES",
      "Sevilla",
-     "2003–2005"
+     "2004–2005"
     ],
     [
      "ES",
@@ -848,7 +923,7 @@
     [
      "MX",
      "Monterrey",
-     "2024–"
+     "2025–"
     ]
    ]
   },
@@ -993,7 +1068,7 @@
     [
      "ENG",
      "Manchester United",
-     "2009–2012"
+     "2011–2012"
     ],
     [
      "IT",
@@ -1009,6 +1084,11 @@
      "IT",
      "Juventus",
      "2022–2024"
+    ],
+    [
+     "MC",
+     "Monaco",
+     "2025–"
     ]
    ]
   },
@@ -1120,6 +1200,11 @@
     ],
     [
      "ENG",
+     "West Bromwich",
+     "2012–2013"
+    ],
+    [
+     "ENG",
      "Everton",
      "2014–2017"
     ],
@@ -1140,6 +1225,16 @@
     ],
     [
      "IT",
+     "Inter",
+     "2022–2023"
+    ],
+    [
+     "IT",
+     "Roma",
+     "2023–2024"
+    ],
+    [
+     "IT",
      "Napoli",
      "2024–"
     ]
@@ -1154,6 +1249,11 @@
      "DE",
      "Bayern München",
      "2007–2014"
+    ],
+    [
+     "DE",
+     "Bayer Leverkusen",
+     "2009–2010"
     ],
     [
      "ES",
@@ -1200,6 +1300,381 @@
      "2015–2020"
     ]
    ]
+  },
+  {
+   "id": "owen",
+   "name": "Maykl Ouen",
+   "nat": "GB",
+   "clubs": [
+    [
+     "ENG",
+     "Liverpool",
+     "1996–2004"
+    ],
+    [
+     "ES",
+     "Real Madrid",
+     "2004–2005"
+    ],
+    [
+     "ENG",
+     "Newcastle",
+     "2005–2009"
+    ],
+    [
+     "ENG",
+     "Manchester United",
+     "2009–2012"
+    ],
+    [
+     "ENG",
+     "Stoke City",
+     "2012–2013"
+    ]
+   ]
+  },
+  {
+   "id": "klose",
+   "name": "Miroslav Kloze",
+   "nat": "DE",
+   "clubs": [
+    [
+     "DE",
+     "Homburg",
+     "1998–1999"
+    ],
+    [
+     "DE",
+     "Kaiserslautern",
+     "1999–2004"
+    ],
+    [
+     "DE",
+     "Werder Bremen",
+     "2004–2007"
+    ],
+    [
+     "DE",
+     "Bayern München",
+     "2007–2011"
+    ],
+    [
+     "IT",
+     "Lazio",
+     "2011–2016"
+    ]
+   ]
+  },
+  {
+   "id": "robben",
+   "name": "Aryen Robben",
+   "nat": "NL",
+   "clubs": [
+    [
+     "NL",
+     "Groningen",
+     "2000–2002"
+    ],
+    [
+     "NL",
+     "PSV",
+     "2002–2004"
+    ],
+    [
+     "ENG",
+     "Chelsea",
+     "2004–2007"
+    ],
+    [
+     "ES",
+     "Real Madrid",
+     "2007–2009"
+    ],
+    [
+     "DE",
+     "Bayern München",
+     "2009–2019"
+    ],
+    [
+     "NL",
+     "Groningen",
+     "2020–2021"
+    ]
+   ]
+  },
+  {
+   "id": "coutinho",
+   "name": "Filipe Koutinyo",
+   "nat": "BR",
+   "clubs": [
+    [
+     "BR",
+     "Vasco da Gama",
+     "2009–2010"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2010–2013"
+    ],
+    [
+     "ES",
+     "Espanyol",
+     "2012"
+    ],
+    [
+     "ENG",
+     "Liverpool",
+     "2013–2018"
+    ],
+    [
+     "ES",
+     "Barcelona",
+     "2018–2022"
+    ],
+    [
+     "DE",
+     "Bayern München",
+     "2019–2020"
+    ],
+    [
+     "ENG",
+     "Aston Villa",
+     "2022–2024"
+    ],
+    [
+     "QA",
+     "Al-Duhail",
+     "2023–2024"
+    ],
+    [
+     "BR",
+     "Vasco da Gama",
+     "2024–"
+    ]
+   ]
+  },
+  {
+   "id": "vandijk",
+   "name": "Virjil van Deyk",
+   "nat": "NL",
+   "clubs": [
+    [
+     "NL",
+     "Groningen",
+     "2011–2013"
+    ],
+    [
+     "SCT",
+     "Celtic",
+     "2013–2015"
+    ],
+    [
+     "ENG",
+     "Southampton",
+     "2015–2018"
+    ],
+    [
+     "ENG",
+     "Liverpool",
+     "2018–"
+    ]
+   ]
+  },
+  {
+   "id": "balotelli",
+   "name": "Mario Balotelli",
+   "nat": "IT",
+   "clubs": [
+    [
+     "IT",
+     "Inter",
+     "2007–2010"
+    ],
+    [
+     "ENG",
+     "Manchester City",
+     "2010–2013"
+    ],
+    [
+     "IT",
+     "Milan",
+     "2013–2014"
+    ],
+    [
+     "ENG",
+     "Liverpool",
+     "2014–2016"
+    ],
+    [
+     "IT",
+     "Milan",
+     "2015–2016"
+    ],
+    [
+     "FR",
+     "Nice",
+     "2016–2019"
+    ],
+    [
+     "FR",
+     "Marseille",
+     "2019"
+    ],
+    [
+     "IT",
+     "Brescia",
+     "2019–2020"
+    ],
+    [
+     "TR",
+     "Adana Demirspor",
+     "2021–2022"
+    ],
+    [
+     "IT",
+     "Genoa",
+     "2024–2025"
+    ]
+   ]
+  },
+  {
+   "id": "fabregas",
+   "name": "Sesk Fabregas",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ENG",
+     "Arsenal",
+     "2003–2011"
+    ],
+    [
+     "ES",
+     "Barcelona",
+     "2011–2014"
+    ],
+    [
+     "ENG",
+     "Chelsea",
+     "2014–2019"
+    ],
+    [
+     "MC",
+     "Monaco",
+     "2019–2022"
+    ],
+    [
+     "IT",
+     "Como",
+     "2022–2023"
+    ]
+   ]
+  },
+  {
+   "id": "giroud",
+   "name": "Oliv'ye Jiru",
+   "nat": "FR",
+   "clubs": [
+    [
+     "FR",
+     "Grenoble",
+     "2005–2008"
+    ],
+    [
+     "FR",
+     "Tours",
+     "2008–2010"
+    ],
+    [
+     "FR",
+     "Montpellier",
+     "2010–2012"
+    ],
+    [
+     "ENG",
+     "Arsenal",
+     "2012–2018"
+    ],
+    [
+     "ENG",
+     "Chelsea",
+     "2018–2021"
+    ],
+    [
+     "IT",
+     "Milan",
+     "2021–2024"
+    ],
+    [
+     "US",
+     "LAFC",
+     "2024–2025"
+    ],
+    [
+     "FR",
+     "Lille",
+     "2025–"
+    ]
+   ]
+  },
+  {
+   "id": "sneijder",
+   "name": "Ues Sneydeyr",
+   "nat": "NL",
+   "clubs": [
+    [
+     "NL",
+     "Ajax",
+     "2002–2007"
+    ],
+    [
+     "ES",
+     "Real Madrid",
+     "2007–2009"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2009–2013"
+    ],
+    [
+     "TR",
+     "Galatasaray",
+     "2013–2017"
+    ],
+    [
+     "FR",
+     "Nice",
+     "2017–2018"
+    ],
+    [
+     "QA",
+     "Al-Gharafa",
+     "2018–2019"
+    ]
+   ]
+  },
+  {
+   "id": "xusanov",
+   "name": "Abduqodir Xusanov",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "BY",
+     "Energetik-BGU",
+     "2021–2023"
+    ],
+    [
+     "FR",
+     "Lens",
+     "2023–2025"
+    ],
+    [
+     "ENG",
+     "Manchester City",
+     "2025–"
+    ]
+   ]
   }
  ],
  "qiyin": [
@@ -1212,6 +1687,16 @@
      "HR",
      "Dinamo Zagreb",
      "2003–2008"
+    ],
+    [
+     "BA",
+     "Zrinjski Mostar",
+     "2003–2004"
+    ],
+    [
+     "HR",
+     "Inter Zaprešić",
+     "2004–2005"
     ],
     [
      "ENG",
@@ -1305,7 +1790,12 @@
     [
      "SA",
      "Al-Ittihad",
-     "2023–"
+     "2023–2026"
+    ],
+    [
+     "SA",
+     "Al-Hilal",
+     "2026–"
     ]
    ]
   },
@@ -1507,12 +1997,22 @@
     [
      "BR",
      "Flamengo",
-     "1995–1996"
+     "1995–1999"
     ],
     [
      "ES",
      "Valencia",
-     "1996"
+     "1996–1998"
+    ],
+    [
+     "BR",
+     "Vasco da Gama",
+     "2000–2002"
+    ],
+    [
+     "BR",
+     "Fluminense",
+     "2002–2004"
     ]
    ]
   },
@@ -2097,6 +2597,21 @@
      "GR",
      "Olympiacos",
      "2004–2007"
+    ],
+    [
+     "GR",
+     "AEK Athens",
+     "2007–2008"
+    ],
+    [
+     "UZ",
+     "Bunyodkor",
+     "2008–2010"
+    ],
+    [
+     "BR",
+     "São Paulo",
+     "2011"
     ]
    ]
   },
@@ -2136,9 +2651,19 @@
      "2013–2015"
     ],
     [
+     "AR",
+     "Boca Juniors",
+     "2015–2016"
+    ],
+    [
      "CN",
      "Shanghai Shenhua",
      "2017"
+    ],
+    [
+     "AR",
+     "Boca Juniors",
+     "2018–2021"
     ]
    ]
   },
@@ -2168,9 +2693,29 @@
      "2013–2019"
     ],
     [
+     "ENG",
+     "Manchester United",
+     "2014–2015"
+    ],
+    [
+     "ENG",
+     "Chelsea",
+     "2015–2016"
+    ],
+    [
      "TR",
      "Galatasaray",
      "2019–2021"
+    ],
+    [
+     "ES",
+     "Rayo Vallecano",
+     "2021–2023"
+    ],
+    [
+     "CO",
+     "Millonarios",
+     "2024–2025"
     ]
    ]
   },
@@ -2203,6 +2748,450 @@
      "ENG",
      "Manchester City",
      "2010–2018"
+    ]
+   ]
+  },
+  {
+   "id": "xabialonso",
+   "name": "Shabi Alonso",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "Real Sociedad",
+     "2000–2004"
+    ],
+    [
+     "ES",
+     "Eibar",
+     "2000–2001"
+    ],
+    [
+     "ENG",
+     "Liverpool",
+     "2004–2009"
+    ],
+    [
+     "ES",
+     "Real Madrid",
+     "2009–2014"
+    ],
+    [
+     "DE",
+     "Bayern München",
+     "2014–2017"
+    ]
+   ]
+  },
+  {
+   "id": "mascherano",
+   "name": "Xavyer Maskerano",
+   "nat": "AR",
+   "clubs": [
+    [
+     "AR",
+     "River Plate",
+     "2003–2005"
+    ],
+    [
+     "BR",
+     "Corinthians",
+     "2005–2006"
+    ],
+    [
+     "ENG",
+     "West Ham",
+     "2006–2007"
+    ],
+    [
+     "ENG",
+     "Liverpool",
+     "2007–2010"
+    ],
+    [
+     "ES",
+     "Barcelona",
+     "2010–2018"
+    ],
+    [
+     "CN",
+     "Hebei",
+     "2018–2019"
+    ],
+    [
+     "AR",
+     "Estudiantes",
+     "2019–2020"
+    ]
+   ]
+  },
+  {
+   "id": "keane",
+   "name": "Robbi Kin",
+   "nat": "IE",
+   "clubs": [
+    [
+     "ENG",
+     "Wolverhampton",
+     "1997–1999"
+    ],
+    [
+     "ENG",
+     "Coventry City",
+     "1999–2000"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2000–2001"
+    ],
+    [
+     "ENG",
+     "Leeds United",
+     "2001–2002"
+    ],
+    [
+     "ENG",
+     "Tottenham",
+     "2002–2008"
+    ],
+    [
+     "ENG",
+     "Liverpool",
+     "2008–2009"
+    ],
+    [
+     "ENG",
+     "Tottenham",
+     "2009–2011"
+    ],
+    [
+     "US",
+     "LA Galaxy",
+     "2011–2016"
+    ],
+    [
+     "IN",
+     "ATK",
+     "2017–2018"
+    ]
+   ]
+  },
+  {
+   "id": "ribery",
+   "name": "Frank Riberi",
+   "nat": "FR",
+   "clubs": [
+    [
+     "FR",
+     "Boulogne",
+     "2000–2002"
+    ],
+    [
+     "FR",
+     "Alès",
+     "2002–2003"
+    ],
+    [
+     "FR",
+     "Brest",
+     "2003–2004"
+    ],
+    [
+     "FR",
+     "Metz",
+     "2004–2005"
+    ],
+    [
+     "TR",
+     "Galatasaray",
+     "2005"
+    ],
+    [
+     "FR",
+     "Marseille",
+     "2005–2007"
+    ],
+    [
+     "DE",
+     "Bayern München",
+     "2007–2019"
+    ],
+    [
+     "IT",
+     "Fiorentina",
+     "2019–2021"
+    ],
+    [
+     "IT",
+     "Salernitana",
+     "2021–2022"
+    ]
+   ]
+  },
+  {
+   "id": "forlan",
+   "name": "Diyego Forlan",
+   "nat": "UY",
+   "clubs": [
+    [
+     "AR",
+     "Independiente",
+     "1998–2002"
+    ],
+    [
+     "ENG",
+     "Manchester United",
+     "2002–2004"
+    ],
+    [
+     "ES",
+     "Villarreal",
+     "2004–2007"
+    ],
+    [
+     "ES",
+     "Atlético Madrid",
+     "2007–2011"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2011–2012"
+    ],
+    [
+     "BR",
+     "Internacional",
+     "2012–2014"
+    ],
+    [
+     "JP",
+     "Cerezo Osaka",
+     "2014–2015"
+    ],
+    [
+     "UY",
+     "Peñarol",
+     "2015–2016"
+    ]
+   ]
+  },
+  {
+   "id": "villa",
+   "name": "David Vilya",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "Sporting Gijón",
+     "2001–2003"
+    ],
+    [
+     "ES",
+     "Real Zaragoza",
+     "2003–2005"
+    ],
+    [
+     "ES",
+     "Valencia",
+     "2005–2010"
+    ],
+    [
+     "ES",
+     "Barcelona",
+     "2010–2013"
+    ],
+    [
+     "ES",
+     "Atlético Madrid",
+     "2013–2014"
+    ],
+    [
+     "US",
+     "New York City",
+     "2014–2018"
+    ],
+    [
+     "JP",
+     "Vissel Kobe",
+     "2019"
+    ]
+   ]
+  },
+  {
+   "id": "rakitic",
+   "name": "Ivan Rakitich",
+   "nat": "HR",
+   "clubs": [
+    [
+     "CH",
+     "Basel",
+     "2005–2007"
+    ],
+    [
+     "DE",
+     "Schalke 04",
+     "2007–2011"
+    ],
+    [
+     "ES",
+     "Sevilla",
+     "2011–2014"
+    ],
+    [
+     "ES",
+     "Barcelona",
+     "2014–2020"
+    ],
+    [
+     "ES",
+     "Sevilla",
+     "2020–2024"
+    ],
+    [
+     "SA",
+     "Al-Shabab",
+     "2024"
+    ],
+    [
+     "HR",
+     "Hajduk Split",
+     "2024–2025"
+    ]
+   ]
+  },
+  {
+   "id": "reus",
+   "name": "Marko Roys",
+   "nat": "DE",
+   "clubs": [
+    [
+     "DE",
+     "Rot Weiss Ahlen",
+     "2006–2009"
+    ],
+    [
+     "DE",
+     "Borussia Mönchengladbach",
+     "2009–2012"
+    ],
+    [
+     "DE",
+     "Borussia Dortmund",
+     "2012–2024"
+    ],
+    [
+     "US",
+     "LA Galaxy",
+     "2024–"
+    ]
+   ]
+  },
+  {
+   "id": "vidic",
+   "name": "Nemanya Vidich",
+   "nat": "RS",
+   "clubs": [
+    [
+     "RS",
+     "Crvena zvezda",
+     "2000–2004"
+    ],
+    [
+     "RU",
+     "Spartak Moskva",
+     "2004–2006"
+    ],
+    [
+     "ENG",
+     "Manchester United",
+     "2006–2014"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2014–2016"
+    ]
+   ]
+  },
+  {
+   "id": "fayzullayev",
+   "name": "Abbosbek Fayzullayev",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "UZ",
+     "Paxtakor",
+     "2021–2022"
+    ],
+    [
+     "RU",
+     "CSKA Moskva",
+     "2022–2025"
+    ],
+    [
+     "TR",
+     "Başakşehir",
+     "2025–"
+    ]
+   ]
+  },
+  {
+   "id": "ahmedov",
+   "name": "Odil Ahmedov",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "UZ",
+     "Paxtakor",
+     "2006–2011"
+    ],
+    [
+     "RU",
+     "Anzhi",
+     "2011–2014"
+    ],
+    [
+     "RU",
+     "Krasnodar",
+     "2014–2017"
+    ],
+    [
+     "CN",
+     "Shanghai SIPG",
+     "2017–2020"
+    ]
+   ]
+  },
+  {
+   "id": "djeparov",
+   "name": "Server Jeparov",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "UZ",
+     "Paxtakor",
+     "2004–2007"
+    ],
+    [
+     "UZ",
+     "Bunyodkor",
+     "2008–2010"
+    ],
+    [
+     "KR",
+     "FC Seoul",
+     "2010"
+    ],
+    [
+     "SA",
+     "Al-Shabab",
+     "2010–2012"
+    ],
+    [
+     "KR",
+     "Seongnam",
+     "2013"
     ]
    ]
   }

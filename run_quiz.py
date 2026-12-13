@@ -14,7 +14,7 @@ try:
 except ImportError:
     pass
 
-from generate import pick_questions, build_video, captions, mark_used, mode_for_now, MODES
+from generate import pick_questions, build_video, captions, mark_used, mode_for_now, MODES, ALIASES
 from publishers import telegram
 import sent_log
 
@@ -33,6 +33,7 @@ def main():
     args = ap.parse_args()
 
     mode = args.mode or mode_for_now()
+    mode = ALIASES.get(mode, mode)
     print("Format:", mode)
     try:
         items = pick_questions(mode, region=args.region) if mode == "tuman" else pick_questions(mode)
@@ -54,6 +55,7 @@ def main():
         print("Botga yuborildi:", ", ".join(chats))
         if not args.keep:
             Path(video).unlink(missing_ok=True)
+            Path(str(video)[:-4] + "_tg.mp4").unlink(missing_ok=True)
         return 0
     results, ok = [], 0
     targets = [p.strip() for p in args.only.split(",") if p.strip()]
