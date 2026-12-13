@@ -1,94 +1,91 @@
 ﻿name: GeoIlm quiz
 
 # Kuniga 3 ta video, Toshkent vaqti (UTC+5) bilan ANIQ 07:00, 12:00, 19:00 da botga keladi.
-# Ish ~1,5 soat oldin boshlanadi: video oldindan yasaladi va aniq vaqtgacha kutib turadi
-# (GitHub jadvali ba'zan 10-40 daqiqa kechikadi). Zaxira ish: asosiy ish ishlamay qolsa yuboradi,
-# yuborilgan bo'lsa (data/sent.json) hech narsa qilmaydi. Noutbuk yoqiq bo'lishi shart emas.
+#
+# ZANJIR: GitHub jadvali (cron) bu repoda soatlab kechikadi, shuning uchun asosiy mexanizm — zanjir:
+# har bir ish videoni yuborgach, keyingi slot ishini o'zi ishga tushiradi (workflow_dispatch). U ish
+# keyingi videogacha kutadi (kerak bo'lsa 5,5 soatdan keyin o'zini qayta ishga tushirib "estafeta"),
+# video ~1,5 soat oldin yasaladi va aniq vaqtda yuboriladi.
+# Cron — faqat zaxira: zanjir uzilsa tiklaydi. Video ikki marta ketmaydi (data/sent.json).
 on:
   schedule:
-    - cron: "27 0 * * *"     # 05:27 -> 07:00 video (0-slot)
-    - cron: "7 1 * * *"      #   zaxira
-    - cron: "27 5 * * *"     # 10:27 -> 12:00 video (1-slot)
-    - cron: "7 6 * * *"      #   zaxira
-    - cron: "27 12 * * *"    # 17:27 -> 19:00 video (2-slot)
-    - cron: "7 13 * * *"     #   zaxira
-  workflow_dispatch:          # qo'lda: Actions -> GeoIlm quiz -> Run workflow
+    - cron: "27 0 * * *"     # 07:00 sloti (zaxira)
+    - cron: "7 1 * * *"
+    - cron: "27 5 * * *"     # 12:00 sloti (zaxira)
+    - cron: "7 6 * * *"
+    - cron: "27 12 * * *"    # 19:00 sloti (zaxira)
+    - cron: "7 13 * * *"
+  workflow_dispatch:          # qo'lda yoki zanjir: Actions -> GeoIlm quiz -> Run workflow
     inputs:
       slot:
         description: "Slot: 0 = 07:00, 1 = 12:00, 2 = 19:00"
         type: choice
         default: "0"
         options: ["0", "1", "2"]
+      date:
+        description: "Sana (YYYY-MM-DD, Toshkent). Bo'sh = bugun"
+        required: false
+        default: ""
       now:
         description: "Kutmasdan darrov yuborish"
         type: boolean
-        default: true
+        default: false
 
 permissions:
-  contents: write            # data/used.json va data/sent.json ni repoga qaytarib yozish uchun
+  contents: write            # data/used.json va data/sent.json
+  actions: write             # zanjir: keyingi ishni ishga tushirish
 
 concurrency:
-  group: geoilm
+  group: geoilm-slot-${{ github.event.inputs.slot || ((contains(github.event.schedule, ' 0 ') || contains(github.event.schedule, ' 1 ')) && '0' || ((contains(github.event.schedule, ' 5 ') || contains(github.event.schedule, ' 6 ')) && '1' || '2')) }}
   cancel-in-progress: false
 
 jobs:
   quiz:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 355
     env:
       GEOILM_GLOBE3D: "1"
       TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
       TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
       TG_MANUAL_CHAT_IDS: ${{ secrets.TG_MANUAL_CHAT_IDS }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }    # zaxira ish eng so'nggi sent.json ni ko'rishi uchun
+        with: { ref: main }
 
-      - name: Slot va takror tekshiruvi
+      - name: Slot, sana va kutish (estafeta)
         id: plan
         env:
           EVENT: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_SLOT: ${{ github.event.inputs.slot }}
+          IN_DATE: ${{ github.event.inputs.date }}
           IN_NOW: ${{ github.event.inputs.now }}
+        run: python3 cloud_chain.py plan
+
+      - name: Eng so'nggi holatni olish va takror tekshiruvi
+        id: check
+        if: steps.plan.outputs.relay != 'true'
         run: |
-          if [ "$EVENT" = "schedule" ]; then
-            case "$CRON" in
-              "27 0 * * *"|"7 1 * * *") SLOT=0 ;;
-              "27 5 * * *"|"7 6 * * *") SLOT=1 ;;
-              "27 12 * * *"|"7 13 * * *") SLOT=2 ;;
-              *) echo "::error::Noma'lum jadval: $CRON"; exit 1 ;;
-            esac
-            NOW=""
-          else
-            SLOT="$IN_SLOT"; [ "$IN_NOW" = "true" ] && NOW="--now" || NOW=""
-          fi
-          MODE=$(python3 -c "import generate; print(generate.slot_mode($SLOT))")
+          git pull -q origin main || true
+          MODE=$(python3 -c "import generate; print(generate.slot_mode(${{ steps.plan.outputs.slot }}))")
           python3 sent_log.py check "$MODE" >> "$GITHUB_OUTPUT"
-          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "now=$NOW" >> "$GITHUB_OUTPUT"
-          echo "Slot $SLOT, format: $MODE"
+          echo "Slot ${{ steps.plan.outputs.slot }}, format: $MODE"
 
       - name: Bugun allaqachon yuborilgan
-        if: steps.plan.outputs.skip == 'true'
-        run: echo "Bu slot videosi bugun yuborilgan, zaxira ish o'tkazib yuboriladi."
-
-      - name: Secretlar tekshiruvi
-        if: steps.plan.outputs.skip != 'true'
-        run: |
-          for v in TG_BOT_TOKEN TG_MANUAL_CHAT_IDS; do
-            if [ -z "${!v}" ]; then echo "::error::Secret $v kiritilmagan: Settings -> Secrets and variables -> Actions"; exit 1; fi
-          done
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip == 'true'
+        run: echo "Bu slot videosi bugun yuborilgan — o'tkazildi."
 
       - uses: actions/setup-python@v5
-        if: steps.plan.outputs.skip != 'true'
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         with: { python-version: "3.11", cache: pip }
 
       - uses: actions/setup-node@v4
-        if: steps.plan.outputs.skip != 'true'
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         with: { node-version: 20, cache: npm, cache-dependency-path: quiz_generator/package-lock.json }
 
       - name: Sun'iy yo'ldosh plitkalari keshi
-        if: steps.plan.outputs.skip != 'true'
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -98,27 +95,31 @@ jobs:
           restore-keys: tex-
 
       - name: Tizim paketlari (ffmpeg, shriftlar)
-        if: steps.plan.outputs.skip != 'true'
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji fonts-noto-core
 
       - name: Kutubxonalar
-        if: steps.plan.outputs.skip != 'true'
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         run: |
           pip install -r requirements.txt
           npm ci --prefix quiz_generator
           npx --prefix quiz_generator playwright install --with-deps chromium
 
       - name: Video yasash va vaqtida yuborish
-        if: steps.plan.outputs.skip != 'true'
+        if: steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         run: python cloud_slot.py ${{ steps.plan.outputs.slot }} ${{ steps.plan.outputs.now }}
 
       - name: Holatni saqlash (used.json, sent.json)
-        if: always() && steps.plan.outputs.skip != 'true'
+        if: always() && steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
         run: |
           git config user.name "geoilm-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/used.json data/sent.json
-          git diff --cached --quiet || (git commit -m "holat yangilandi" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "holat yangilandi" && git pull --rebase -q origin main && git push origin HEAD:main)
+
+      - name: Zanjir — keyingi slotni ishga tushirish
+        if: always() && steps.plan.outputs.relay != 'true' && steps.check.outputs.skip != 'true'
+        run: python3 cloud_chain.py next ${{ steps.plan.outputs.slot }} ${{ steps.plan.outputs.date }}
 
       - name: Xato bo'lsa Telegramga xabar
         if: failure()
