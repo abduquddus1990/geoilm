@@ -33,6 +33,13 @@ def main():
 
     chats = [c.strip() for c in os.environ["TG_MANUAL_CHAT_IDS"].split(",") if c.strip()]
     telegram.send_manual(str(video), cap, chats)
+    if os.getenv("YT_AUTO") == "1" and os.getenv("YT_REFRESH_TOKEN"):   # YouTube'ga avtomatik yuklash
+        try:
+            from publishers import youtube
+            link = youtube.upload(str(video), cap["yt_title"], cap["yt_desc"])
+            print("YouTube:", link, flush=True)
+        except Exception as e:
+            print("YouTube yuklashda xato:", e, flush=True)
     generate.mark_used(mode, items)
     sent_log.record(mode)
     print("Botga yuborildi:", dt.datetime.now(TZ).strftime("%H:%M"), flush=True)
