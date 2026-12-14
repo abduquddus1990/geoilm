@@ -50,6 +50,7 @@ jobs:
       TG_MANUAL_CHAT_IDS: ${{ secrets.TG_MANUAL_CHAT_IDS }}
       GH_TOKEN: ${{ github.token }}
       GEOILM_VOICE: ${{ vars.GEOILM_VOICE }}
+      GEOILM_TTS: ${{ vars.GEOILM_TTS }}
       GEOILM_RATE: ${{ vars.GEOILM_RATE }}
       GEOILM_PITCH: ${{ vars.GEOILM_PITCH }}
       YT_AUTO: ${{ vars.YT_AUTO }}

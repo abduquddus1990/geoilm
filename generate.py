@@ -320,7 +320,7 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
         _run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "44100", dst])
         return str(dst)
 
-    if os.getenv("GEOILM_TTS", "1") == "1":   # bepul Edge TTS: yo'q iboralarni avtomatik o'qitadi
+    if os.getenv("GEOILM_TTS", "0") == "1":   # sukut bo'yicha O'CHIQ, yoqish: Variables GEOILM_TTS=1   # bepul Edge TTS: yo'q iboralarni avtomatik o'qitadi
         try:
             import tts_edge
             tts_edge.ensure_for(mode, items)
