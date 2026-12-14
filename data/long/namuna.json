@@ -1,0 +1,9 @@
+{
+ "title": "Namuna — Hormuz bo'g'ozi (sinov)",
+ "pause": 0.7,
+ "sections": [
+  {"id": "hook", "text": "Dunyo neftining katta qismi bitta tor dengiz yo'lagidan o'tadi. Agar u yopilsa, nima bo'ladi?"},
+  {"id": "joy", "text": "Bu — Hormuz bo'g'ozi. U Fors ko'rfazini Ummon ko'rfazi va ochiq okean bilan bog'laydi. Bir tomonida Eron, ikkinchi tomonida Ummon turadi.", "pause": 1.0},
+  {"id": "yakun", "text": "Keyingi qismda — Suvaysh kanali. Obuna bo'ling, Geoilm bilan dunyoni birga kashf etamiz!"}
+ ]
+}
