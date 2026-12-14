@@ -4,8 +4,6 @@ name: Uzun video ovozi
 # 2) yoki Actions -> "Uzun video ovozi" -> Run workflow -> fayl nomini yoz
 # Natija @geoilmbot'ga keladi: narration.mp3 + subtitles.srt + timeline.json
 on:
-  push:
-    paths: ["data/long/*.json"]
   workflow_dispatch:
     inputs:
       file:
