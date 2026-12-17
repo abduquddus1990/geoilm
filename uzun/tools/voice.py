@@ -19,7 +19,8 @@ def fetch(fid, out):
 async def _tts(series, out):
     import edge_tts
     ep = load_ep(series)
-    work = Path(out).parent / "tts"
+    out = Path(out).resolve()
+    work = out.parent / "tts"
     work.mkdir(parents=True, exist_ok=True)
     parts = []
     for i, s in enumerate(ep["sections"]):
