@@ -1,5 +1,5 @@
 """Bulut (GitHub Actions): bitta slot videosini oldindan yasaydi va aniq vaqtda (Toshkent) botga yuboradi.
-  python cloud_slot.py 0|1|2          # 0 = 07:00, 1 = 12:00, 2 = 19:00
+  python cloud_slot.py 0|1|2          # 0 = 06:00, 1 = 12:00, 2 = 19:00
   python cloud_slot.py 1 --now        # kutmasdan darrov yuborish
 Bugun shu format allaqachon yuborilgan bo'lsa — hech narsa qilmaydi (zaxira ishlar uchun)."""
 import os, sys, time, datetime as dt

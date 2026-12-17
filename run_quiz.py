@@ -39,6 +39,8 @@ def main():
         items = pick_questions(mode, region=args.region) if mode == "tuman" else pick_questions(mode)
     except SystemExit as e:   # masalan HIKOYALAR_TUGADI — adminga xabar
         telegram.notify(f"GeoIlm: {e}")
+        if str(e).startswith("HIKOYALAR_TUGADI"):   # xato emas: navbat bo'sh, yangi ssenariy kutiladi
+            print(e); return 0
         raise
     print("Savollar:", ", ".join(f"{i['name']} ({i['level']})" for i in items))
     video = build_video(mode, items)

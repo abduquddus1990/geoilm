@@ -1,4 +1,4 @@
-"""Futbol viktorinalari uchun qo'lda yozilgan bazalar (data/terma.json, kimkop.json, raqam.json, uzclubs.json).
+"""Futbol viktorinalari uchun qo'lda yozilgan bazalar (data/terma.json, raqam.json, uzclubs.json).
 Faqat o'zgarmaydigan (tarixiy) faktlar: tugagan turnirlar, yakunlangan karyeralar.
   python tools/football_data.py
 """
@@ -65,29 +65,7 @@ TERMA = [
       "Van Breykelen, Van Tiggelen, R. Kuman, Rayxard, Van Arle, E. Kuman, Myuren, Vouters, Vanenburg, Gullit, Van Basten"),
 ]
 
-# ── 2. Kim ko'proq? (ikki futbolchi/murabbiy, o'zgarmaydigan ko'rsatkich) ──
-def K(lvl, kid, q, a, b, win, txt):
-    return lvl, {"id": kid, "q": q, "name": txt, "nat": win, "clubs": [[a[0], a[1], ""], [b[0], b[1], ""]]}
-
-KIMKOP = [
-    K("o", "bdor_messi_ronaldo", "Kim ko‘proq Oltin to‘p yutgan?", ("AR", "Lionel Messi"), ("PT", "Krishtianu Ronaldu"), "AR", "Messi — 8 ta (Ronaldu — 5)"),
-    K("o", "wc_pele_maradona", "Kim ko‘proq jahon chempioni bo‘lgan?", ("BR", "Pele"), ("AR", "Diyego Maradona"), "BR", "Pele — 3 marta (Maradona — 1)"),
-    K("o", "ucl_ronaldo_messi", "Kim ko‘proq Chempionlar ligasini yutgan?", ("AR", "Lionel Messi"), ("PT", "Krishtianu Ronaldu"), "PT", "Ronaldu — 5 ta (Messi — 4)"),
-    K("o", "wcgoals_klose_ronaldo", "Kim jahon chempionatlarida ko‘proq gol urgan?", ("BR", "Ronaldu Nazariu"), ("DE", "Miroslav Kloze"), "DE", "Kloze — 16 gol (Ronaldu — 15)"),
-    K("m", "bdor_platini_zidane", "Kim ko‘proq Oltin to‘p yutgan?", ("FR", "Zinedin Zidan"), ("FR", "Mishel Platini"), "FR", "Platini — 3 ta (Zidan — 1)"),
-    K("m", "bdor_cruyff_beckenbauer", "Kim ko‘proq Oltin to‘p yutgan?", ("DE", "Frans Bekkenbauer"), ("NL", "Yoxan Kroyf"), "NL", "Kroyf — 3 ta (Bekkenbauer — 2)"),
-    K("m", "ucl_modric_messi", "Kim ko‘proq Chempionlar ligasini yutgan?", ("AR", "Lionel Messi"), ("HR", "Luka Modrich"), "HR", "Modrich — 6 ta (Messi — 4)"),
-    K("m", "pl_henry_drogba", "Kim Angliya Premer-ligasida ko‘proq gol urgan?", ("CI", "Didye Drogba"), ("FR", "Tyerri Anri"), "FR", "Anri — 175 gol (Drogba — 104)"),
-    K("m", "wc_cafu_zidane", "Kim ko‘proq jahon chempioni bo‘lgan?", ("FR", "Zinedin Zidan"), ("BR", "Kafu"), "BR", "Kafu — 2 marta (Zidan — 1)"),
-    K("q", "pl_shearer_rooney", "Kim Angliya Premer-ligasida ko‘proq gol urgan?", ("ENG", "Ueyn Runi"), ("ENG", "Alan Shirer"), "ENG", "Shirer — 260 gol (Runi — 208)"),
-    K("q", "bl_muller_lewa", "Kim Bundesligada ko‘proq gol urgan?", ("PL", "Robert Levandovski"), ("DE", "Gerd Myuller"), "DE", "G. Myuller — 365 gol (Levandovski — 312)"),
-    K("q", "ucl_maldini_xavi", "Kim ko‘proq Chempionlar ligasini yutgan?", ("ES", "Xavi"), ("IT", "Paolo Maldini"), "IT", "Maldini — 5 ta (Xavi — 4)"),
-    K("q", "bdor_vanbasten_r9", "Kim ko‘proq Oltin to‘p yutgan?", ("BR", "Ronaldu Nazariu"), ("NL", "Marko van Basten"), "NL", "Van Basten — 3 ta (Ronaldu — 2)"),
-    K("q", "pl_giggs_rooney", "Kim ko‘proq Premer-liga chempioni bo‘lgan?", ("ENG", "Ueyn Runi"), ("WLS", "Rayan Giggz"), "WLS", "Giggz — 13 marta (Runi — 5)"),
-    K("q", "ucl_coach_ancelotti_zidane", "Qaysi murabbiy ko‘proq Chempionlar ligasini yutgan?", ("FR", "Zinedin Zidan"), ("IT", "Karlo Anchelotti"), "IT", "Anchelotti — 5 ta (Zidan — 3)"),
-]
-
-# ── 3. Shimoldagi raqam (klub, yillar, raqam → futbolchi) ──
+# ── 2. Shimoldagi raqam (klub, yillar, raqam → futbolchi) ──
 def R(lvl, rid, name, nat, a2, club, yrs, num, c1, c2=None, nc="#ffffff", stripes=False, ns="#000000"):
     return lvl, {"id": rid, "name": name, "nat": nat, "q": "Bu raqamda kim o‘ynagan?",
                  "shirt": {"num": num, "c1": c1, "c2": c2, "nc": nc, "ns": ns, "stripes": stripes}, "clubs": [[a2, club, yrs]]}
@@ -117,7 +95,7 @@ RAQAM = [
     R("q", "haaland9", "Erling Xoland", "NO", "DE", "Borussia Dortmund", "2020–2022", "9", "#fde100", None, "#000000", False, "#fde100"),
 ]
 
-# ── 4. O'zbek futboli: bu klub qaysi shahardan? (3D globus, poytaxt rejimi) ──
+# ── 3. O'zbek futboli: bu klub qaysi shahardan? (3D globus, poytaxt rejimi) ──
 def U(lvl, uid, club, city, lat, lon):
     return lvl, {"id": uid, "a2": "UZ", "name": club, "cap": city, "lat": lat, "lon": lon}
 
@@ -136,6 +114,5 @@ UZ = [
 
 if __name__ == "__main__":
     save("terma.json", TERMA, "Turnir + 5 asosiy futbolchi (o'sha turnirdagi klubi). Javob: terma jamoa.")
-    save("kimkop.json", KIMKOP, "Faqat o'zgarmaydigan ko'rsatkichlar (yakunlangan karyeralar/turnirlar).")
     save("raqam.json", RAQAM, "Klub + yillar + futbolka raqami -> futbolchi.")
     save("uzclubs.json", UZ, "O'zbekiston klublari va shaharlari (3D globus, poytaxt rejimi).")

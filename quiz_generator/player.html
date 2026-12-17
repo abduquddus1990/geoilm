@@ -33,6 +33,8 @@ function flagImg(parent,cx,cy,h,a2){
 }
 let seed=5; const R=o=>Object.assign({stroke:INK,strokeWidth:2.2,roughness:1.3,seed:seed++},o);
 const ui=document.getElementById('ui'), cardsG=document.getElementById('cards');
+// Javob va taymer: y=860 (pastki ~25% ni YouTube nom/tavsif yopadi); kartochkalar 780 gacha. HB — sarlavhadagi reklama qatori.
+const RY=860, LIST_BOT=780, HB=Q.promo?40:0;
 // fon: tepadan ko'ringan futbol maydoni — qirqilgan polosalar, o't donadorligi, bo'r chiziqlari
 (()=>{const S=2,W=720*S,H=1280*S,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  let s=999;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -48,45 +50,46 @@ const ui=document.getElementById('ui'), cardsG=document.getElementById('cards');
  document.getElementById('pitch').setAttribute('href',c.toDataURL('image/jpeg',.92));})();
 // sarlavha
 const header=el('g',{},ui);
-header.appendChild(rc.rectangle(110,50,500,160,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2.4})));
+header.appendChild(rc.rectangle(110,50,500,160+HB,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2.4})));
 text(360,122,Q.title||'Bu qaysi futbolchi?',64,{},header);
 header.appendChild(rc.line(170,138,550,142,R({stroke:'#c0392b',strokeWidth:3})));
 text(360,170,Q.subtitle||'klublari bo‘yicha toping',30,{color:'#5a6390'},header);
 const levelTxt=text(360,200,'',30,{},header);
-const counter=text(640,1235,'',34,{color:'#ffffff'});
-text(150,1235,Q.handle||'@geoilm',32,{color:'#ffffff'});
+if(Q.promo){ const pt=text(360,240,'🎮 Qiyinroqlari: ',27,{color:'#5a6390'},header);
+  const ts=document.createElementNS(NS,'tspan'); ts.setAttribute('fill','#c0392b'); ts.textContent=Q.promo; pt.appendChild(ts); }
+const counter=text(578,200,'',30,{});   // pastda YouTube yopib qo'yardi
 // taymer
 const timerG=el('g',{},ui);
-el('circle',{cx:120,cy:1120,r:54,fill:'#fffdf6',stroke:'#c9c0ad','stroke-width':6},timerG);
-const timerArc=el('circle',{cx:120,cy:1120,r:54,fill:'none','stroke-width':8,'stroke-linecap':'round',transform:'rotate(-90 120 1120)'},timerG);
-const timerNum=text(120,1146,'3',72,{},timerG);
+el('circle',{cx:360,cy:RY,r:54,fill:'#fffdf6',stroke:'#c9c0ad','stroke-width':6},timerG);
+const timerArc=el('circle',{cx:360,cy:RY,r:54,fill:'none','stroke-width':8,'stroke-linecap':'round',transform:`rotate(-90 360 ${RY})`},timerG);
+const timerNum=text(360,RY+26,'3',72,{},timerG);
 const ARC=2*Math.PI*54; timerArc.setAttribute('stroke-dasharray',ARC);
 // vaqt jadvali
-const INTRO=0.6, OUTRO=2.6, STEP=0.38, CD=3, REVT=1.5;
+const INTRO=0.6, OUTRO=4.2, STEP=0.38, CD=3, REVT=1.5;
 let T=INTRO; const TL=LIST.map(it=>{const n=it.xi?6:(it.clubs||[]).length+(it.shirt?2:0), s=T, build=0.3+n*STEP, cd=s+build+0.3, rev=cd+CD, end=rev+REVT; T=end; return {s,cd,rev,end};});
 window.DURATION=T+OUTRO;
 window.EVENTS=LIST.map((it,i)=>({start:TL[i].s,cd:TL[i].cd,rev:TL[i].rev,level:it.level,levelChange:i>0&&LIST[i-1].level!==it.level}));
 // har savol uchun kartochkalar guruhi
 const groups=LIST.map((it,i)=>{
   const g=el('g',{opacity:0},cardsG), clubs=it.clubs||[], n=clubs.length;
-  // savol banneri (har savolga alohida, masalan "Kim ko'proq Oltin to'p yutgan?")
-  let top0=255;
+  // savol banneri (har savolga alohida, masalan "Bu raqamda kim o'ynagan?")
+  let top0=255+HB;
   if(it.q){ const qb=el('g',{},g); const qs=Math.min(42,Math.floor(540/(it.q.length*.43)));
-    qb.appendChild(rc.rectangle(70,250,580,84,R({fill:'#0b1a33',fillStyle:'solid',stroke:'#ffcf3f',strokeWidth:2.4,seed:300+i})));
-    text(360,300+qs*.12,it.q,qs,{color:'#ffffff'},qb); top0=360; }
+    qb.appendChild(rc.rectangle(70,250+HB,580,84,R({fill:'#0b1a33',fillStyle:'solid',stroke:'#ffcf3f',strokeWidth:2.4,seed:300+i})));
+    text(360,300+HB+qs*.12,it.q,qs,{color:'#ffffff'},qb); top0=360+HB; }
   // futbolka (orqa tomoni): klub ranglari va raqam
-  let shirtCg=null;
-  if(it.shirt){ const sh=it.shirt, cx=360, sy=top0+10; shirtCg=el('g',{opacity:0},g);
+  let shirtCg=null; const SK=.72;
+  if(it.shirt){ const sh=it.shirt, cx=360, sy=top0+10; shirtCg=el('g',{opacity:0},g); const shirtIn=el('g',{transform:`translate(${cx} ${sy}) scale(${SK}) translate(${-cx} ${-sy})`},shirtCg);
     const d=`M${cx-95},${sy} L${cx-40},${sy-12} Q${cx},${sy+14} ${cx+40},${sy-12} L${cx+95},${sy} L${cx+165},${sy+62} L${cx+128},${sy+112} L${cx+100},${sy+90} L${cx+100},${sy+300} L${cx-100},${sy+300} L${cx-100},${sy+90} L${cx-128},${sy+112} L${cx-165},${sy+62} Z`;
     const pid='st'+i;
     if(sh.stripes){ const pat=el('pattern',{id:pid,width:44,height:10,patternUnits:'userSpaceOnUse',x:cx-11},g);
       el('rect',{width:22,height:10,fill:sh.c1},pat); el('rect',{x:22,width:22,height:10,fill:sh.c2},pat); }
-    el('path',{d,fill:sh.stripes?`url(#${pid})`:sh.c1,stroke:'#111','stroke-width':4,'stroke-linejoin':'round'},shirtCg);
-    if(!sh.stripes&&sh.c2) { el('path',{d:`M${cx+95},${sy} L${cx+165},${sy+62} L${cx+128},${sy+112} L${cx+100},${sy+90} Z`,fill:sh.c2,stroke:'#111','stroke-width':3},shirtCg);
-      el('path',{d:`M${cx-95},${sy} L${cx-165},${sy+62} L${cx-128},${sy+112} L${cx-100},${sy+90} Z`,fill:sh.c2,stroke:'#111','stroke-width':3},shirtCg); }
-    const nt=el('text',{x:cx,y:sy+225,'font-family':'Arial Black, Arial','font-weight':900,'font-size':150,'text-anchor':'middle',fill:sh.nc||'#fff',stroke:sh.ns||'#000','stroke-width':4,'paint-order':'stroke'},shirtCg); nt.textContent=sh.num;
-    top0=sy+340; }
-  const avail=1000-top0, h=Math.min(92,avail/Math.max(1,n)-16), gap=Math.min(44,(avail-n*h)/Math.max(1,n)), top=top0+(avail-(n*h+(n-1)*gap))/2;
+    el('path',{d,fill:sh.stripes?`url(#${pid})`:sh.c1,stroke:'#111','stroke-width':4,'stroke-linejoin':'round'},shirtIn);
+    if(!sh.stripes&&sh.c2) { el('path',{d:`M${cx+95},${sy} L${cx+165},${sy+62} L${cx+128},${sy+112} L${cx+100},${sy+90} Z`,fill:sh.c2,stroke:'#111','stroke-width':3},shirtIn);
+      el('path',{d:`M${cx-95},${sy} L${cx-165},${sy+62} L${cx-128},${sy+112} L${cx-100},${sy+90} Z`,fill:sh.c2,stroke:'#111','stroke-width':3},shirtIn); }
+    const nt=el('text',{x:cx,y:sy+225,'font-family':'Arial Black, Arial','font-weight':900,'font-size':150,'text-anchor':'middle',fill:sh.nc||'#fff',stroke:sh.ns||'#000','stroke-width':4,'paint-order':'stroke'},shirtIn); nt.textContent=sh.num;
+    top0=sy+Math.round(340*SK); }
+  const avail=LIST_BOT-top0, h=Math.min(92,avail/Math.max(1,n)-16), gap=Math.min(44,(avail-n*h)/Math.max(1,n)), top=top0+(avail-(n*h+(n-1)*gap))/2;
   const maxLen=Math.max(1,...clubs.map(c=>c[1].length)); const fs=Math.min(n<=5?46:n<=7?40:32, 330/(maxLen*0.45));
   const cards=clubs.map(([f,club,yrs],k)=>{
     const y=top+k*(h+gap), cg=el('g',{opacity:0},g);
@@ -98,39 +101,48 @@ const groups=LIST.map((it,i)=>{
     return {cg,y,h};
   });
   // terma jamoa: 11 kishilik tarkib maydonda sxema bo'yicha (darvozabon pastda, hujum tepada)
-  if(it.xi){ const lines=[1,...it.lines], yTop=top0+40, yBot=960, nl=lines.length; let k=0;
+  if(it.xi){ const lines=[1,...it.lines], yTop=top0+40, yBot=LIST_BOT-20, nl=lines.length; let k=0;
     lines.forEach((cnt,li)=>{ const y=yBot-li*(yBot-yTop)/(nl-1), cw=Math.min(170,640/cnt-10);
       for(let j=0;j<cnt;j++,k++){ const nm=it.xi[k], x=360+(j-(cnt-1)/2)*(640/cnt), fs=Math.min(30,(cw-14)/(nm.length*.42));
         const cg=el('g',{opacity:0},g);
         el('circle',{cx:x,cy:y-26,r:13,fill:'#fffdf6',stroke:INK,'stroke-width':2.5},cg);
         cg.appendChild(rc.rectangle(x-cw/2,y-8,cw,46,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2,seed:900+i*20+k})));
         text(x,y+15+fs*.33,nm,fs,{},cg); cards.push({cg,y:y-8,h:46,x,d:k*.15}); } }); }
-  if(shirtCg) cards.unshift({cg:shirtCg,y:top0-330,h:300});
+  if(shirtCg) cards.unshift({cg:shirtCg,y:top0-Math.round(330*SK),h:Math.round(300*SK)});
   // javob
-  const rev=el('g',{opacity:0},g), name=it.name, rfs=Math.min(name.length>16?54:66, 500/(name.length*.47)), w=Math.min(660,Math.max(360,name.length*rfs*.47+(it.nat?160:80)));
-  rev.appendChild(rc.rectangle(360-w/2,1035,w,120,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2.6,seed:700+i})));
-  text(it.nat?360+40:360,1095+rfs*.33,name,rfs,{},rev);
-  if(it.nat) flagImg(rev,360-w/2+62,1095,42,it.nat);
+  const rev=el('g',{opacity:0},g), cut=it.name.length>18?it.name.indexOf(' ('):-1, name=cut>0?it.name.slice(0,cut):it.name, sub2=cut>0?it.name.slice(cut+1):'';
+  const rfs=Math.min(name.length>16?54:66, (it.nat?390:470)/(name.length*.47), sub2?54:99), w=Math.min(560,Math.max(360,Math.max(name.length,sub2.length*.6)*rfs*.47+(it.nat?160:80)));
+  rev.appendChild(rc.rectangle(360-w/2,RY-60,w,120,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2.6,seed:700+i})));
+  text(it.nat?360+40:360,RY+rfs*.33-(sub2?16:0),name,rfs,{},rev);
+  if(sub2) text(it.nat?360+40:360,RY+42,sub2,rfs*.6,{color:'#5a6390'},rev);
+  if(it.nat) flagImg(rev,360-w/2+62,RY,42,it.nat);
   return {g,cards,rev};
 });
+// Yakuniy ekran: layk / izoh / obuna (+ bot kartasi). Sarlavha ostida, YouTube yozuvlari yopmaydigan joyda (y 280–905).
+const ICON = {
+  like: 'M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z',
+  comment: 'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z',
+  bell: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z' };
+function buildOutro(p, th, promo) {
+  const T = (x, y, s, size, o = {}) => { const t = el('text', { x, y, 'font-family': th.font, 'font-weight': o.w || 800, 'font-size': size, fill: o.color || th.ink, 'text-anchor': o.anchor || 'middle' }, p); t.textContent = s; return t; };
+  const box = (x, y, w, h, o) => el('rect', { x, y, width: w, height: h, rx: o.rx || 30, fill: o.fill, 'fill-opacity': o.op ?? 1, stroke: o.stroke, 'stroke-opacity': o.sop ?? 1, 'stroke-width': o.sw || 3 }, p);
+  const top = 280;
+  box(70, top, 580, promo ? 625 : 480, { fill: th.card, op: th.cardOp, stroke: th.stroke, sop: .7 });
+  T(360, top + 62, 'Nechtasini topdingiz?', 44);
+  T(360, top + 104, 'Natijangizni izohda yozing 👇', 28, { color: th.sub, w: 700 });
+  [['like', '#2f80ed', 'LAYK bosing', 'Video yoqqan bo‘lsa'], ['comment', '#1fae6b', 'IZOH qoldiring', 'Masalan: “8/10”'],
+   ['bell', '#e53935', 'OBUNA bo‘ling', 'Har kuni yangi viktorina']].forEach(([k, c, a, b], j) => { const y = top + 130 + j * 110;
+    box(100, y, 520, 96, { fill: th.row, op: th.rowOp, stroke: c, rx: 24 });
+    el('circle', { cx: 156, cy: y + 48, r: 34, fill: c, stroke: '#fff', 'stroke-width': 3 }, p);
+    el('path', { d: ICON[k], fill: '#fff', transform: `translate(${156 - 18.6} ${y + 48 - 18.6}) scale(1.55)` }, p);
+    T(208, y + 44, a, 36, { anchor: 'start' }); T(208, y + 78, b, 23, { anchor: 'start', color: th.sub, w: 700 }); });
+  if (promo) { box(95, 745, 530, 132, { fill: '#0b1a33', op: .94, stroke: '#ffcf3f', rx: 26 });
+    T(360, 791, '🎮 Qiyinroq savollar Telegramda:', 27, { color: '#ffffff', w: 700 }); T(360, 849, promo, 50, { color: '#ffcf3f' }); }
+}
 // yakun
 const outro=el('g',{opacity:0},ui);
-outro.appendChild(rc.rectangle(90,470,540,300,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2.8,seed:999})));
-text(360,560,'Nechtasini topdingiz?',62,{},outro);
-text(360,650,'Izohda yozing 👇',56,{color:'#c0392b'},outro);
-text(360,725,'Obuna bo‘ling — ertaga yangisi!',38,{color:'#5a6390'},outro);
-// Reklama (Q.promo = "@botnomi"): savollar paytida pastki lenta, yakunda chaqiriq kartasi
-const PROMO=Q.promo||''; let promoBar=null;
-if(PROMO){
-  el('rect',{x:110,y:800,width:500,height:170,rx:26,fill:'#0b1a33','fill-opacity':.92,stroke:'#ffcf3f','stroke-width':3},outro);
-  text(360,852,'🎮 Bilimingizni sinang!',40,{color:'#ffffff'},outro);
-  text(360,912,PROMO,52,{color:'#ffcf3f'},outro);
-  text(360,950,'Telegram botda o‘ynang — bepul',26,{color:'#bcd6ff'},outro);
-  promoBar=el('g',{},ui);
-  el('rect',{x:60,y:1162,width:600,height:46,rx:23,fill:'#0b1a33','fill-opacity':.85,stroke:'#ffcf3f','stroke-width':2},promoBar);
-  const pt=text(360,1194,'🎮 Bilimingizni sinang: ',26,{color:'#ffffff'},promoBar);
-  const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan'); ts.setAttribute('fill','#ffcf3f'); ts.textContent=PROMO; pt.appendChild(ts);
-}
+const PROMO=Q.promo||'', promoBar=null;
+buildOutro(outro,{font:'Hand',ink:'#24305e',sub:'#5a6390',card:'#fffdf6',cardOp:1,stroke:'#24305e',row:'#ffffff',rowOp:1},PROMO);
 
 window.render=function(t){
   document.getElementById('sweepR').setAttribute('x',-500+((t*95)%1700));
@@ -142,8 +154,8 @@ window.render=function(t){
       const sc=.92+.08*r; c.cg.setAttribute('transform',`translate(${cx} ${c.y+c.h/2}) scale(${sc}) translate(${-cx} ${-(c.y+c.h/2)})`);});
     const cd=t-tl.cd; if(cd>=0&&t<tl.rev){timerG.setAttribute('opacity',1); const n=3-Math.floor(cd), fr=cd%1; timerNum.textContent=n;
       timerArc.setAttribute('stroke',n===3?'#1f8a5a':n===2?'#e0a21b':'#d9534f'); timerArc.setAttribute('stroke-dashoffset',ARC*fr);
-      const sc=1+.12*Math.max(0,1-fr*5); timerG.setAttribute('transform',`translate(120 1120) scale(${sc}) translate(-120 -1120)`);}
-    const r=ease((t-tl.rev)/.25); G.rev.setAttribute('opacity',r); const sc=.85+.15*r; G.rev.setAttribute('transform',`translate(360 1095) scale(${sc}) translate(-360 -1095)`);
+      const sc=1+.12*Math.max(0,1-fr*5); timerG.setAttribute('transform',`translate(360 ${RY}) scale(${sc}) translate(-360 ${-RY})`);}
+    const r=ease((t-tl.rev)/.25); G.rev.setAttribute('opacity',r); const sc=.85+.15*r; G.rev.setAttribute('transform',`translate(360 ${RY}) scale(${sc}) translate(-360 ${-RY})`);
     const lv=LIST[i].level; levelTxt.textContent='Daraja: '+lv; levelTxt.setAttribute('fill',LEVEL_COLOR[lv]||INK);
     counter.textContent=(i+1)+'/'+N; outro.setAttribute('opacity',0);
   } else { counter.textContent=''; const lt=t-TL[N-1].end; outro.setAttribute('opacity',t>=TL[N-1].end?ease(lt/.4):0); if(promoBar) promoBar.setAttribute('opacity',t>=TL[N-1].end?1-ease(lt/.3):1);

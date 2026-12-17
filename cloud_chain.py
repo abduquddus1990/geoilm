@@ -5,10 +5,11 @@
 import os, sys, json, time, datetime as dt, urllib.request
 
 TZ = dt.timezone(dt.timedelta(hours=5))
-HOURS = [7, 12, 19]                 # generate.SLOT_HOURS_TASHKENT bilan bir xil
-LEAD = dt.timedelta(minutes=90)     # video shuncha oldin yasala boshlaydi
+HOURS = [6, 12, 19]                 # generate.SLOT_HOURS_TASHKENT bilan bir xil
+LEAD = dt.timedelta(minutes=120)    # video shuncha oldin yasala boshlaydi (bulutda GPU yo'q)
 RELAY = 5.5 * 3600                  # bitta ish ko'pi bilan shuncha kutadi (GitHub chegarasi 6 soat)
-CRON_SLOT = {"27 0 * * *": 0, "7 1 * * *": 0, "27 5 * * *": 1, "7 6 * * *": 1, "27 12 * * *": 2, "7 13 * * *": 2}
+SHORT = 20 * 60                     # bundan uzoq kutilsa, video yangi ishda yasaladi: kutish + yasash chegaradan oshmasin
+CRON_SLOT = {"27 23 * * *": 0, "7 0 * * *": 0, "27 5 * * *": 1, "7 6 * * *": 1, "27 12 * * *": 2, "7 13 * * *": 2}
 
 
 def out(**kw):
@@ -45,9 +46,10 @@ def plan():
     wait = (target - LEAD - now).total_seconds()
     if flag or wait <= 0:
         out(relay="false", slot=slot, date=date, now=flag); return
-    if wait > RELAY:
-        print(f"{date} {HOURS[slot]}:00 videosigacha uzoq: 5,5 soat kutib, estafetani uzatadi", flush=True)
-        time.sleep(RELAY); dispatch(slot, date); out(relay="true", slot=slot, date=date); return
+    if wait > SHORT:
+        nap = min(RELAY, wait)
+        print(f"{date} {HOURS[slot]:02d}:00 videosi: {nap/60:.0f} daqiqa kutib, estafetani yangi ishga uzatadi", flush=True)
+        time.sleep(nap); dispatch(slot, date); out(relay="true", slot=slot, date=date); return
     print(f"Video yasashgacha {wait/60:.0f} daqiqa kutiladi", flush=True)
     time.sleep(wait)
     out(relay="false", slot=slot, date=date, now="")

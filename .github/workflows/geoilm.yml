@@ -1,16 +1,16 @@
 ﻿name: GeoIlm quiz
 
-# Kuniga 3 ta video, Toshkent vaqti (UTC+5) bilan ANIQ 07:00, 12:00, 19:00 da botga keladi.
+# Kuniga 3 ta video, Toshkent vaqti (UTC+5) bilan ANIQ 06:00, 12:00, 19:00 da botga keladi.
 #
 # ZANJIR: GitHub jadvali (cron) bu repoda soatlab kechikadi, shuning uchun asosiy mexanizm — zanjir:
 # har bir ish videoni yuborgach, keyingi slot ishini o'zi ishga tushiradi (workflow_dispatch). U ish
-# keyingi videogacha kutadi (kerak bo'lsa 5,5 soatdan keyin o'zini qayta ishga tushirib "estafeta"),
-# video ~1,5 soat oldin yasaladi va aniq vaqtda yuboriladi.
+# keyingi videogacha kutadi va "estafeta"ni yangi ishga uzatadi (bitta ish 6 soatdan oshmasligi kerak),
+# video ~2 soat oldin yasaladi va aniq vaqtda yuboriladi.
 # Cron — faqat zaxira: zanjir uzilsa tiklaydi. Video ikki marta ketmaydi (data/sent.json).
 on:
   schedule:
-    - cron: "27 0 * * *"     # 07:00 sloti (zaxira)
-    - cron: "7 1 * * *"
+    - cron: "27 23 * * *"    # 06:00 sloti (zaxira, UTC oldingi kun)
+    - cron: "7 0 * * *"
     - cron: "27 5 * * *"     # 12:00 sloti (zaxira)
     - cron: "7 6 * * *"
     - cron: "27 12 * * *"    # 19:00 sloti (zaxira)
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:          # qo'lda yoki zanjir: Actions -> GeoIlm quiz -> Run workflow
     inputs:
       slot:
-        description: "Slot: 0 = 07:00, 1 = 12:00, 2 = 19:00"
+        description: "Slot: 0 = 06:00, 1 = 12:00, 2 = 19:00"
         type: choice
         default: "0"
         options: ["0", "1", "2"]
@@ -36,7 +36,7 @@ permissions:
   actions: write             # zanjir: keyingi ishni ishga tushirish
 
 concurrency:
-  group: geoilm-slot-${{ github.event.inputs.slot || ((contains(github.event.schedule, ' 0 ') || contains(github.event.schedule, ' 1 ')) && '0' || ((contains(github.event.schedule, ' 5 ') || contains(github.event.schedule, ' 6 ')) && '1' || '2')) }}
+  group: geoilm-slot-${{ github.event.inputs.slot || ((contains(github.event.schedule, ' 23 ') || contains(github.event.schedule, ' 0 ')) && '0' || ((contains(github.event.schedule, ' 5 ') || contains(github.event.schedule, ' 6 ')) && '1' || '2')) }}
   cancel-in-progress: false
 
 jobs:

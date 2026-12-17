@@ -1,4 +1,4 @@
-"""Noutbukda avtomat: bugungi 3 ta slot (06:20 / 19:00 / 21:00 Toshkent) videolarini yasab, botga yuboradi.
+"""Noutbukda avtomat: bugungi 3 ta slot (06:00 / 12:00 / 19:00 Toshkent) videolarini yasab, botga yuboradi.
 Vazifalar rejalashtiruvchisi (Task Scheduler) har soatda va kompyuter yoqilganda ishga tushiradi.
 Har format kuniga bir marta (data/sent.json). Joylashni o'zing qo'lda qilasan.
   python local_auto.py            # kerakli videolarni yasash va yuborish

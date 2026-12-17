@@ -120,9 +120,9 @@ Har biri ishlasa, tayyor.
 
 | Slot (Toshkent vaqti) | Format |
 |---|---|
-| 06:20 · 19:00 · 21:00 | Har kuni navbat bilan: globus → futbolchi → globus_poytaxt (globusda poytaxt) → davlat (daftar xaritasi) → viloyat → poytaxt (daftar xaritasi) → tuman (tumanlar fayli bo'lsa) |
+| 06:00 · 12:00 · 19:00 | Har kuni navbat bilan: globus → futbolchi → globus_poytaxt (globusda poytaxt) → davlat (daftar xaritasi) → viloyat → poytaxt (daftar xaritasi) → tuman (tumanlar fayli bo'lsa) |
 
-Kuniga 3 ta video chiqadi, navbat har kuni siljiydi, shuning uchun formatlar har kuni boshqacha tartibda tushadi. Barcha vaqtlar Toshkent bo'yicha (GitHub cron UTC da, ya'ni 01:20 / 14:00 / 16:00). Har slot uchun +1 soatlik zaxira bor; data/sent.json takror yuborishdan saqlaydi.
+Kuniga 3 ta video chiqadi, navbat har kuni siljiydi, shuning uchun formatlar har kuni boshqacha tartibda tushadi. Barcha vaqtlar Toshkent bo'yicha (GitHub cron UTC da). Slotlarni zanjir (`cloud_chain.py`) ishga tushiradi, cron faqat zaxira; data/sent.json takror yuborishdan saqlaydi.
 
 Qo'lda tanlash: `python run_quiz.py --mode poytaxt --no-publish`
 
@@ -242,7 +242,7 @@ Format mp3, m4a, ogg yoki wav bo'lishi mumkin, 1–2 soniya, oldi va orqasida ji
 
 | Nima | Qayerda |
 |---|---|
-| Vaqt jadvali | `.github/workflows/geoilm.yml` → `cron` (UTC: Toshkent − 5 soat) |
+| Vaqt jadvali | `generate.py` → `SLOT_HOURS_TASHKENT`, `cloud_chain.py` → `HOURS`, `CRON_SLOT` va `geoilm.yml` → `cron` (UTC: Toshkent − 5 soat) |
 | Savollar soni / nisbati | `generate.py` → `PLAN = {"oson": 3, "o‘rtacha": 4, "qiyin": 3}` |
 | Takrorlanmaslik muddati | `generate.py` → `REPEAT_DAYS = 14` |
 | Yangi davlat qo'shish | `data/countries.json` → `["ISO raqam kodi", "ISO 2 harf", "O'zbekcha nom"]` |

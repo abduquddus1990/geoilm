@@ -27,18 +27,17 @@ MODES = {
     "globus_poytaxt": {"title": "Poytaxti qaysi?", "page": "globe.html", "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
     "stadion":   {"title": "Qaysi klubning stadioni?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
     "terma":     {"title": "Qaysi terma jamoa?", "subtitle": "futbolchilari bo‘yicha toping", "page": "player.html", "plan": {"oson": 1, "o‘rtacha": 2, "qiyin": 2}},
-    "kimkop":    {"title": "Kim ko‘proq?", "subtitle": "3 soniyada tanlang", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
     "raqam":     {"title": "Bu qaysi futbolchi?", "subtitle": "klub, yillar va raqam bo‘yicha", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
     "uzbek":     {"title": "Bu klub qaysi shahardan?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
     "tuman":     {"title": "Bu qaysi tuman?",     "page": "index.html",  "plan": {"qiyin": 8}},
 }
-# Avtomatik jadval: kuniga 3 ta slot, TOSHKENT vaqti bilan (06:20, 19:00, 21:00). Formatlar navbat bilan
+# Avtomatik jadval: kuniga 3 ta slot, TOSHKENT vaqti bilan (06:00, 12:00, 19:00). Formatlar navbat bilan
 # almashadi, shuning uchun har kuni boshqacha kombinatsiya chiqadi.
-SLOT_HOURS_TASHKENT = [7, 12, 19]   # 07:00 / 12:00 / 19:00 Toshkent (2026-12-13)
+SLOT_HOURS_TASHKENT = [6, 12, 19]   # 06:00 / 12:00 / 19:00 Toshkent; cloud_chain.HOURS bilan bir xil
 ROTATION = ["globus", "futbolchi", "globus_poytaxt"]  # har kuni: davlat + futbol + poytaxt (viloyat/tuman olib tashlandi, 2026-12-06)
 
 # Futbol sloti har kuni navbatdagi formatda chiqadi (2026-12-06 dan boshlab, 6 kunlik aylana)
-FOOTBALL_SEQ = ["terma", "kimkop", "raqam", "uzbek", "futbolchi"]   # stadion olib tashlandi (2026-12-06)
+FOOTBALL_SEQ = ["terma", "raqam", "uzbek", "futbolchi"]   # stadion (2026-12-06) va kimkop (2026-12-17) olib tashlandi
 FOOTBALL_START = dt.date(2026, 12, 7)
 
 
@@ -64,7 +63,7 @@ def slot_mode(slot: int) -> str:
 
 
 def mode_for_now(slot: int | None = None) -> str:
-    """Toshkent vaqti (UTC+5) bo'yicha: slot = 0 (06:20), 1 (19:00), 2 (21:00). Bermasa — hozirgi soatga eng yaqini."""
+    """Toshkent vaqti (UTC+5) bo'yicha: slot = 0 (06:00), 1 (12:00), 2 (19:00). Bermasa — hozirgi soatga eng yaqini."""
     now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5)
     if slot is None:
         slot = min(range(len(SLOT_HOURS_TASHKENT)), key=lambda i: abs(SLOT_HOURS_TASHKENT[i] - now.hour))
@@ -159,7 +158,7 @@ def pick_questions(mode="davlat", seed=None, region=None) -> list[dict]:
     elif mode in ("poytaxt", "globus_poytaxt"):
         db ={k: [{"id": c[0], "a2": c[1], "name": c[2], "cap": c[3], "lat": c[4], "lon": c[5]} for c in v]
               for k, v in _load("capitals.json").items()}
-    elif mode in ("stadion", "terma", "kimkop", "raqam", "uzbek"):
+    elif mode in ("stadion", "terma", "raqam", "uzbek"):
         f = {"stadion": "stadiums.json", "uzbek": "uzclubs.json"}.get(mode, f"{mode}.json")
         db = {k: v for k, v in _load(f).items() if not k.startswith("_")}
     elif mode == "viloyat":
@@ -381,9 +380,6 @@ def captions(mode: str, items: list[dict]) -> dict:
     elif mode == "terma":
         head, tags, what = "⚽ Qaysi terma jamoa? Futbolchilaridan toping!", "#futbol #football #jahonchempionati " + base, "terma"
         answers = "\n".join(f"{i+1}. {it['name']} ({it['q']})" for i, it in enumerate(items))
-    elif mode == "kimkop":
-        head, tags, what = "⚽ Kim ko‘proq? Futbol rekordlari!", "#futbol #football #rekord " + base, "javob"
-        answers = "\n".join(f"{i+1}. {it['q']} — {it['name']}" for i, it in enumerate(items))
     elif mode == "raqam":
         head, tags, what = "👕 Klub, yillar va raqam: bu qaysi futbolchi?", "#futbol #football #futbolchi " + base, "futbolchi"
         answers = "\n".join(f"{i+1}. {it['clubs'][0][1]}, {it['shirt']['num']} — {it['name']}" for i, it in enumerate(items))
@@ -408,7 +404,7 @@ def captions(mode: str, items: list[dict]) -> dict:
     title = {"davlat": "Bu qaysi davlat? 🌍", "poytaxt": "Poytaxti qaysi? 🏛", "futbolchi": "Bu qaysi futbolchi? ⚽",
              "viloyat": "Bu qaysi viloyat? 🇺🇿", "tuman": "Bu qaysi tuman? 🇺🇿", "globus": "Globusdan toping: bu qaysi davlat? 🌍",
              "globus_poytaxt": "Poytaxti qaysi? 🌍🏛", "stadion": "Qaysi klubning stadioni? 🏟",
-             "terma": "Qaysi terma jamoa? ⚽", "kimkop": "Kim ko‘proq? ⚽", "raqam": "Raqamdan toping: bu qaysi futbolchi? 👕",
+             "terma": "Qaysi terma jamoa? ⚽", "raqam": "Raqamdan toping: bu qaysi futbolchi? 👕",
              "uzbek": "Bu klub qaysi shahardan? 🇺🇿⚽",
              "futbolchi_globus": "Transfer yo‘lidan toping: bu qaysi futbolchi? ⚽🌍"}[mode]
     credit = {"viloyat": "\n\nXarita: geoBoundaries, © OpenStreetMap hissadorlari (ODbL)",
