@@ -1,4 +1,4 @@
-"""Futbol viktorinalari uchun qo'lda yozilgan bazalar (data/terma.json, raqam.json, uzclubs.json).
+"""Futbol viktorinalari uchun qo'lda yozilgan bazalar (data/terma.json).
 Faqat o'zgarmaydigan (tarixiy) faktlar: tugagan turnirlar, yakunlangan karyeralar.
   python tools/football_data.py
 """
@@ -65,54 +65,5 @@ TERMA = [
       "Van Breykelen, Van Tiggelen, R. Kuman, Rayxard, Van Arle, E. Kuman, Myuren, Vouters, Vanenburg, Gullit, Van Basten"),
 ]
 
-# ── 2. Shimoldagi raqam (klub, yillar, raqam → futbolchi) ──
-def R(lvl, rid, name, nat, a2, club, yrs, num, c1, c2=None, nc="#ffffff", stripes=False, ns="#000000"):
-    return lvl, {"id": rid, "name": name, "nat": nat, "q": "Bu raqamda kim o‘ynagan?",
-                 "shirt": {"num": num, "c1": c1, "c2": c2, "nc": nc, "ns": ns, "stripes": stripes}, "clubs": [[a2, club, yrs]]}
-
-RAQAM = [
-    R("o", "messi10", "Lionel Messi", "AR", "ES", "Barcelona", "2008–2021", "10", "#a50044", "#004d98", "#fcd116", True),
-    R("o", "cr7mu", "Krishtianu Ronaldu", "PT", "ENG", "Manchester United", "2003–2009", "7", "#da291c", None),
-    R("o", "beckham7", "Devid Bekxem", "ENG", "ENG", "Manchester United", "1997–2003", "7", "#da291c", None),
-    R("o", "gerrard8", "Stiven Jerrard", "ENG", "ENG", "Liverpool", "2004–2015", "8", "#c8102e", None),
-    R("o", "salah11", "Muhammad Salah", "EG", "ENG", "Liverpool", "2017–", "11", "#c8102e", None),
-    R("o", "maradona10", "Diyego Maradona", "AR", "IT", "Napoli", "1984–1991", "10", "#12a0d7", None),
-    R("m", "henry14", "Tyerri Anri", "FR", "ENG", "Arsenal", "1999–2007", "14", "#ef0107", "#ffffff"),
-    R("m", "maldini3", "Paolo Maldini", "IT", "IT", "Milan", "1985–2009", "3", "#fb090b", "#000000", "#ffffff", True),
-    R("m", "lampard8", "Frank Lempard", "ENG", "ENG", "Chelsea", "2001–2014", "8", "#034694", None),
-    R("m", "drogba11", "Didye Drogba", "CI", "ENG", "Chelsea", "2004–2012", "11", "#034694", None),
-    R("m", "raul7", "Raul Gonsales", "ES", "ES", "Real Madrid", "1996–2010", "7", "#ffffff", None, "#1b2a4a", False, "#c9a227"),
-    R("m", "ramos4", "Serxio Ramos", "ES", "ES", "Real Madrid", "2005–2021", "4", "#ffffff", None, "#1b2a4a", False, "#c9a227"),
-    R("m", "neymar10", "Neymar", "BR", "FR", "Paris Saint-Germain", "2017–2023", "10", "#004170", "#da291c"),
-    R("m", "kdb17", "Kevin de Brüyne", "BE", "ENG", "Manchester City", "2015–2025", "17", "#6cabdd", None, "#1c2c5b", False, "#ffffff"),
-    R("q", "totti10", "Franchesko Totti", "IT", "IT", "Roma", "1992–2017", "10", "#8e1f2f", None, "#f0bc42"),
-    R("q", "delpiero10", "Alessandro Del Pyero", "IT", "IT", "Juventus", "1995–2012", "10", "#ffffff", "#000000", "#e8c547", True),
-    R("q", "kaka22", "Kaka", "BR", "IT", "Milan", "2003–2009", "22", "#fb090b", "#000000", "#ffffff", True),
-    R("q", "bergkamp10", "Denis Berkamp", "NL", "ENG", "Arsenal", "1995–2006", "10", "#ef0107", "#ffffff"),
-    R("q", "suarez9", "Luis Suares", "UY", "ES", "Barcelona", "2014–2020", "9", "#a50044", "#004d98", "#fcd116", True),
-    R("q", "muller25", "Tomas Myuller", "DE", "DE", "Bayern München", "2008–2025", "25", "#dc052d", None),
-    R("q", "torres9", "Fernando Torres", "ES", "ENG", "Liverpool", "2007–2011", "9", "#c8102e", None),
-    R("q", "haaland9", "Erling Xoland", "NO", "DE", "Borussia Dortmund", "2020–2022", "9", "#fde100", None, "#000000", False, "#fde100"),
-]
-
-# ── 3. O'zbek futboli: bu klub qaysi shahardan? (3D globus, poytaxt rejimi) ──
-def U(lvl, uid, club, city, lat, lon):
-    return lvl, {"id": uid, "a2": "UZ", "name": club, "cap": city, "lat": lat, "lon": lon}
-
-UZ = [
-    U("o", "paxtakor", "Paxtakor", "Toshkent", 41.311, 69.240), U("o", "navbahor", "Navbahor", "Namangan", 40.998, 71.672),
-    U("o", "neftchi", "Neftchi", "Farg‘ona", 40.384, 71.787), U("o", "andijon", "Andijon", "Andijon", 40.783, 72.344),
-    U("o", "buxoro", "Buxoro", "Buxoro", 39.768, 64.421), U("o", "qoqon", "Qo‘qon 1912", "Qo‘qon", 40.529, 70.943),
-    U("m", "nasaf", "Nasaf", "Qarshi", 38.861, 65.789), U("m", "sogdiyona", "So‘g‘diyona", "Jizzax", 40.116, 67.842),
-    U("m", "surxon", "Surxon", "Termiz", 37.224, 67.278), U("m", "dinamo", "Dinamo", "Samarqand", 39.654, 66.959),
-    U("m", "xorazm", "Xorazm", "Urganch", 41.550, 60.631), U("m", "bunyodkor", "Bunyodkor", "Toshkent", 41.311, 69.240),
-    U("m", "lokomotiv", "Lokomotiv", "Toshkent", 41.311, 69.240),
-    U("q", "qizilqum", "Qizilqum", "Zarafshon", 41.574, 64.204), U("q", "metallurg", "Metallurg", "Bekobod", 40.221, 69.269),
-    U("q", "mashal", "Mash’al", "Muborak", 39.255, 65.153), U("q", "agmk", "AGMK", "Olmaliq", 40.844, 69.598),
-    U("q", "turon", "Turon", "Yaypan", 40.375, 70.815), U("q", "shortan", "Sho‘rtan", "G‘uzor", 38.621, 66.248),
-]
-
 if __name__ == "__main__":
     save("terma.json", TERMA, "Turnir + 5 asosiy futbolchi (o'sha turnirdagi klubi). Javob: terma jamoa.")
-    save("raqam.json", RAQAM, "Klub + yillar + futbolka raqami -> futbolchi.")
-    save("uzclubs.json", UZ, "O'zbekiston klublari va shaharlari (3D globus, poytaxt rejimi).")

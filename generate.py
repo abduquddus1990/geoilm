@@ -27,8 +27,6 @@ MODES = {
     "globus_poytaxt": {"title": "Poytaxti qaysi?", "page": "globe.html", "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
     "stadion":   {"title": "Qaysi klubning stadioni?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
     "terma":     {"title": "Qaysi terma jamoa?", "subtitle": "futbolchilari bo‘yicha toping", "page": "player.html", "plan": {"oson": 1, "o‘rtacha": 2, "qiyin": 2}},
-    "raqam":     {"title": "Bu qaysi futbolchi?", "subtitle": "klub, yillar va raqam bo‘yicha", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},
-    "uzbek":     {"title": "Bu klub qaysi shahardan?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
     "tuman":     {"title": "Bu qaysi tuman?",     "page": "index.html",  "plan": {"qiyin": 8}},
 }
 # Avtomatik jadval: kuniga 3 ta slot, TOSHKENT vaqti bilan (06:00, 12:00, 19:00). Formatlar navbat bilan
@@ -37,7 +35,7 @@ SLOT_HOURS_TASHKENT = [6, 12, 19]   # 06:00 / 12:00 / 19:00 Toshkent; cloud_chai
 ROTATION = ["globus", "futbolchi", "globus_poytaxt"]  # har kuni: davlat + futbol + poytaxt (viloyat/tuman olib tashlandi, 2026-12-06)
 
 # Futbol sloti har kuni navbatdagi formatda chiqadi (2026-12-06 dan boshlab, 6 kunlik aylana)
-FOOTBALL_SEQ = ["terma", "raqam", "uzbek", "futbolchi"]   # stadion (2026-12-06) va kimkop (2026-12-17) olib tashlandi
+FOOTBALL_SEQ = ["futbolchi"]   # terma yangi formatga o‘tguncha to‘xtatilgan; olib tashlangan: stadion (2026-12-06), kimkop, raqam, uzbek (2026-12-17)
 FOOTBALL_START = dt.date(2026, 12, 7)
 
 
@@ -158,8 +156,8 @@ def pick_questions(mode="davlat", seed=None, region=None) -> list[dict]:
     elif mode in ("poytaxt", "globus_poytaxt"):
         db ={k: [{"id": c[0], "a2": c[1], "name": c[2], "cap": c[3], "lat": c[4], "lon": c[5]} for c in v]
               for k, v in _load("capitals.json").items()}
-    elif mode in ("stadion", "terma", "raqam", "uzbek"):
-        f = {"stadion": "stadiums.json", "uzbek": "uzclubs.json"}.get(mode, f"{mode}.json")
+    elif mode in ("stadion", "terma"):
+        f = {"stadion": "stadiums.json"}.get(mode, f"{mode}.json")
         db = {k: v for k, v in _load(f).items() if not k.startswith("_")}
     elif mode == "viloyat":
         db = {k: [{"id": c[0], "a2": "UZ", "name": c[1]} for c in v]
@@ -269,12 +267,6 @@ def _point_plan(items: list[dict], alt: float = 0.9) -> None:
         it["plan"] = plan
 
 
-def _point_plan_cache() -> dict:
-    tmp = [dict(id="uz_markaz", lat=41.0, lon=65.6)]
-    _point_plan(tmp, alt=0.95)
-    return tmp[0]["plan"]
-
-
 def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
     if mode == "hikoya":
         return build_story_video(items[0]["story"])
@@ -283,7 +275,7 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M")
     style = dict(STYLE, globe=False, labels=False) if mode in ("viloyat", "tuman") else STYLE
     quiz = {"title": cfg["title"], "handle": handle, "items": items, "style": style, "names": _names(), "promo": PROMO,
-            "mode": {"poytaxt": "capital", "globus_poytaxt": "capital", "viloyat": "region", "stadion": "stadium", "uzbek": "capital"}.get(mode, mode)}
+            "mode": {"poytaxt": "capital", "globus_poytaxt": "capital", "viloyat": "region", "stadion": "stadium"}.get(mode, mode)}
     if cfg.get("subtitle"):
         quiz["subtitle"] = cfg["subtitle"]
     if mode == "viloyat":
@@ -302,10 +294,6 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
         _globe3d_plan(items)
     if mode == "stadion":
         _point_plan(items)
-    if mode == "uzbek":   # kamera O'zbekiston ustida turadi, javobda shahar yulduzcha bilan chiqadi
-        _point_plan([dict(id="uz_markaz", lat=41.0, lon=65.6)], alt=0.95)
-        for it in items:
-            it["plan"] = _point_plan_cache(); it["hl"] = "860"
     (GEN / "quiz.js").write_text("window.QUIZ=" + json.dumps(quiz, ensure_ascii=False) + ";", encoding="utf-8")
 
     silent, events, sfx = OUT / "silent.mp4", OUT / "events.json", OUT / "sfx.wav"
@@ -386,12 +374,6 @@ def captions(mode: str, items: list[dict]) -> dict:
     elif mode == "terma":
         head, tags, what = "⚽ Qaysi terma jamoa? Futbolchilaridan toping!", "#futbol #football #jahonchempionati " + base, "terma"
         answers = "\n".join(f"{i+1}. {it['name']} ({it['q']})" for i, it in enumerate(items))
-    elif mode == "raqam":
-        head, tags, what = "👕 Klub, yillar va raqam: bu qaysi futbolchi?", "#futbol #football #futbolchi " + base, "futbolchi"
-        answers = "\n".join(f"{i+1}. {it['clubs'][0][1]}, {it['shirt']['num']} — {it['name']}" for i, it in enumerate(items))
-    elif mode == "uzbek":
-        head, tags, what = "🇺🇿 Bu klub qaysi shahardan?", "#oʻzbekfutboli #superliga #futbol " + base, "klub"
-        answers = "\n".join(f"{i+1}. {it['name']} — {it['cap']}" for i, it in enumerate(items))
     elif mode == "tuman":
         rname = _region_names().get(items[0]["region"], "") if items else ""
         head, tags, what = f"🇺🇿 {rname}: bu qaysi tuman?", "#oʻzbekiston #tumanlar #geografiya " + base, "tuman"
@@ -410,8 +392,7 @@ def captions(mode: str, items: list[dict]) -> dict:
     title = {"davlat": "Bu qaysi davlat? 🌍", "poytaxt": "Poytaxti qaysi? 🏛", "futbolchi": "Bu qaysi futbolchi? ⚽",
              "viloyat": "Bu qaysi viloyat? 🇺🇿", "tuman": "Bu qaysi tuman? 🇺🇿", "globus": "Globusdan toping: bu qaysi davlat? 🌍",
              "globus_poytaxt": "Poytaxti qaysi? 🌍🏛", "stadion": "Qaysi klubning stadioni? 🏟",
-             "terma": "Qaysi terma jamoa? ⚽", "raqam": "Raqamdan toping: bu qaysi futbolchi? 👕",
-             "uzbek": "Bu klub qaysi shahardan? 🇺🇿⚽",
+             "terma": "Qaysi terma jamoa? ⚽",
              "futbolchi_globus": "Transfer yo‘lidan toping: bu qaysi futbolchi? ⚽🌍"}[mode]
     credit = {"viloyat": "\n\nXarita: geoBoundaries, © OpenStreetMap hissadorlari (ODbL)",
               "tuman": "\n\nXarita: © OpenStreetMap hissadorlari (ODbL)"}.get(mode, "")
