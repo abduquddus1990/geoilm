@@ -125,6 +125,9 @@ def commons(q, portrait, want_video=True):
                 continue
             artist = re.sub(r"<[^>]+>", "", (em.get("Artist", {}) or {}).get("value", "")).strip()[:60]
             title = pg.get("title", "").replace("File:", "")
+            keys = [w for w in re.findall(r"[a-z]{4,}", q.lower()) if w not in ("aerial", "close", "night", "with", "from")]
+            if keys and not any(k[:5] in title.lower() for k in keys):
+                continue                     # Commons qidiruvi tasodifiy natija beradi — nomida kalit so'z bo'lsin
             cred = f"Wikimedia Commons / {artist or title} ({lic})"
             if ft == "video" and ii.get("mime", "").startswith("video"):
                 if (ii.get("width") or 0) >= 1000:
@@ -145,7 +148,7 @@ def find(query, portrait, used, need_dur=4.0, prefer_video=True):
         return _local_test(query, used)
     srcs = SOURCES if "nasa" not in query.lower() else [nasa] + SOURCES
     for fn in srcs:
-        if fn is nasa and not any(w in query.lower() for w in ("suez", "earth", "space", "nasa", "satellite", "aerial", "canal")):
+        if fn is nasa and not any(w in query.lower() for w in ("nasa", "from space", "satellite", "astronaut")):
             continue
         try:
             cands = fn(query, portrait, prefer_video)

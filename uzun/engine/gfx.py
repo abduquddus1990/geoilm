@@ -254,16 +254,16 @@ def ass(ep, tl, W, H, path, short=None):
     """Uzun video: bob nomlari, kallautlar, savol kartochkalari. Short: karaoke subtitr + hook + yakun yozuvi."""
     u = (W / 1080) if H > W else (H / 1080)
     styles = [
-        f"Style: Cap,Anton,{round(92 * u)},{WHITE},{WHITE},&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{round(6 * u)},{round(2 * u)},5,40,40,0,1",
-        f"Style: Hook,Anton,{round((104 if H > W else 92) * u)},{WHITE},{WHITE},&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,{round(7 * u)},{round(3 * u)},5,60,60,0,1",
-        f"Style: Big,Anton,{round((140 if H > W else 120) * u)},{YELASS},{WHITE},&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,{round(8 * u)},{round(3 * u)},5,40,40,0,1",
-        f"Style: Sub,Inter,{round(38 * u)},{WHITE},{WHITE},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{round(3 * u)},{round(1 * u)},5,60,60,0,1",
-        f"Style: Chap,Inter,{round(26 * u)},{YELASS},{WHITE},&H00000000,&H80000000,-1,0,0,0,100,100,5,0,1,{round(2 * u)},0,7,0,0,0,1",
-        f"Style: ChapT,Anton,{round(58 * u)},{WHITE},{WHITE},&H00000000,&H90000000,0,0,0,0,100,100,1,0,1,{round(4 * u)},{round(2 * u)},7,0,0,0,1",
-        f"Style: Q,Anton,{round((86 if H > W else 80) * u)},{WHITE},{WHITE},&HC8101418,&HC8101418,0,0,0,0,100,100,1,0,3,{round(22 * u)},0,5,80,80,0,1",
-        f"Style: QL,Inter,{round(26 * u)},{YELASS},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,6,0,1,{round(2 * u)},0,5,0,0,0,1",
+        f"Style: Cap,Anton,{round(150 * u)},{WHITE},{WHITE},&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{round(6 * u)},{round(2 * u)},5,40,40,0,1",
+        f"Style: Hook,Anton,{round((170 if H > W else 140) * u)},{WHITE},{WHITE},&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,{round(7 * u)},{round(3 * u)},5,60,60,0,1",
+        f"Style: Big,Anton,{round((210 if H > W else 180) * u)},{YELASS},{WHITE},&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,{round(8 * u)},{round(3 * u)},5,40,40,0,1",
+        f"Style: Sub,Inter,{round(44 * u)},{WHITE},{WHITE},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{round(3 * u)},{round(1 * u)},5,60,60,0,1",
+        f"Style: Chap,Inter,{round(30 * u)},{YELASS},{WHITE},&H00000000,&H80000000,-1,0,0,0,100,100,5,0,1,{round(2 * u)},0,7,0,0,0,1",
+        f"Style: ChapT,Anton,{round(96 * u)},{WHITE},{WHITE},&H00000000,&H90000000,0,0,0,0,100,100,1,0,1,{round(4 * u)},{round(2 * u)},7,0,0,0,1",
+        f"Style: Q,Anton,{round((128 if H > W else 110) * u)},{WHITE},{WHITE},&HC8101418,&HC8101418,0,0,0,0,100,100,1,0,3,{round(22 * u)},0,5,80,80,0,1",
+        f"Style: QL,Inter,{round(32 * u)},{YELASS},{WHITE},&H00000000,&H00000000,-1,0,0,0,100,100,6,0,1,{round(2 * u)},0,5,0,0,0,1",
         f"Style: Cred,Inter,{round(18 * u)},&H50FFFFFF,{WHITE},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{round(1.2 * u)},0,1,0,0,0,1",
-        f"Style: End,Anton,{round(70 * u)},{WHITE},{WHITE},&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,{round(6 * u)},{round(2 * u)},5,60,60,0,1",
+        f"Style: End,Anton,{round(120 * u)},{WHITE},{WHITE},&H00000000,&HA0000000,0,0,0,0,100,100,1,0,1,{round(6 * u)},{round(2 * u)},5,60,60,0,1",
     ]
     ev = []
 
@@ -283,11 +283,12 @@ def ass(ep, tl, W, H, path, short=None):
         a0 = s["start"] - off
         if e.get("chapter") and not short:
             add(a0 + 0.4, a0 + 4.6, "Chap", f"{{\\pos({round(W * 0.045)},{round(H * 0.075)})\\fad(300,400)}}BOB", 3)
-            add(a0 + 0.5, a0 + 4.6, "ChapT", f"{{\\pos({round(W * 0.045)},{round(H * 0.105)})\\fad(300,400)\\clip(0,0,{W},{H})}}" + _esc(e["chapter"].upper()), 3)
+            add(a0 + 0.5, a0 + 4.6, "ChapT", f"{{\\pos({round(W * 0.045)},{round(H * 0.100)})\\fad(300,400)\\clip(0,0,{W},{H})}}" + _esc(e["chapter"].upper()), 3)
+        qb = -1
         if e.get("question"):
             qa, qb = a0 + 0.15, min(a0 + 4.2, s["end"] - off + 0.3)
             y = round(H * (0.40 if port else 0.46))
-            add(qa, qb, "QL", f"{{\\pos({W // 2},{y - round(90 * u)})\\fad(200,300)}}SAVOL", 4)
+            add(qa, qb, "QL", f"{{\\pos({W // 2},{y - round(120 * u)})\\fad(200,300)}}SAVOL", 4)
             add(qa, qb, "Q", f"{{\\pos({W // 2},{y})\\fad(200,300)\\fscx92\\fscy92\\t(0,180,\\fscx100\\fscy100)}}" + _esc(e["question"].upper()), 4)
         for co in e.get("callouts", []):
             at = a0
@@ -296,11 +297,12 @@ def ass(ep, tl, W, H, path, short=None):
             if hit:
                 at = hit["s"] - off
             at += co.get("offset", 0)
+            at = max(at, qb + 0.25)          # savol kartochkasi bilan ustma-ust tushmasin
             d = co.get("dur", 2.6)
             y = round(H * (0.36 if port else 0.40))
             add(at, at + d, "Big", f"{{\\pos({W // 2},{y})\\fad(60,220)\\fscx70\\fscy70\\t(0,140,\\fscx106\\fscy106)\\t(140,260,\\fscx100\\fscy100)}}" + _esc(co["text"]), 5)
             if co.get("sub"):
-                add(at + 0.1, at + d, "Sub", f"{{\\pos({W // 2},{y + round(105 * u)})\\fad(120,220)}}" + _esc(co["sub"]), 5)
+                add(at + 0.1, at + d, "Sub", f"{{\\pos({W // 2},{y + round(130 * u)})\\fad(120,220)}}" + _esc(co["sub"]), 5)
 
     if short:
         # karaoke subtitr: 2–3 so'z, aytilayotgani sariq

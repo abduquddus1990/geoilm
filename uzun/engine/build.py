@@ -312,8 +312,9 @@ def build(series, voice, only=None, jobs=3):
         composite(joined, mix, ap, W, H, total, B / "long.mp4", overlays)
         # muqova — 'star' bo'limidagi birinchi stok kadrdan
         fr = None
+        first = tl["sections"][0]["id"]
         for (t0, d, s, sid), m in zip(plan, media):
-            if m and srcs[sid].get("star"):
+            if m and sid == first:
                 cap = cv2.VideoCapture(str(B / "shots_long" / f"{plan.index((t0, d, s, sid)):03d}.mp4"))
                 cap.set(cv2.CAP_PROP_POS_FRAMES, int(d * FPS * 0.5)); ok, fr = cap.read()
                 if ok:
