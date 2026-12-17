@@ -5,7 +5,7 @@ node_modules/
 quiz_generator/quiz.js
 __pycache__/
 *.pyc
-episodes/
+/episodes/
 quiz_generator/tex/tiles/
 quiz_generator/tex/patch/
 data/local_runs.json
