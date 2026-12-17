@@ -57,10 +57,33 @@ def _post(*a, **kw):
             time.sleep(10 * (k + 1))
 
 
-def send_manual(path: str, cap: dict, chat_ids: list[str]) -> None:
-    """Qo'lda joylash uchun: videoni va nusxa olinadigan matnlarni (YouTube sarlavha/tavsif, Instagram) yuboradi."""
+def send_text(chat_ids: list[str], text: str, parse_mode: str | None = None) -> None:
+    """Berilgan chatlarga matnli xabar yuboradi."""
+    token = os.environ["TG_BOT_TOKEN"]
+    data = {"text": text[:4096]}
+    if parse_mode:
+        data["parse_mode"] = parse_mode
+    for chat in chat_ids:
+        r = _post(API.format(token=token, method="sendMessage"), timeout=30, data={**data, "chat_id": chat})
+        if not r.ok:
+            print(f"⚠️ {chat}: {r.json().get('description')}")
+
+
+def send_copyable(chat_ids: list[str], label: str, text: str) -> None:
+    """Nusxa olish oson bo'lgan (<pre>) HTML xabar yuboradi."""
+    prefix = f"<b>{_esc(label)}</b>\n<pre>"
+    suffix = "</pre>"
+    body = _esc(text)[:4096 - len(prefix) - len(suffix)]
+    send_text(chat_ids, f"{prefix}{body}{suffix}", parse_mode="HTML")
+
+
+def send_manual(path: str, cap: dict, chat_ids: list[str], include_youtube: bool = True) -> None:
+    """Qo'lda joylash uchun: videoni va nusxa olinadigan matnlarni yuboradi."""
     token = os.environ["TG_BOT_TOKEN"]
     path = fit_for_bot(path)
+    fields = [("📸 Instagram matni", cap["instagram"])]
+    if include_youtube:
+        fields = [("▶️ YouTube sarlavha", cap["yt_title"]), ("▶️ YouTube tavsif", cap["yt_desc"])] + fields
     sent = 0
     for chat in chat_ids:
         with open(path, "rb") as f:
@@ -72,10 +95,7 @@ def send_manual(path: str, cap: dict, chat_ids: list[str]) -> None:
             print(f"⚠️ {chat}: {r.json().get('description')}")
             continue
         sent += 1
-        for label, text in (("▶️ YouTube sarlavha", cap["yt_title"]), ("▶️ YouTube tavsif", cap["yt_desc"]),
-                            ("📸 Instagram matni", cap["instagram"])):
-            _post(API.format(token=token, method="sendMessage"), timeout=30, data={
-                "chat_id": chat, "parse_mode": "HTML",
-                "text": f"<b>{label}</b>\n<pre>{_esc(text)}</pre>"[:4096]}).raise_for_status()
+        for label, text in fields:
+            send_copyable([chat], label, text)
     if not sent:
         raise RuntimeError("Hech bir chatga yuborilmadi — botga /start bosilganini tekshiring")

@@ -65,7 +65,12 @@ def main():
         try:
             if p == "youtube":
                 from publishers import youtube
-                link = youtube.upload(str(video), cap["yt_title"], cap["yt_desc"])
+                link, comment_err = youtube.publish(
+                    str(video), cap["yt_title"], cap["yt_desc"],
+                    tags=cap.get("yt_tags"), comment=cap.get("yt_comment"),
+                )
+                if comment_err:
+                    link = f"{link} (⚠️ ilk komment: {comment_err})"
             elif p == "instagram":
                 from publishers import instagram
                 link = instagram.upload_reel(str(video), cap["instagram"])

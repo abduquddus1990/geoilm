@@ -2,7 +2,7 @@
   python cloud_slot.py 0|1|2          # 0 = 06:00, 1 = 12:00, 2 = 19:00
   python cloud_slot.py 1 --now        # kutmasdan darrov yuborish
 Bugun shu format allaqachon yuborilgan bo'lsa — hech narsa qilmaydi (zaxira ishlar uchun)."""
-import os, sys, time, datetime as dt
+import os, sys, time, traceback, datetime as dt
 from pathlib import Path
 try:
     from dotenv import load_dotenv; load_dotenv()
@@ -32,18 +32,43 @@ def main():
         time.sleep(wait)
 
     chats = [c.strip() for c in os.environ["TG_MANUAL_CHAT_IDS"].split(",") if c.strip()]
-    telegram.send_manual(str(video), cap, chats)
-    if os.getenv("YT_AUTO") == "1" and os.getenv("YT_REFRESH_TOKEN"):   # YouTube'ga avtomatik yuklash
+    yt_enabled = bool(
+        os.getenv("YT_REFRESH_TOKEN")
+        and os.getenv("YT_CLIENT_ID")
+        and os.getenv("YT_CLIENT_SECRET")
+        and os.getenv("YT_AUTO") != "0"
+    )
+    telegram.send_manual(str(video), cap, chats, include_youtube=not yt_enabled)
+
+    if yt_enabled:
         try:
             from publishers import youtube
-            link = youtube.upload(str(video), cap["yt_title"], cap["yt_desc"])
+            link, comment_err = youtube.publish(
+                str(video),
+                cap["yt_title"],
+                cap["yt_desc"],
+                tags=cap.get("yt_tags"),
+                comment=cap.get("yt_comment"),
+            )
             print("YouTube:", link, flush=True)
+            msg = f"▶️ YouTube'ga yuklandi: {link}"
+            if comment_err:
+                print("YouTube komment xatosi:", comment_err, flush=True)
+                msg += f"\n⚠️ Ilk kommentda xato: {comment_err}"
+            telegram.send_text(chats, msg)
         except Exception as e:
-            print("YouTube yuklashda xato:", e, flush=True)
+            traceback.print_exc()
+            err = f"❌ YouTube yuklashda xato: {type(e).__name__}: {e}"
+            print(err, flush=True)
+            telegram.send_text(chats, err)
+            for label, text in (("▶️ YouTube sarlavha", cap["yt_title"]), ("▶️ YouTube tavsif", cap["yt_desc"])):
+                telegram.send_copyable(chats, label, text)
+
     generate.mark_used(mode, items)
     sent_log.record(mode)
     print("Botga yuborildi:", dt.datetime.now(TZ).strftime("%H:%M"), flush=True)
     Path(video).unlink(missing_ok=True)
+    Path(str(video)[:-4] + "_tg.mp4").unlink(missing_ok=True)
     return 0
 
 

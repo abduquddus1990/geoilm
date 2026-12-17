@@ -26,7 +26,7 @@ MODES = {
     "hikoya":    {"title": "", "page": "story.html", "plan": {}},
     "globus_poytaxt": {"title": "Poytaxti qaysi?", "page": "globe.html", "plan": {"oson": 2, "o‘rtacha": 4, "qiyin": 4}},
     "stadion":   {"title": "Qaysi klubning stadioni?", "page": "globe3d.html", "plan": {"oson": 2, "o‘rtacha": 3, "qiyin": 3}},
-    "terma":     {"title": "Qaysi terma jamoa?", "subtitle": "futbolchilari bo‘yicha toping", "page": "player.html", "plan": {"oson": 1, "o‘rtacha": 2, "qiyin": 2}},
+    "terma":     {"title": "Qaysi klub?", "subtitle": "futbolchilarning bayroqlari bo‘yicha", "page": "player.html", "plan": {"oson": 2, "o‘rtacha": 2, "qiyin": 2}},   # Chempionlar ligasi finallari (2026-12-17)
     "tuman":     {"title": "Bu qaysi tuman?",     "page": "index.html",  "plan": {"qiyin": 8}},
 }
 # Avtomatik jadval: kuniga 3 ta slot, TOSHKENT vaqti bilan (06:00, 12:00, 19:00). Formatlar navbat bilan
@@ -35,7 +35,7 @@ SLOT_HOURS_TASHKENT = [6, 12, 19]   # 06:00 / 12:00 / 19:00 Toshkent; cloud_chai
 ROTATION = ["globus", "futbolchi", "globus_poytaxt"]  # har kuni: davlat + futbol + poytaxt (viloyat/tuman olib tashlandi, 2026-12-06)
 
 # Futbol sloti har kuni navbatdagi formatda chiqadi (2026-12-06 dan boshlab, 6 kunlik aylana)
-FOOTBALL_SEQ = ["futbolchi"]   # terma yangi formatga o‘tguncha to‘xtatilgan; olib tashlangan: stadion (2026-12-06), kimkop, raqam, uzbek (2026-12-17)
+FOOTBALL_SEQ = ["terma", "futbolchi"]   # terma = "Qaysi klub?" (bayroqlar); olib tashlangan: stadion (2026-12-06), kimkop, raqam, uzbek (2026-12-17)
 FOOTBALL_START = dt.date(2026, 12, 7)
 
 
@@ -358,41 +358,74 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
     return final
 
 
+def _fit_tags(candidates: list[str], max_chars: int = 450, max_count: int = 30) -> list[str]:
+    """YouTube teglar ro'yxatini tozalaydi, takrorlarni olib tashlaydi va 500 belgi limitiga moslaydi."""
+    out, seen, total = [], set(), 0
+    for raw in candidates:
+        t = str(raw).strip().lstrip("#").replace("<", "").replace(">", "").replace(",", "")
+        key = t.casefold()
+        if len(t) < 2 or key in seen:
+            continue
+        cost = len(t) + (1 if out else 0)
+        if total + cost > max_chars or len(out) >= max_count:
+            break
+        seen.add(key)
+        out.append(t)
+        total += cost
+    return out
+
+
 def captions(mode: str, items: list[dict]) -> dict:
     if mode == "hikoya":
         st = items[0]["story"]
         text = f"{st['caption']}\n\nObuna bo‘ling: @geoilm\n\n{st.get('tags', '')}"
-        return {"instagram": text, "telegram": text, "yt_title": f"{st['title']} #shorts"[:100], "yt_desc": text + " #shorts"}
+        raw_tags = [t.lstrip("#") for t in st.get("tags", "").split() if t.strip()]
+        return {
+            "instagram": text,
+            "telegram": text,
+            "yt_title": f"{st['title']} #shorts"[:100],
+            "yt_desc": text + " #shorts",
+            "yt_tags": _fit_tags(raw_tags + ["geografiya", "geoilm", "qiziqarli faktlar", "shorts"]),
+            "yt_comment": "",
+        }
     n = len(items)
     base = "#geoilm #viktorina #quiz #bilim #oʻzbekiston"
+    base_tags = ["geoilm", "viktorina", "quiz", "bilim", "o'zbekiston", "shorts"]
     if mode in ("futbolchi", "futbolchi_globus"):
         head, tags, what = "⚽ Bu qaysi futbolchi? Klublaridan toping!", "#futbol #football #futbolchi " + base, "futbolchi"
         answers = "\n".join(f"{i+1}. {it['name']}" for i, it in enumerate(items))
+        mode_tags = ["futbol", "football", "futbolchi", "bu qaysi futbolchi", "futbol viktorina"] + [it["name"] for it in items]
     elif mode == "stadion":
         head, tags, what = "🏟 Qaysi klubning stadioni?", "#futbol #football #stadion " + base, "stadion"
         answers = "\n".join(f"{i+1}. {it['club']} — {it['stadium']}" for i, it in enumerate(items))
+        mode_tags = ["futbol", "football", "stadion", "qaysi stadion"] + [it["club"] for it in items] + [it["stadium"] for it in items]
     elif mode == "terma":
-        head, tags, what = "⚽ Qaysi terma jamoa? Futbolchilaridan toping!", "#futbol #football #jahonchempionati " + base, "terma"
+        head, tags, what = "⚽ Qaysi klub? Futbolchilarning bayroqlaridan toping!", "#futbol #football #chempionlarligasi " + base, "klub"
         answers = "\n".join(f"{i+1}. {it['name']} ({it['q']})" for i, it in enumerate(items))
+        mode_tags = ["futbol", "football", "terma jamoa", "jahon chempionati"] + [it["name"] for it in items]
     elif mode == "tuman":
         rname = _region_names().get(items[0]["region"], "") if items else ""
         head, tags, what = f"🇺🇿 {rname}: bu qaysi tuman?", "#oʻzbekiston #tumanlar #geografiya " + base, "tuman"
         answers = "\n".join(f"{i+1}. {it['name']}" for i, it in enumerate(items))
+        mode_tags = ["geografiya", "tumanlar", "bu qaysi tuman", rname] + [it["name"] for it in items]
     elif mode == "viloyat":
         head, tags, what = "🇺🇿 Bu qaysi viloyat?", "#oʻzbekiston #viloyatlar #geografiya " + base, "viloyat"
         answers = "\n".join(f"{i+1}. {it['name']}" for i, it in enumerate(items))
+        mode_tags = ["geografiya", "viloyatlar", "bu qaysi viloyat"] + [it["name"] for it in items]
     elif mode in ("poytaxt", "globus_poytaxt"):
         head, tags, what = "🏛 Poytaxti qaysi shahar?", "#geografiya #poytaxt " + base, "poytaxt"
         answers = "\n".join(f"{i+1}. {it['name']} — {it['cap']}" for i, it in enumerate(items))
+        mode_tags = ["geografiya", "poytaxt", "poytaxti qaysi", "davlatlar"] + [it["name"] for it in items] + [it["cap"] for it in items]
     else:  # davlat, globus
         head, tags, what = "🌍 Bu qaysi davlat?", "#geografiya #buqaysidavlat " + base, "davlat"
         answers = "\n".join(f"{i+1}. {it['name']}" for i, it in enumerate(items))
+        mode_tags = ["geografiya", "bu qaysi davlat", "davlatlar", "xarita", "globus"] + [it["name"] for it in items]
     promo = f"Bu savollar sizga oson tuyuldimi? 😏\nQiyinroqlari {PROMO}'da kutmoqda 🎮\n\n" if PROMO else ""
     insta = f"{head} {n} ta savol — osondan qiyinga!\nNechtasini topdingiz? Izohda yozing 👇\n\n{promo}Har kuni yangi viktorina — obuna bo‘ling: @geoilm\n\n{tags}"
     title = {"davlat": "Bu qaysi davlat? 🌍", "poytaxt": "Poytaxti qaysi? 🏛", "futbolchi": "Bu qaysi futbolchi? ⚽",
              "viloyat": "Bu qaysi viloyat? 🇺🇿", "tuman": "Bu qaysi tuman? 🇺🇿", "globus": "Globusdan toping: bu qaysi davlat? 🌍",
              "globus_poytaxt": "Poytaxti qaysi? 🌍🏛", "stadion": "Qaysi klubning stadioni? 🏟",
-             "terma": "Qaysi terma jamoa? ⚽",
+             "terma": "Qaysi klub? Bayroqlardan toping ⚽",
              "futbolchi_globus": "Transfer yo‘lidan toping: bu qaysi futbolchi? ⚽🌍"}[mode]
     credit = {"viloyat": "\n\nXarita: geoBoundaries, © OpenStreetMap hissadorlari (ODbL)",
               "tuman": "\n\nXarita: © OpenStreetMap hissadorlari (ODbL)"}.get(mode, "")
@@ -401,10 +434,18 @@ def captions(mode: str, items: list[dict]) -> dict:
     flag = OUT / "tts_used.flag"
     if flag.exists() and flag.read_text() == "1":
         credit += "\nOvoz: Navoiy TTS (sun’iy intellekt)"
-    yt_desc = f"{head}\n3 soniyada javob bering! Nechta {what}ni topdingiz? Izohda yozing 👇\n\nJavoblar:\n{answers}{credit}\n\n{tags} #shorts"
+    yt_comment = f"✅ To‘g‘ri javoblar:\n{answers}\n\nNechtasini topdingiz? Izohda yozing 👇"
+    yt_desc = f"{head}\n3 soniyada javob bering! Nechta {what}ni topdingiz? Izohda yozing 👇\n\n📌 Javoblar birinchi izohda!{credit}\n\n{tags} #shorts"
     if credit:
         insta += credit
-    return {"instagram": insta, "telegram": insta, "yt_title": f"{title} {n} ta savol #shorts"[:100], "yt_desc": yt_desc}
+    return {
+        "instagram": insta,
+        "telegram": insta,
+        "yt_title": f"{title} {n} ta savol #shorts"[:100],
+        "yt_desc": yt_desc,
+        "yt_tags": _fit_tags(mode_tags + base_tags),
+        "yt_comment": yt_comment,
+    }
 
 
 if __name__ == "__main__":
