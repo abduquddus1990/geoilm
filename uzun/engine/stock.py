@@ -126,6 +126,9 @@ def commons(q, portrait, want_video=True):
             artist = re.sub(r"<[^>]+>", "", (em.get("Artist", {}) or {}).get("value", "")).strip()[:60]
             title = pg.get("title", "").replace("File:", "")
             keys = [w for w in re.findall(r"[a-z]{4,}", q.lower()) if w not in ("aerial", "close", "night", "with", "from")]
+            if re.search(r"goes|viirs|modis|noaa|landsat|sentinel|satellite|\bmap\b|chart|diagram|logo|graph|flag|coat of arms", title.lower()) \
+                    and not re.search(r"satellite|nasa|space", q.lower()):
+                continue                     # ob-havo/sun'iy yo'ldosh suratlari stok o'rniga chiqmasin
             if keys and not any(k[:5] in title.lower() for k in keys):
                 continue                     # Commons qidiruvi tasodifiy natija beradi — nomida kalit so'z bo'lsin
             cred = f"Wikimedia Commons / {artist or title} ({lic})"

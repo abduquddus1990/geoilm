@@ -286,7 +286,8 @@ def ass(ep, tl, W, H, path, short=None):
             add(a0 + 0.5, a0 + 4.6, "ChapT", f"{{\\pos({round(W * 0.045)},{round(H * 0.100)})\\fad(300,400)\\clip(0,0,{W},{H})}}" + _esc(e["chapter"].upper()), 3)
         qb = -1
         if e.get("question"):
-            qa, qb = a0 + 0.15, min(a0 + 4.2, s["end"] - off + 0.3)
+            qa = a0 + 0.15 if not short or a0 > 3.0 else 3.0       # shortda hook bilan ustma-ust tushmasin
+            qb = min(qa + 4.0, s["end"] - off + 0.3)
             y = round(H * (0.40 if port else 0.46))
             add(qa, qb, "QL", f"{{\\pos({W // 2},{y - round(120 * u)})\\fad(200,300)}}SAVOL", 4)
             add(qa, qb, "Q", f"{{\\pos({W // 2},{y})\\fad(200,300)\\fscx92\\fscy92\\t(0,180,\\fscx100\\fscy100)}}" + _esc(e["question"].upper()), 4)
