@@ -1,0 +1,19 @@
+name: Ovoz namunalari
+
+# Actions -> "Ovoz namunalari" -> Run workflow. Bir necha daqiqada botga 7 ta ovoz namunasi keladi.
+on:
+  workflow_dispatch:
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    env:
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install edge-tts requests
+      - run: python tools/voice_samples.py

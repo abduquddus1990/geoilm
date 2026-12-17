@@ -1,19 +1,4 @@
 {
- "2026-11-27": [
-  "futbolchi",
-  "globus_poytaxt",
-  "viloyat"
- ],
- "2026-11-28": [
-  "futbolchi",
-  "globus",
-  "globus_poytaxt"
- ],
- "2026-11-30": [
-  "globus",
-  "globus_poytaxt",
-  "viloyat"
- ],
  "2026-12-01": [
   "futbolchi",
   "globus_poytaxt",
@@ -66,5 +51,19 @@
   "globus",
   "globus_poytaxt",
   "kimkop"
+ ],
+ "2026-12-14": [
+  "globus",
+  "globus_poytaxt",
+  "raqam"
+ ],
+ "2026-12-15": [
+  "globus_poytaxt",
+  "uzbek"
+ ],
+ "2026-12-16": [
+  "futbolchi",
+  "globus",
+  "globus_poytaxt"
  ]
 }

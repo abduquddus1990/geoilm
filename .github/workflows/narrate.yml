@@ -1,0 +1,35 @@
+name: Uzun video ovozi
+
+# 1) data/long/<nom>.json ga ssenariy yoz va push qil  -> o'zgargan ssenariylar avtomatik o'qitiladi
+# 2) yoki Actions -> "Uzun video ovozi" -> Run workflow -> fayl nomini yoz
+# Natija @geoilmbot'ga keladi: narration.mp3 + subtitles.srt + timeline.json
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Ssenariy fayli, masalan data/long/hormuz.json"
+        required: true
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    env:
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      GEOILM_VOICE: ${{ vars.GEOILM_LONG_VOICE || vars.GEOILM_VOICE }}
+      GEOILM_RATE: ${{ vars.GEOILM_LONG_RATE }}
+      GEOILM_PITCH: ${{ vars.GEOILM_LONG_PITCH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install edge-tts requests
+      - name: Ssenariylarni o'qitish
+        env:
+          INPUT_FILE: ${{ github.event.inputs.file }}
+        run: |
+          if [ -n "$INPUT_FILE" ]; then FILES="$INPUT_FILE"; else
+            FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'data/long/*.json'); fi
+          for f in $FILES; do echo "== $f"; python tools/narrate.py "$f" --telegram; done
