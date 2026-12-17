@@ -1,0 +1,98 @@
+name: Uzun video — montaj (ovoz → video → YouTube + bot)
+# @geoilmbot ovozni qabul qilganda o'zi ishga tushiradi (uzun/tools/bot.py).
+# Qo'lda: Actions → shu workflow → Run workflow → seriya (+ file_id). mode=test — Edge TTS ovozi bilan SINOV (YouTube'ga yuklanmaydi).
+on:
+  workflow_dispatch:
+    inputs:
+      series: { description: "Seriya papkasi, masalan 2026-12-19-suvaysh", required: true }
+      file_id: { description: "Telegram ovoz file_id (bot to'ldiradi)", required: false, default: "" }
+      mode: { description: "prod | test", required: false, default: "prod" }
+      only: { description: "bo'sh | long | shorts", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: uzun-produce-${{ inputs.series }}
+  cancel-in-progress: true
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+      UZUN_YT: ${{ inputs.mode == 'test' && '0' || vars.UZUN_YT }}
+      WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'medium' }}
+      GH_TOKEN: ${{ github.token }}
+      S: ${{ inputs.series }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Paketlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fontconfig libcairo2 > /dev/null
+          pip install -q faster-whisper cairocffi opencv-python-headless numpy requests edge-tts
+      - name: Kesh (stok kadrlar, xarita plitkalari, Whisper modeli)
+        uses: actions/cache@v4
+        with:
+          path: |
+            uzun/cache
+            quiz_generator/tex/tiles
+            ~/.cache/huggingface
+          key: uzun-${{ inputs.series }}-${{ github.run_id }}
+          restore-keys: |
+            uzun-${{ inputs.series }}-
+            uzun-
+      - name: Ovoz
+        run: |
+          mkdir -p uzun/build/$S
+          if [ "${{ inputs.mode }}" = "test" ] || [ -z "${{ inputs.file_id }}" ]; then
+            python uzun/tools/voice.py tts $S uzun/build/$S/source.wav
+          else
+            python uzun/tools/voice.py fetch "${{ inputs.file_id }}" uzun/build/$S/source.wav
+          fi
+      - name: Montaj
+        run: python uzun/engine/build.py $S uzun/build/$S/source.wav --jobs 4 ${{ inputs.only && format('--only {0}', inputs.only) || '' }}
+      - name: GitHub Release (to'liq sifatli fayllar)
+        run: |
+          cd uzun/build/$S
+          F=$(ls *.mp4 *.jpg *.md *.srt 2>/dev/null | grep -v _tg)
+          TAG="uzun-$S"; [ "${{ inputs.mode }}" = "test" ] && TAG="uzun-sinov-$S"
+          gh release create "$TAG" $F --title "Geoilm uzun: $S" --notes "Avtomatik montaj ($(date -u +%F))" || gh release upload "$TAG" $F --clobber
+      - name: Nashr (YouTube rejalashtirilgan + bot)
+        if: inputs.mode != 'test'
+        run: python uzun/tools/publish.py upload $S
+      - name: Sinov natijasini botga yuborish
+        if: inputs.mode == 'test'
+        run: |
+          python - <<'PY'
+          import os, sys; sys.path.insert(0, "uzun/engine")
+          import tg
+          from pathlib import Path
+          B = Path("uzun/build") / os.environ["S"]
+          tg.message(f"🧪 <b>SINOV montaji</b> ({os.environ['S']}) — Edge TTS ovozi bilan, faqat ko'rib chiqish uchun. YouTube'ga yuklanmadi.")
+          for f in sorted(B.glob("*.mp4")):
+              if f.name.endswith("_tg.mp4"): continue
+              v = f if f.stat().st_size <= tg.LIMIT else tg.fit_size(f, f.with_name(f.stem + "_tg.mp4"), 720)
+              tg.send_video(v, f"🧪 {f.name}")
+          PY
+      - name: Holatni saqlash
+        if: inputs.mode != 'test'
+        run: |
+          git config user.name "geoilm-bot"; git config user.email "actions@users.noreply.github.com"
+          git add uzun/state/queue.json || true
+          git diff --cached --quiet || (git commit -m "uzun: $S tayyor" && git pull --rebase -q origin main && git push origin HEAD:main)
+      - name: Xato bo'lsa
+        if: failure()
+        run: |
+          T="${GEOILM_BOT_TOKEN:-$TG_BOT_TOKEN}"
+          curl -s "https://api.telegram.org/bot$T/sendMessage" --data-urlencode chat_id="$TG_ADMIN_CHAT_ID" \
+            --data-urlencode text="⛔ Uzun video montajida xato ($S): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null

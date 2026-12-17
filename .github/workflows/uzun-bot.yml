@@ -1,0 +1,36 @@
+name: Uzun video — bot (matn, ovoz, eslatmalar)
+# Har 20 daqiqada ~9 daqiqa ishlaydi: diktor matnini yuboradi, ovozni qabul qiladi, eslatadi.
+# Bot Oracle serverda doimiy ishlay boshlasa: repo Variables → UZUN_BOT_ON_ORACLE = 1 (bu workflow to'xtaydi).
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: uzun-bot
+  cancel-in-progress: false
+jobs:
+  bot:
+    if: vars.UZUN_BOT_ON_ORACLE != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests
+      - run: python uzun/tools/bot.py --once --minutes 9
+      - name: Holatni saqlash
+        if: always()
+        run: |
+          git config user.name "geoilm-bot"; git config user.email "actions@users.noreply.github.com"
+          git add uzun/state/bot.json
+          git diff --cached --quiet || (git commit -q -m "uzun bot holati" && git pull --rebase -q origin main && git push -q origin HEAD:main)

@@ -11,3 +11,9 @@ quiz_generator/tex/patch/
 data/local_runs.json
 globe3d_test.py
 quiz_generator/bg_mockups.html
+# uzun videolar
+uzun/build/
+uzun/cache/
+uzun/episodes/*-sinov/
+uzun/state/bot.local.json
+__pycache__/
