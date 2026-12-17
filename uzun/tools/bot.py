@@ -87,7 +87,7 @@ def es(s, series):
 def script_text(e):
     ep = e["ep"]
     words = sum(len(x["text"].split()) for x in ep["sections"])
-    L = [f"🎙 <b>DIKTOR MATNI — {html.escape(ep['title'])}</b>",
+    L = [f"🎙 <b>DIKTOR MATNI — {html.escape(ep['title'], quote=False)}</b>",
          f"Chiqadi: <b>{when(e['long_at'])}</b> · ~{words} so'z · ~{round(words / 110)}–{round(words / 95)} daqiqa",
          "",
          "<b>Qanday yozish kerak:</b>",
@@ -97,14 +97,14 @@ def script_text(e):
          "• Golosovoy (≤ 20 MB, ~15 daqiqagacha) yoki audio fayl qilib shu chatga yubor.",
          ""]
     for i, x in enumerate(ep["sections"], 1):
-        t = html.escape(x["text"])
+        t = html.escape(x["text"], quote=False)
         for co in x.get("callouts", []):
             w = co.get("word")
             if w:
-                t = t.replace(html.escape(w), f"<b>{html.escape(w)}</b>", 1)
+                t = t.replace(html.escape(w, quote=False), f"<b>{html.escape(w, quote=False)}</b>", 1)
         t = t.replace("? ", "? ⏸ ").replace(". Yo'q.", ". ⏸ Yo'q.")
-        head = f"<b>— {html.escape(x['chapter'].upper())} —</b>\n" if x.get("chapter") else ""
-        L.append(f"{head}<b>{i}.</b> <i>[{html.escape(x.get('tone', ''))}]</i>\n{t}\n")
+        head = f"<b>— {html.escape(x['chapter'].upper(), quote=False)} —</b>\n" if x.get("chapter") else ""
+        L.append(f"{head}<b>{i}.</b> <i>[{html.escape(x.get('tone', ''), quote=False)}]</i>\n{t}\n")
     return "\n".join(L)
 
 
@@ -154,7 +154,7 @@ def handle(s, m):
             s["next_voice_for"] = None
             s["last_voice_series"] = target
         except Exception as ex:
-            say(f"⛔ Montajni boshlab bo'lmadi: <code>{html.escape(str(ex)[:300])}</code>")
+            say(f"⛔ Montajni boshlab bo'lmadi: <code>{html.escape(str(ex)[:300], quote=False)}</code>")
         return
     if text.startswith("/holat") or text.startswith("/start"):
         L = ["<b>📅 Jadval</b>"]
@@ -162,7 +162,7 @@ def handle(s, m):
             st = es(s, e["series"])
             mark = "🎬 montajda/tayyor" if st["voice"] else ("📝 matn yuborilgan, ovoz kutilmoqda" if st["text_sent"] else
                                                           f"⏳ matn {when(schedule.text_at(e['date']))} da keladi")
-            L.append(f"• {when(e['long_at'])} — <b>{html.escape(e['ep']['title'])}</b>\n   {mark}")
+            L.append(f"• {when(e['long_at'])} — <b>{html.escape(e['ep']['title'], quote=False)}</b>\n   {mark}")
         if not up:
             L.append("Navbat bo'sh. Claude chatida yangi ssenariylarni kelishish kerak.")
         L.append("\n/matn — navbatdagi matn · /ovoz &lt;seriya&gt; — keyingi ovozni shu epizodga biriktirish")
@@ -198,7 +198,7 @@ def tick(s):
                 left = e["long_at"] - t
                 hrs = int(left.total_seconds() // 3600)
                 urg = "🔴" if left < dt.timedelta(hours=12) else "🔔"
-                say(f"{urg} <b>{html.escape(e['ep']['title'])}</b> uchun ovoz hali kelmadi. Chiqishiga {hrs} soat qoldi "
+                say(f"{urg} <b>{html.escape(e['ep']['title'], quote=False)}</b> uchun ovoz hali kelmadi. Chiqishiga {hrs} soat qoldi "
                     f"({when(e['long_at'])}). Montaj ~1 soat oladi.\nMatn kerak bo'lsa: /matn")
                 st["last_remind"] = t.isoformat(timespec="minutes")
     # oylik: ssenariylar tugayapti
