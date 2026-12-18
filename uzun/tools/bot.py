@@ -105,6 +105,8 @@ def script_text(e):
         t = t.replace("? ", "? ⏸ ").replace(". Yo'q.", ". ⏸ Yo'q.")
         head = f"<b>— {html.escape(x['chapter'].upper(), quote=False)} —</b>\n" if x.get("chapter") else ""
         L.append(f"{head}<b>{i}.</b> <i>[{html.escape(x.get('tone', ''), quote=False)}]</i>\n{t}\n")
+    for h in ep.get("short_hooks", []):
+        L.append(f"<b>— SHORTS: {html.escape(h['for'], quote=False)} —</b>\n<i>[{html.escape(h['tone'], quote=False)}]</i>\n{html.escape(h['text'], quote=False)}\n")
     return "\n".join(L)
 
 
@@ -142,6 +144,12 @@ def handle(s, m):
             return
         st = es(s, target)
         st["voice"] = {"file_id": audio["file_id"], "at": now().isoformat(timespec="minutes"), "dur": audio.get("duration")}
+        ep_t = next((x for x in up if x["series"] == target), None)
+        if ep_t and ep_t["ep"].get("hold_build"):
+            say(f"✅ Ovoz saqlandi: <b>{target}</b>. Montaj Claude kadrlarni tasdiqlatganidan keyin boshlanadi. "
+                "Qayta yozsang — yangisini yubor, eskisini almashtiraman.")
+            s["last_voice_series"] = target
+            return
         try:
             dispatch("uzun-produce.yml", {"series": target, "file_id": audio["file_id"]})
             st["dispatched"] = now().isoformat(timespec="minutes")
