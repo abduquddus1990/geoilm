@@ -31,6 +31,9 @@ def episodes():
             d = dt.date.fromisoformat(s[:10])
         except ValueError:
             continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if data.get("hold"):            # ssenariy hali kelishilmagan — bot matn yubormaydi
+            continue
         out.append({"series": s, "date": d, "long_at": at(d, LONG_TIME), "ep": json.loads(p.read_text(encoding="utf-8"))})
     return out
 
