@@ -36,7 +36,7 @@
  "440": "2026-11-20",
  "600": "2026-11-19",
  "futbolchi:ronaldinho": "2026-11-21",
- "futbolchi:ronaldo": "2026-11-05",
+ "futbolchi:ronaldo": "2026-12-18",
  "futbolchi:ramos": "2026-12-16",
  "futbolchi:mbappe": "2026-11-05",
  "futbolchi:falcao": "2026-11-05",
@@ -227,7 +227,7 @@
  "futbolchi:wd_Q531814": "2026-11-18",
  "futbolchi:neymar": "2026-12-02",
  "futbolchi:lukaku": "2026-11-18",
- "futbolchi:cavani": "2026-11-18",
+ "futbolchi:cavani": "2026-12-18",
  "futbolchi:wd_Q187159": "2026-11-18",
  "futbolchi:modric": "2026-11-18",
  "268": "2026-12-13",
@@ -453,5 +453,9 @@
  "terma:es2008": "2026-12-17",
  "558": "2026-12-18",
  "768": "2026-12-18",
- "108": "2026-12-18"
+ "108": "2026-12-18",
+ "futbolchi:messi": "2026-12-18",
+ "futbolchi:fabregas": "2026-12-18",
+ "futbolchi:villa": "2026-12-18",
+ "futbolchi:ahmedov": "2026-12-18"
 }
