@@ -2,12 +2,12 @@
  "offset": 0,
  "ep": {
   "2026-12-19-suvaysh": {
-   "text_sent": null,
+   "text_sent": "2026-12-18T12:26+05:00",
    "voice": null,
-   "last_remind": null,
+   "last_remind": "2026-12-18T12:26+05:00",
    "dispatched": null
   }
  },
- "monthly_last": null,
+ "monthly_last": "2026-12-18T12:26+05:00",
  "warned_token": true
 }
