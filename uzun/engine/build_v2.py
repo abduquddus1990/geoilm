@@ -28,7 +28,7 @@ SHORTS = {
                                                                   {"pts": [[34.9, 29.9], [33.9, 29.6], [32.75, 29.95]], "t": [0.2, 0.8]},
                                                                   {"pts": [[34.95, 29.5], [34.6, 28.6], [34.33, 27.9]], "t": [0.25, 0.85]}],
                                                        "labels": [["Sinay", 33.8, 29.4, "l"]],
-                                                       "number": {"big": "6", "unit": "kun", "sub": "butun Sinay egallandi", "at": "Olti", "y": 0.27, "dur": 3.0}}},
+                                                       "number": {"big": "6", "unit": "kun", "sub": "butun Sinay egallandi", "at": "Olti", "y": 0.20, "dur": 3.0}}},
             {"sec": "c11", "from": "Suvaysh", "shot": {"t": "globe", "sepia": True, "from": {"lon": 32.36, "lat": 30.25, "alt": 0.06, "tilt": 40},
                                                         "to": {"lon": 32.38, "lat": 30.45, "alt": 0.045, "tilt": 44},
                                                         "routes": [{"pts": "canal", "color": "red", "draw": [0.0, 0.5]}],
@@ -158,13 +158,15 @@ def build_short(series, voice, sid):
     # sahna vaqtlari
     W, H = 1080, 1920
     globe.set_patches(cfg["patches"])
-    starts = []
+    starts, last = [], {}
     for sc in cfg["scenes"]:
         if sc["from"] is None:
             starts.append(next(w["s"] for w in words if w["sec"] == sc["sec"]) - 0.08 if any(w["sec"] == sc["sec"] for w in words) else 0)
             continue
         sw = [w for w in words if w["sec"] == sc["sec"]]
-        i = word_index(sw, sc["from"])
+        i = word_index(sw, sc["from"], last.get(sc["sec"], 0))      # ketma-ket qidiruv: oldingi sahnadan keyin
+        if i is not None:
+            last[sc["sec"]] = i + 1
         starts.append(sw[i]["s"] - 0.12 if i is not None else starts[-1] + 3)
     starts[0] = 0.0
     out_dir = B / f"v2_{sid}"; out_dir.mkdir(exist_ok=True)

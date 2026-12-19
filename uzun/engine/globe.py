@@ -84,7 +84,7 @@ def load_global():
     _set(4, cv2.cvtColor(cv2.imread(str(TEX / "stars.jpg")), cv2.COLOR_BGR2RGB))
 
 
-PATCHES = {}
+PATCHES = []          # [(lon0, lon1, lat0, lat1, ppd)] — yuklangan yamoqlar (xiralik nazorati uchun)
 
 
 def set_patches(boxes):
@@ -92,6 +92,7 @@ def set_patches(boxes):
     lib()
     for k in range(8, 24):
         _lib.set_tex(k, None, 0, 0, 0, 0, 0, 0)
+    PATCHES.clear()
     slot = 8
     for lon0, lon1, lat0, lat1, z in boxes:
         ppd = round(256 * 2 ** z / 360, 2)
@@ -112,6 +113,7 @@ def set_patches(boxes):
         im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
         im = cv2.convertScaleAbs(im, alpha=1.06, beta=-6)       # Sentinel → Blue Marble ohangiga yaqin
         _set(slot, im, lon0, lat1, im.shape[1] / (lon1 - lon0))
+        PATCHES.append((lon0, lon1, lat0, lat1, im.shape[1] / (lon1 - lon0)))
         slot += 1
         if slot >= 24:
             break
@@ -542,6 +544,16 @@ def _pipe(W, H, out):
                              "-r", str(FPS), "-i", "-", *ENC, str(out)], stdin=subprocess.PIPE)
 
 
+def min_alt(lon, lat, H, fov=34.0):
+    """Mavjud eng aniq tekstura 1,3 baravardan ortiq kattalashmaydigan eng past balandlik."""
+    ppd = 8192 / 360.0
+    for lo0, lo1, la0, la1, p in PATCHES:
+        if lo0 <= lon <= lo1 and la0 <= lat <= la1:
+            ppd = max(ppd, p)
+    pixang = 2 * math.tan(math.radians(fov) / 2) / H
+    return 1.0 / (1.3 * ppd * pixang * 57.29578)
+
+
 def default_sun(cam):
     return sun_vec(cam["lon"] - 38, 10)
 
@@ -550,6 +562,7 @@ def globe_frame(shot, t, dur, W, H, ov, hud=None, tg=0.0, words_at=lambda w: 0.5
     a, b = shot["from"], shot.get("to", shot["from"])
     k = ease_io(t / dur) if shot.get("ease", True) else t / dur
     cam = lerp_cam(a, b, k)
+    cam["alt"] = max(cam["alt"], min_alt(cam["lon"], cam["lat"], H, shot.get("fov", 34)))   # hech qachon xira bo'lmasin
     cam["cloud_rot"] = -t * 0.15
     view = View(cam, W, H, shot.get("fov", 34))
     sun = sun_vec(*shot["sun"]) if shot.get("sun") else default_sun(shot["from"])
