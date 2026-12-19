@@ -17,3 +17,4 @@ uzun/cache/
 uzun/episodes/*-sinov/
 uzun/state/bot.local.json
 __pycache__/
+uzun/engine/libglobe.so
