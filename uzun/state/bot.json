@@ -1,13 +1,18 @@
 {
- "offset": 0,
+ "offset": 565517197,
  "ep": {
   "2026-12-19-suvaysh": {
    "text_sent": "2026-12-18T12:26+05:00",
-   "voice": null,
-   "last_remind": "2026-12-19T12:08+05:00",
+   "voice": {
+    "file_id": "AwACAgIAAxkBAAIEzmsmfrNLGeOy2NSO2ltGJupC7jU1AALcrgACcikxSTz-Kt_d4VH1PQQ",
+    "at": "2026-12-19T18:15+05:00",
+    "dur": 31
+   },
+   "last_remind": "2026-12-19T18:15+05:00",
    "dispatched": null
   }
  },
- "monthly_last": "2026-12-19T12:08+05:00",
- "warned_token": true
+ "monthly_last": "2026-12-19T18:15+05:00",
+ "warned_token": true,
+ "last_voice_series": "2026-12-19-suvaysh"
 }
