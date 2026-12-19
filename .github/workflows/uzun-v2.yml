@@ -1,0 +1,84 @@
+name: Uzun video v2 — Hormuz uslubi (globus)
+on:
+  workflow_dispatch:
+    inputs:
+      series: { description: "Seriya", required: true, default: "2026-12-19-suvaysh" }
+      target: { description: "s1 | s2 | s3 | long", required: true, default: "s1" }
+permissions:
+  contents: write
+concurrency:
+  group: uzun-v2-${{ inputs.series }}-${{ inputs.target }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'medium' }}
+      GH_TOKEN: ${{ github.token }}
+      S: ${{ inputs.series }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Paketlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fontconfig libcairo2 gcc > /dev/null
+          pip install -q faster-whisper cairocffi opencv-python-headless numpy requests pillow
+      - name: Kesh
+        uses: actions/cache@v4
+        with:
+          path: |
+            uzun/cache
+            ~/.cache/huggingface
+          key: uzunv2-${{ inputs.series }}-${{ github.run_id }}
+          restore-keys: |
+            uzunv2-${{ inputs.series }}-
+            uzunv2-
+            uzun-
+      - name: Ovoz (yuklash + rejissura)
+        run: |
+          B=uzun/build/$S; mkdir -p $B
+          if [ -f uzun/cache/voice/$S/voice.wav ]; then
+            python - <<'PY'
+          import json,hashlib,os
+          st=json.load(open("uzun/state/bot.json"))["ep"][os.environ["S"]]["voice"]
+          parts=st.get("parts") or [{"file_id":st["file_id"]}]
+          k=hashlib.md5("".join(p["file_id"] for p in parts).encode()).hexdigest()
+          old=open(f"uzun/cache/voice/{os.environ['S']}/voice.wav.key").read() if os.path.exists(f"uzun/cache/voice/{os.environ['S']}/voice.wav.key") else ""
+          if k!=old:
+              os.remove(f"uzun/cache/voice/{os.environ['S']}/voice.wav")
+          PY
+          fi
+          if [ ! -f uzun/cache/voice/$S/voice.wav ]; then
+            rm -f uzun/cache/voice/$S/timeline_v2.json
+            python uzun/tools/voice_parts.py $S uzun/cache/voice/$S/voice.wav
+          fi
+          cp uzun/cache/voice/$S/voice.wav $B/voice_v2.wav
+          [ -f uzun/cache/voice/$S/timeline_v2.json ] && cp uzun/cache/voice/$S/timeline_v2.json $B/ || true
+      - name: Montaj
+        run: |
+          python uzun/engine/build_v2.py $S uzun/build/$S/voice_v2.wav --short ${{ inputs.target }}
+          cp uzun/build/$S/timeline_v2.json uzun/cache/voice/$S/ || true
+      - name: Release + bot
+        run: |
+          B=uzun/build/$S; T=${{ inputs.target }}
+          gh release create "uzun-v2-$S" $B/${T}_v2.mp4 $B/voice_v2.wav --title "Geoilm v2: $S" --notes "Hormuz uslubi" || gh release upload "uzun-v2-$S" $B/${T}_v2.mp4 $B/voice_v2.wav --clobber
+          python - <<'PY'
+          import os, sys; sys.path.insert(0, "uzun/engine")
+          import tg
+          from pathlib import Path
+          S, T = os.environ["S"], "${{ inputs.target }}"
+          f = Path(f"uzun/build/{S}/{T}_v2.mp4")
+          v = f if f.stat().st_size <= tg.LIMIT else tg.fit_size(f, f.with_name(f.stem + "_tg.mp4"))
+          tg.send_video(v, f"🧪 <b>Tasdiq uchun: {T.upper()}</b> ({S})\nYoqsa — Claude chatida \"tasdiq\" deb yoz, to'liq video shu uslubda tayyorlanadi.")
+          PY
+      - name: Xato
+        if: failure()
+        run: |
+          T="${GEOILM_BOT_TOKEN:-$TG_BOT_TOKEN}"
+          curl -s "https://api.telegram.org/bot$T/sendMessage" --data-urlencode chat_id="$TG_ADMIN_CHAT_ID" --data-urlencode text="⛔ v2 montajda xato: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null

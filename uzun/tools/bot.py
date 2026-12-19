@@ -120,13 +120,19 @@ def send_text(s, e):
 # ------------------------------------------------------------------ xabarlarni qabul qilish
 def handle(s, m):
     admin = str(os.environ["TG_ADMIN_CHAT_ID"])
+    kinds = [k for k in ("text", "voice", "audio", "document", "video", "video_note") if k in m]
+    obj = next((m[k] for k in ("voice", "audio", "document", "video", "video_note") if k in m), {})
+    s.setdefault("log", []).append({"at": now().isoformat(timespec="minutes"), "chat_ok": str(m.get("chat", {}).get("id")) == admin,
+                                    "kinds": kinds, "mime": obj.get("mime_type"), "name": obj.get("file_name"), "size": obj.get("file_size"),
+                                    "dur": obj.get("duration")})
+    s["log"] = s["log"][-30:]
     if str(m.get("chat", {}).get("id")) != admin:
         return
     text = (m.get("text") or m.get("caption") or "").strip()
-    audio = m.get("voice") or m.get("audio")
+    audio = m.get("voice") or m.get("audio") or m.get("video") or m.get("video_note")
     doc = m.get("document")
-    if doc and (doc.get("mime_type", "").startswith(("audio", "video")) or doc.get("file_name", "").lower().endswith(
-            (".mp3", ".m4a", ".wav", ".ogg", ".opus", ".aac", ".flac", ".mp4", ".mov"))):
+    if doc and not audio and not (doc.get("mime_type", "").startswith(("image", "text")) or
+                                  doc.get("file_name", "").lower().endswith((".pdf", ".txt", ".doc", ".docx", ".jpg", ".png"))):
         audio = doc
     up = upcoming(s)
     if audio:
