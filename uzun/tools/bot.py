@@ -76,7 +76,8 @@ def when(t):
 
 def upcoming(s):
     """Hali chiqmagan epizodlar (vaqt bo'yicha)."""
-    return [e for e in schedule.episodes() if e["long_at"] > now()]
+    # chiqish vaqti o'tgan, lekin hali tayyorlanmagan epizodlar ham 4 kun davomida navbatda qoladi
+    return [e for e in schedule.episodes() if e["long_at"] > now() - dt.timedelta(days=4) and not es(s, e["series"]).get("published")]
 
 
 def es(s, series):
@@ -124,7 +125,7 @@ def handle(s, m):
     obj = next((m[k] for k in ("voice", "audio", "document", "video", "video_note") if k in m), {})
     s.setdefault("log", []).append({"at": now().isoformat(timespec="minutes"), "chat_ok": str(m.get("chat", {}).get("id")) == admin,
                                     "kinds": kinds, "mime": obj.get("mime_type"), "name": obj.get("file_name"), "size": obj.get("file_size"),
-                                    "dur": obj.get("duration")})
+                                    "dur": obj.get("duration"), "file_id": obj.get("file_id")})
     s["log"] = s["log"][-30:]
     if str(m.get("chat", {}).get("id")) != admin:
         return
