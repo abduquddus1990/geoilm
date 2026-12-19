@@ -160,6 +160,17 @@ def handle(s, m):
                        "dur": sum((x.get("dur") or 0) for x in parts)}
         audio = dict(audio, duration=st["voice"]["dur"])
         ep_t = next((x for x in up if x["series"] == target), None)
+        auto = ep_t["ep"].get("auto_v2") if ep_t else None
+        if auto and st["voice"]["dur"] >= auto.get("min_dur", 480):
+            try:
+                dispatch("uzun-v2.yml", {"series": target, "target": auto.get("target", "s1")})
+                say(f"✅ Ovoz qabul qilindi ({st['voice']['dur'] // 60}:{st['voice']['dur'] % 60:02d}, {len(st['voice']['parts'])} qism). "
+                    f"{auto.get('target', 's1').upper()} tayyorlanmoqda — taxminan 30–40 daqiqada shu yerga keladi. "
+                    "Yana qism yuborsang, montaj qaytadan boshlanadi.")
+            except Exception as ex:
+                say(f"⛔ Montaj boshlanmadi: <code>{html.escape(str(ex)[:300], quote=False)}</code>")
+            s["last_voice_series"] = target
+            return
         if ep_t and ep_t["ep"].get("hold_build"):
             say(f"✅ Ovoz saqlandi: <b>{target}</b>. Montaj Claude kadrlarni tasdiqlatganidan keyin boshlanadi. "
                 "Qayta yozsang — yangisini yubor, eskisini almashtiraman.")
