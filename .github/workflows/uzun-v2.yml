@@ -59,6 +59,7 @@ jobs:
             python uzun/tools/voice_parts.py $S uzun/cache/voice/$S/voice.wav
           fi
           cp uzun/cache/voice/$S/voice.wav $B/voice_v2.wav
+          [ -f uzun/cache/voice/$S/voice.wav.words.json ] && cp uzun/cache/voice/$S/voice.wav.words.json $B/voice_v2.wav.words.json || true
           [ -f uzun/cache/voice/$S/timeline_v2.json ] && cp uzun/cache/voice/$S/timeline_v2.json $B/ || true
       - name: Montaj
         run: |

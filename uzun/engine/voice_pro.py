@@ -78,8 +78,18 @@ def remove_retakes(ep, wav, out):
         r_here = difflib.SequenceMatcher(None, extra, here).ratio() if here else 0
         if r_next > 0.55 and r_next > r_here + 0.15:
             cuts.append((hw[j1][1] - 0.06, hw[j2 - 1][2] + 0.04, extra[:60]))
+    def save_words(keep):
+        """Whisper so'zlarini kesilgan ovoz vaqtiga o'tkazib saqlaydi — timeline uchun ikkinchi marta tanimaslik."""
+        res, off = [], 0.0
+        for s0, e0 in keep:
+            for w, ws, we in hw:
+                if ws >= s0 and we <= e0:
+                    res.append((w, ws - s0 + off, we - s0 + off))
+            off += e0 - s0
+        Path(str(out) + ".words.json").write_text(json.dumps(res))
     if not cuts:
         ff("-i", wav, "-c", "copy", out)
+        save_words([(0.0, probe(wav)["dur"] + 1)])
         return out, []
     dur = probe(wav)["dur"]
     keep, t = [], 0.0
@@ -90,6 +100,7 @@ def remove_retakes(ep, wav, out):
     keep.append((t, dur))
     expr = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in keep)
     ff("-i", wav, "-af", f"aselect='{expr}',asetpts=N/SR/TB,afade=t=in:d=0.01", out)
+    save_words(keep)
     print(f"  qayta o'qilgan {len(cuts)} joy kesildi:", [c[2] for c in cuts])
     return out, cuts
 

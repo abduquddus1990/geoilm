@@ -101,7 +101,8 @@ def timeline(ep, wav, out_json):
     dur = probe(wav)["dur"]
     times = None
     try:
-        hw = whisper_words(wav, ep)
+        cache = Path(str(wav) + ".words.json")
+        hw = [tuple(x) for x in json.loads(cache.read_text())] if cache.exists() else whisper_words(wav, ep)
         if len(hw) > len(sw) * 0.4:
             a = [w[2] for w in sw]
             b = [w[0] for w in hw]
