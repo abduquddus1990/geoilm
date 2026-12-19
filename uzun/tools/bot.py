@@ -143,7 +143,15 @@ def handle(s, m):
             say("Navbatda epizod yo'q — avval Claude chatida ssenariyni kelishamiz.")
             return
         st = es(s, target)
-        st["voice"] = {"file_id": audio["file_id"], "at": now().isoformat(timespec="minutes"), "dur": audio.get("duration")}
+        prev = st.get("voice") or {}
+        nowt = now()
+        parts = []
+        if prev.get("at") and nowt - dt.datetime.fromisoformat(prev["at"]) < dt.timedelta(minutes=40) and (prev.get("dur") or 0) >= 60:
+            parts = prev.get("parts") or [{"file_id": prev["file_id"], "dur": prev.get("dur")}]   # 40 daqiqa ichida — davomi
+        parts.append({"file_id": audio["file_id"], "dur": audio.get("duration")})
+        st["voice"] = {"file_id": audio["file_id"], "at": nowt.isoformat(timespec="minutes"), "parts": parts,
+                       "dur": sum((x.get("dur") or 0) for x in parts)}
+        audio = dict(audio, duration=st["voice"]["dur"])
         ep_t = next((x for x in up if x["series"] == target), None)
         if ep_t and ep_t["ep"].get("hold_build"):
             say(f"✅ Ovoz saqlandi: <b>{target}</b>. Montaj Claude kadrlarni tasdiqlatganidan keyin boshlanadi. "
