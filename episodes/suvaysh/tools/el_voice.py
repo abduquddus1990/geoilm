@@ -45,6 +45,7 @@ def main():
     print("Hisobdagi ovozlar:", file=sys.stderr)
     for v in vs: print(f"  {v['voice_id']}  {v['name']}  ({v.get('category')})", file=sys.stderr)
     if vid.lower().startswith("hormuz"):   # Hormuz/Malakka ovozlari qaysi ovozda yasalgan bo'lsa — o'sha
+        vid = ""
         r = requests.get("https://api.elevenlabs.io/v1/history?page_size=1000", headers=H, timeout=60)
         items = r.json().get("history", []) if r.ok else []
         if not r.ok: print("history o'qilmadi:", r.status_code, r.text[:200], file=sys.stderr)
