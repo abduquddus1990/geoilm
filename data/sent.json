@@ -1,24 +1,4 @@
 {
- "2026-12-01": [
-  "futbolchi",
-  "globus_poytaxt",
-  "viloyat"
- ],
- "2026-12-02": [
-  "futbolchi",
-  "globus",
-  "globus_poytaxt"
- ],
- "2026-12-03": [
-  "futbolchi",
-  "globus",
-  "viloyat"
- ],
- "2026-12-06": [
-  "globus",
-  "globus_poytaxt",
-  "stadion"
- ],
  "2026-12-07": [
   "globus",
   "globus_poytaxt",
@@ -64,6 +44,24 @@
  "2026-12-16": [
   "futbolchi",
   "globus",
+  "globus_poytaxt"
+ ],
+ "2026-12-17": [
+  "globus",
+  "globus_poytaxt",
+  "terma"
+ ],
+ "2026-12-18": [
+  "futbolchi",
+  "globus",
+  "globus_poytaxt"
+ ],
+ "2026-12-19": [
+  "globus",
+  "globus_poytaxt",
+  "terma"
+ ],
+ "2026-12-20": [
   "globus_poytaxt"
  ]
 }

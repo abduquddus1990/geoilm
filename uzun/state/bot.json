@@ -1,0 +1,103 @@
+{
+ "offset": 565517206,
+ "ep": {
+  "2026-12-19-suvaysh": {
+   "text_sent": "2026-12-18T12:26+05:00",
+   "voice": {
+    "file_id": "AwACAgIAAxkBAAIEzmsmfrNLGeOy2NSO2ltGJupC7jU1AALcrgACcikxSTz-Kt_d4VH1PQQ",
+    "at": "2026-12-20T01:16+05:00",
+    "parts": [
+     {
+      "file_id": "AwACAgIAAxkBAAIEzGsmfrMQxlNSA7b4E77P94PLPQ78AAK8rgACcikxSVOnG4IzATTqPQQ",
+      "dur": 244
+     },
+     {
+      "file_id": "AwACAgIAAxkBAAIEzWsmfrMfsajQxwzumwNVGLsI0z5wAALYrgACcikxSUWJRNsVR8dbPQQ",
+      "dur": 353
+     },
+     {
+      "file_id": "AwACAgIAAxkBAAIEzmsmfrNLGeOy2NSO2ltGJupC7jU1AALcrgACcikxSTz-Kt_d4VH1PQQ",
+      "dur": 31
+     }
+    ],
+    "dur": 628
+   },
+   "last_remind": "2026-12-19T18:15+05:00",
+   "dispatched": null
+  }
+ },
+ "monthly_last": "2026-12-19T22:38+05:00",
+ "warned_token": true,
+ "last_voice_series": "2026-12-19-suvaysh",
+ "log": [
+  {
+   "at": "2026-12-20T00:40+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 1239721,
+   "dur": 244
+  },
+  {
+   "at": "2026-12-20T00:40+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 1815826,
+   "dur": 353
+  },
+  {
+   "at": "2026-12-20T00:40+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 155324,
+   "dur": 31
+  },
+  {
+   "at": "2026-12-20T01:16+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 1239721,
+   "dur": 244,
+   "file_id": "AwACAgIAAxkBAAIEzGsmfrMQxlNSA7b4E77P94PLPQ78AAK8rgACcikxSVOnG4IzATTqPQQ"
+  },
+  {
+   "at": "2026-12-20T01:16+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 1815826,
+   "dur": 353,
+   "file_id": "AwACAgIAAxkBAAIEzWsmfrMfsajQxwzumwNVGLsI0z5wAALYrgACcikxSUWJRNsVR8dbPQQ"
+  },
+  {
+   "at": "2026-12-20T01:16+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 155324,
+   "dur": 31,
+   "file_id": "AwACAgIAAxkBAAIEzmsmfrNLGeOy2NSO2ltGJupC7jU1AALcrgACcikxSTz-Kt_d4VH1PQQ"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+name: Uzun video — nashr nazorati
+# Har soatda: chiqish vaqti kelgan videolar YouTube'da ochildimi — botga xabar; yuklanmay qolganlarni qayta yuklaydi.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: uzun-publish
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+      UZUN_YT: ${{ vars.UZUN_YT }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests && sudo apt-get install -y -q ffmpeg > /dev/null
+      - run: python uzun/tools/publish.py check
+      - if: always()
+        run: |
+          git config user.name "geoilm-bot"; git config user.email "actions@users.noreply.github.com"
+          git add uzun/state/queue.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "uzun nashr holati" && git pull --rebase -q origin main && git push -q origin HEAD:main)
