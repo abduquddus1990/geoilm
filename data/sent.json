@@ -1,9 +1,4 @@
 {
- "2026-12-06": [
-  "globus",
-  "globus_poytaxt",
-  "stadion"
- ],
  "2026-12-07": [
   "globus",
   "globus_poytaxt",
@@ -65,5 +60,8 @@
   "globus",
   "globus_poytaxt",
   "terma"
+ ],
+ "2026-12-20": [
+  "globus_poytaxt"
  ]
 }
