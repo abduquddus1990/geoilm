@@ -2,7 +2,7 @@ name: Suvaysh — 15 s sinov (Hormuz dvigateli)
 on:
   workflow_dispatch:
     inputs:
-      voice: { description: "ElevenLabs ovoz nomi yoki Voice ID (standart: M. Danisch – Narrator)", required: false, default: "1KGG4Q8LqRdNII9xBurw" }
+      voice: { description: "ElevenLabs ovoz nomi yoki Voice ID (standart: alhimik1)", required: false, default: "lULnr0IF02wXmcO71zJN" }
       model: { description: "ElevenLabs model", required: false, default: "eleven_v3" }
 permissions:
   contents: write

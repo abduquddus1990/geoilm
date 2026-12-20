@@ -59,7 +59,7 @@ sudo systemctl enable --now geoilm-uzun-bot
 `shorts[]`: `sections` (uzun videodagi bo'limlar), `hook`, `title`. `next` — keyingi qism nomi (yakuniy kartochka).
 
 ## Egasi bilan kelishilgan qoidalar (2026-12-20)
-- Ovoz: ElevenLabs, M. Danisch – Narrator (1KGG4Q8LqRdNII9xBurw), oylik chegara 120 000 belgi (`uzun/state/elevenlabs_usage.json` + obuna tekshiruvi).
+- Ovoz: ElevenLabs, alhimik1 (lULnr0IF02wXmcO71zJN) — Hormuz/Malakka ovozi, oylik chegara 120 000 belgi (`uzun/state/elevenlabs_usage.json` + obuna tekshiruvi).
 - Diktor matni botga yuborilmaydi (`GEOILM_VOICE_BY_USER=1` bo'lsagina qaytadi).
 - Har bir ssenariy ishlab chiqarishdan OLDIN Claude chatida egasi bilan maslahatlashib tasdiqlanadi.
 - Tayyor video YouTube'ga avtomatik yuklanadi.
