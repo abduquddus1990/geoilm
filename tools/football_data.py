@@ -1,4 +1,4 @@
-"""Futbol viktorinalari uchun qo'lda yozilgan bazalar (data/terma.json).
+"""Futbol viktorinalari uchun qo'lda yozilgan bazalar (data/terma.json — "Qaysi klub?").
 Faqat o'zgarmaydigan (tarixiy) faktlar: tugagan turnirlar, yakunlangan karyeralar.
   python tools/football_data.py
 """
@@ -18,52 +18,38 @@ def save(name, rows, izoh):
     print(name, {k: len(v) for k, v in out.items() if not k.startswith("_")})
 
 
-# ── 1. Qaysi terma jamoa? (final o'yinidagi asosiy tarkib, sxema bo'yicha maydonda) ──
-def T(lvl, tid, name, nat, q, lines, xi):
-    xi = [x.strip() for x in xi.split(",")]
+# ── 1. Qaysi klub? (Chempionlar ligasi finalidagi asosiy tarkib: maydonda futbolchilarning terma bayroqlari) ──
+# Tarkiblar en.wikipedia "<yil> UEFA Champions League final" sahifalaridagi jadvallar bo'yicha tekshirilgan (2026-12-17).
+# lines: himoyadan hujumga; har qatorda chapdan o'ngga (chap himoyachi birinchi). "Ism:DAVLAT" — bayroq (ISO-2, ENG/SCT/WLS).
+def T(lvl, tid, club, cflag, year, lines, xi):
+    xi = [dict(zip(("n", "f"), (p.strip().rsplit(":", 1)[0], p.strip().rsplit(":", 1)[1]))) for p in xi.split(",")]
     assert len(xi) == 11 and sum(lines) == 10, tid
-    return lvl, {"id": tid, "name": name, "nat": nat, "q": q, "lines": lines, "xi": xi}
+    return lvl, {"id": tid, "name": club, "nat": cflag, "q": f"Chempionlar ligasi finali · {year}", "lines": lines, "xi": xi}
 
 TERMA = [
-    T("o", "es2010", "Ispaniya", "ES", "Jahon chempionati-2010 finali · 1:0", [4, 2, 3, 1],
-      "Kasilyas, Kapdevila, Puyol, Pike, Ramos, Shabi Alonso, Buskets, Iniesta, Xavi, Pedro, Vilya"),
-    T("o", "de2014", "Germaniya", "DE", "Jahon chempionati-2014 finali · 1:0", [4, 2, 3, 1],
-      "Noyer, Xyovedes, Hummels, Boateng, Lam, Kramer, Shvaynshtayger, Ozil, Kroos, Myuller, Kloze"),
-    T("o", "fr2018", "Fransiya", "FR", "Jahon chempionati-2018 finali · 4:2", [4, 2, 3, 1],
-      "Lloris, Ernandes, Umtiti, Varan, Pavar, Kante, Pogba, Matyuidi, Grizman, Mbappe, Jiru"),
-    T("o", "ar2022", "Argentina", "AR", "Jahon chempionati-2022 finali · 3:3 (pen. 4:2)", [4, 3, 3],
-      "E. Martines, Talyafiko, Otamendi, Romero, Molina, Mak Allister, Fernandes, De Pol, Di Mariya, Alvares, Messi"),
-    T("o", "br2002", "Braziliya", "BR", "Jahon chempionati-2002 finali · 2:0", [3, 4, 2, 1],
-      "Markos, Roke Junior, Edmilson, Lusio, Roberto Karlos, Kleberson, Gilberto Silva, Kafu, Rivaldu, Ronaldinyo, Ronaldu"),
-    T("m", "it2006", "Italiya", "IT", "Jahon chempionati-2006 finali · 1:1 (pen. 5:3)", [4, 4, 1, 1],
-      "Buffon, Grosso, Materatstsi, Kannavaro, Dzambrotta, Perrotta, Pirlo, Gattuzo, Kamoranezi, Totti, Toni"),
-    T("m", "nl2010", "Niderlandiya", "NL", "Jahon chempionati-2010 finali · 0:1", [4, 2, 3, 1],
-      "Stekelenburg, Van Bronkhorst, Matheysen, Xeytinga, Van der Vil, De Yong, Van Bommel, Kaut, Sneydeyr, Robben, Van Persi"),
-    T("m", "hr2018", "Xorvatiya", "HR", "Jahon chempionati-2018 finali · 2:4", [4, 2, 3, 1],
-      "Subashich, Strinich, Vida, Lovren, Vrsalko, Rakitich, Brozovich, Perishich, Modrich, Rebich, Mandjukich"),
-    T("m", "pt2016", "Portugaliya", "PT", "Yevropa chempionati-2016 finali · 1:0 (q.v.)", [4, 4, 2],
-      "Rui Patrisiu, Gerreyru, Fonte, Pepe, Sedrik, Joau Mariu, Adrien Silva, Uilyam Karvalyu, Renatu Sanches, Nani, Ronaldu"),
-    T("m", "es2024", "Ispaniya", "ES", "Yevropa chempionati-2024 finali · 2:1", [4, 2, 3, 1],
-      "Unai Simon, Kukurelya, Laporte, Le Normand, Karvaxal, Fabian Ruis, Rodri, Niko Uilyams, Olmo, Yamal, Morata"),
-    T("m", "it2020", "Italiya", "IT", "Yevropa chempionati-2020 finali · 1:1 (pen. 3:2)", [4, 3, 3],
-      "Donnarumma, Emerson, Kyellini, Bonuchchi, Di Lorentso, Verratti, Jorjinyo, Barella, Insinye, Immobile, Kyeza"),
-    T("m", "eng2020", "Angliya", "ENG", "Yevropa chempionati-2020 finali · 1:1 (pen. 2:3)", [3, 4, 2, 1],
-      "Pikford, Maguayr, Stouns, Uoker, Shou, Fillips, Rays, Tripper, Sterling, Maunt, Keyn"),
-    T("m", "es2012", "Ispaniya", "ES", "Yevropa chempionati-2012 finali · 4:0", [4, 3, 3],
-      "Kasilyas, Jordi Alba, Ramos, Pike, Arbeloa, Shabi Alonso, Buskets, Xavi, Iniesta, Fabregas, Silva"),
-    T("q", "ar1986", "Argentina", "AR", "Jahon chempionati-1986 finali · 3:2", [3, 5, 2],
-      "Pumpido, Rudjeri, Braun, Kuchuffo, Olartikoechea, Enrike, Batista, Djusti, Burruchaga, Maradona, Valdano"),
-    T("q", "fr1998", "Fransiya", "FR", "Jahon chempionati-1998 finali · 3:0", [4, 3, 2, 1],
-      "Bartez, Lizarazyu, Desayi, Lebyof, Tyuram, Peti, Deshan, Karembyo, Zidan, Jorkaeff, Givarsh"),
-    T("q", "br1994", "Braziliya", "BR", "Jahon chempionati-1994 finali · 0:0 (pen. 3:2)", [4, 4, 2],
-      "Taffarel, Branku, Marsiu Santus, Aldair, Jorjinyo, Zinyo, Dunga, Mauru Silva, Mazinyo, Romariu, Bebetu"),
-    T("q", "de2002", "Germaniya", "DE", "Jahon chempionati-2002 finali · 0:2", [3, 5, 2],
-      "Kan, Metsselder, Ramelov, Linke, Bode, Yeremis, Hamann, Frings, Shnayder, Kloze, Noyvil"),
-    T("q", "es2008", "Ispaniya", "ES", "Yevropa chempionati-2008 finali · 1:0", [4, 1, 4, 1],
-      "Kasilyas, Kapdevila, Puyol, Marchena, Ramos, Senna, Silva, Fabregas, Xavi, Iniesta, Torres"),
-    T("q", "nl1988", "Niderlandiya", "NL", "Yevropa chempionati-1988 finali · 2:0", [4, 4, 2],
-      "Van Breykelen, Van Tiggelen, R. Kuman, Rayxard, Van Arle, E. Kuman, Myuren, Vouters, Vanenburg, Gullit, Van Basten"),
+    T("o", "barca2011", "Barselona", "ES", 2011, [4, 3, 3], "Valdes:ES, Abidal:FR, Pike:ES, Maskerano:AR, Alves:BR, Inyesta:ES, Buskets:ES, Xavi:ES, Pedro:ES, Messi:AR, Vilya:ES"),
+    T("o", "barca2009", "Barselona", "ES", 2009, [4, 3, 3], "Valdes:ES, Silvinyo:BR, Pike:ES, Ture:CI, Puyol:ES, Inyesta:ES, Buskets:ES, Xavi:ES, Anri:FR, Eto'o:CM, Messi:AR"),
+    T("o", "bayern2013", "Bavariya", "DE", 2013, [4, 2, 3, 1], "Noyer:DE, Alaba:AT, Dante:BR, Boateng:DE, Lam:DE, Shvaynshtayger:DE, X. Martines:ES, Riberi:FR, Myuller:DE, Robben:NL, Manjukich:HR"),
+    T("o", "porto2004", "Porto", "PT", 2004, [4, 3, 1, 2], "Vitor Baya:PT, N. Valenti:PT, R. Karvalyu:PT, J. Kosta:PT, P. Ferreyra:PT, Manishe:PT, Kostinya:PT, P. Mendesh:PT, Deku:PT, Derley:BR, K. Alberto:BR"),
+    T("o", "milan2007", "Milan", "IT", 2007, [4, 4, 2], "Dida:BR, Yankulovski:CZ, Maldini:IT, Nesta:IT, Oddo:IT, Sedorf:NL, Ambrozini:IT, Pirlo:IT, Gattuzo:IT, Kaka:BR, Indzagi:IT"),
+    T("o", "barca2015", "Barselona", "ES", 2015, [4, 3, 3], "Ter Shtegen:DE, Alba:ES, Maskerano:AR, Pike:ES, Alves:BR, Inyesta:ES, Buskets:ES, Rakitich:HR, Neymar:BR, Suares:UY, Messi:AR"),
+    T("o", "real2017", "Real Madrid", "ES", 2017, [4, 3, 3], "Navas:CR, Marselo:BR, Ramos:ES, Varan:FR, Karvaxal:ES, Kroos:DE, Kazemiro:BR, Modrich:HR, Ronaldu:PT, Benzema:FR, Isko:ES"),
+    T("m", "bayern2020", "Bavariya", "DE", 2020, [4, 2, 3, 1], "Noyer:DE, Deyvis:CA, Alaba:AT, Boateng:DE, Kimmix:DE, Goretska:DE, Tiago:ES, Koman:FR, Myuller:DE, Gnabri:DE, Levandovski:PL"),
+    T("m", "real2014", "Real Madrid", "ES", 2014, [4, 3, 3], "Kasilyas:ES, Koentrau:PT, Ramos:ES, Varan:FR, Karvaxal:ES, Di Mariya:AR, Xedira:DE, Modrich:HR, Ronaldu:PT, Benzema:FR, Beyl:WLS"),
+    T("m", "liverpool2019", "Liverpul", "ENG", 2019, [4, 3, 3], "Alisson:BR, Robertson:SCT, Van Deyk:NL, Matip:CM, Arnold:ENG, Veynaldum:NL, Fabinyo:BR, Xenderson:ENG, Mane:SN, Firmino:BR, Salah:EG"),
+    T("m", "real2024", "Real Madrid", "ES", 2024, [4, 3, 1, 2], "Kurtua:BE, Mendi:FR, Nacho:ES, Ryudiger:DE, Karvaxal:ES, Kamavinga:FR, Kroos:DE, Valverde:UY, Bellingem:ENG, Vinisius:BR, Rodrigo:BR"),
+    T("m", "city2023", "Manchester Siti", "ENG", 2023, [3, 2, 4, 1], "Ederson:BR, Ake:NL, Dias:PT, Akanji:CH, Stouns:ENG, Rodri:ES, Grilish:ENG, Gyundogan:DE, De Brüyne:BE, B. Silva:PT, Xoland:NO"),
+    T("m", "juve2015", "Yuventus", "IT", 2015, [4, 3, 1, 2], "Buffon:IT, Evra:FR, Bardzalli:IT, Bonuchchi:IT, Lixtshtayner:CH, Pogba:FR, Pirlo:IT, Markizio:IT, Vidal:CL, Tevez:AR, Morata:ES"),
+    T("m", "real2002", "Real Madrid", "ES", 2002, [4, 3, 1, 2], "Sezar:ES, R. Karlos:BR, Elgera:ES, Yerro:ES, Salgado:ES, Solari:AR, Makelele:FR, Figu:PT, Zidan:FR, Raul:ES, Moryentes:ES"),
+    T("m", "psg2020", "PSJ", "FR", 2020, [4, 3, 3], "Navas:CR, Bernat:ES, Kimpembe:FR, T. Silva:BR, Kerer:DE, Paredes:AR, Markinyos:BR, Errera:ES, Neymar:BR, Mbappe:FR, Di Mariya:AR"),
+    T("q", "inter2010", "Inter", "IT", 2010, [4, 2, 3, 1], "Julio Sezar:BR, Kivu:RO, Samuel:AR, Lusio:BR, Maykon:BR, Kambyasso:AR, Sanetti:AR, Pandev:MK, Sneyder:NL, Eto'o:CM, Milito:AR"),
+    T("q", "chelsea2012", "Chelsi", "ENG", 2012, [4, 2, 3, 1], "Chex:CZ, Koul:ENG, Keyhill:ENG, D. Luis:BR, Bozingva:PT, Mikel:NG, Lempard:ENG, Bertran:ENG, Mata:ES, Kalu:CI, Drogba:CI"),
+    T("q", "liverpool2005", "Liverpul", "ENG", 2005, [4, 4, 2], "Dudek:PL, Traore:ML, Hyupya:FI, Karrager:ENG, Finnan:IE, Riise:NO, Alonso:ES, Jerrard:ENG, L. Garsiya:ES, Kyuell:AU, Barosh:CZ"),
+    T("q", "arsenal2006", "Arsenal", "ENG", 2006, [4, 4, 2], "Leman:DE, Koul:ENG, Kempbell:ENG, Ture:CI, Eboue:CI, Xleb:BY, Jilberto:BR, Fabregas:ES, Pires:FR, Lyungberg:SE, Anri:FR"),
+    T("q", "barca2006", "Barselona", "ES", 2006, [4, 3, 3], "Valdes:ES, V. Bronkxorst:NL, Puyol:ES, Markes:MX, Oleger:ES, Van Bommel:NL, Edmilson:BR, Deku:PT, Ronaldinyo:BR, Eto'o:CM, Jyuli:FR"),
+    T("q", "manutd1999", "Manchester Yunayted", "ENG", 1999, [4, 4, 2], "Shmeykel:DK, Irvin:IE, Yonsen:NO, Stam:NL, G. Nevill:ENG, Blomqvist:SE, Batt:ENG, Bekxem:ENG, Giggz:WLS, Koul:ENG, York:TT"),
+    T("q", "atletico2014", "Atletiko Madrid", "ES", 2014, [4, 4, 2], "Kurtua:BE, F. Luis:BR, Miranda:BR, Godin:UY, Xuanfran:ES, Koke:ES, Tiago:PT, Gabi:ES, R. Garsiya:ES, Vilya:ES, D. Kosta:ES"),
 ]
 
 if __name__ == "__main__":
-    save("terma.json", TERMA, "Turnir + 5 asosiy futbolchi (o'sha turnirdagi klubi). Javob: terma jamoa.")
+    save("terma.json", TERMA, "Chempionlar ligasi finali tarkibi: futbolchilar bayrog'i -> klub. Manba: en.wikipedia final sahifalari.")

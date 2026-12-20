@@ -1,476 +1,1272 @@
 {
  "oson": [
   {
-   "id": "es2010",
-   "name": "Ispaniya",
+   "id": "barca2011",
+   "name": "Barselona",
    "nat": "ES",
-   "q": "Jahon chempionati-2010 finali · 1:0",
-   "lines": [
-    4,
-    2,
-    3,
-    1
-   ],
-   "xi": [
-    "Kasilyas",
-    "Kapdevila",
-    "Puyol",
-    "Pike",
-    "Ramos",
-    "Shabi Alonso",
-    "Buskets",
-    "Iniesta",
-    "Xavi",
-    "Pedro",
-    "Vilya"
-   ]
-  },
-  {
-   "id": "de2014",
-   "name": "Germaniya",
-   "nat": "DE",
-   "q": "Jahon chempionati-2014 finali · 1:0",
-   "lines": [
-    4,
-    2,
-    3,
-    1
-   ],
-   "xi": [
-    "Noyer",
-    "Xyovedes",
-    "Hummels",
-    "Boateng",
-    "Lam",
-    "Kramer",
-    "Shvaynshtayger",
-    "Ozil",
-    "Kroos",
-    "Myuller",
-    "Kloze"
-   ]
-  },
-  {
-   "id": "fr2018",
-   "name": "Fransiya",
-   "nat": "FR",
-   "q": "Jahon chempionati-2018 finali · 4:2",
-   "lines": [
-    4,
-    2,
-    3,
-    1
-   ],
-   "xi": [
-    "Lloris",
-    "Ernandes",
-    "Umtiti",
-    "Varan",
-    "Pavar",
-    "Kante",
-    "Pogba",
-    "Matyuidi",
-    "Grizman",
-    "Mbappe",
-    "Jiru"
-   ]
-  },
-  {
-   "id": "ar2022",
-   "name": "Argentina",
-   "nat": "AR",
-   "q": "Jahon chempionati-2022 finali · 3:3 (pen. 4:2)",
+   "q": "Chempionlar ligasi finali · 2011",
    "lines": [
     4,
     3,
     3
    ],
    "xi": [
-    "E. Martines",
-    "Talyafiko",
-    "Otamendi",
-    "Romero",
-    "Molina",
-    "Mak Allister",
-    "Fernandes",
-    "De Pol",
-    "Di Mariya",
-    "Alvares",
-    "Messi"
+    {
+     "n": "Valdes",
+     "f": "ES"
+    },
+    {
+     "n": "Abidal",
+     "f": "FR"
+    },
+    {
+     "n": "Pike",
+     "f": "ES"
+    },
+    {
+     "n": "Maskerano",
+     "f": "AR"
+    },
+    {
+     "n": "Alves",
+     "f": "BR"
+    },
+    {
+     "n": "Inyesta",
+     "f": "ES"
+    },
+    {
+     "n": "Buskets",
+     "f": "ES"
+    },
+    {
+     "n": "Xavi",
+     "f": "ES"
+    },
+    {
+     "n": "Pedro",
+     "f": "ES"
+    },
+    {
+     "n": "Messi",
+     "f": "AR"
+    },
+    {
+     "n": "Vilya",
+     "f": "ES"
+    }
    ]
   },
   {
-   "id": "br2002",
-   "name": "Braziliya",
-   "nat": "BR",
-   "q": "Jahon chempionati-2002 finali · 2:0",
+   "id": "barca2009",
+   "name": "Barselona",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2009",
    "lines": [
+    4,
     3,
+    3
+   ],
+   "xi": [
+    {
+     "n": "Valdes",
+     "f": "ES"
+    },
+    {
+     "n": "Silvinyo",
+     "f": "BR"
+    },
+    {
+     "n": "Pike",
+     "f": "ES"
+    },
+    {
+     "n": "Ture",
+     "f": "CI"
+    },
+    {
+     "n": "Puyol",
+     "f": "ES"
+    },
+    {
+     "n": "Inyesta",
+     "f": "ES"
+    },
+    {
+     "n": "Buskets",
+     "f": "ES"
+    },
+    {
+     "n": "Xavi",
+     "f": "ES"
+    },
+    {
+     "n": "Anri",
+     "f": "FR"
+    },
+    {
+     "n": "Eto'o",
+     "f": "CM"
+    },
+    {
+     "n": "Messi",
+     "f": "AR"
+    }
+   ]
+  },
+  {
+   "id": "bayern2013",
+   "name": "Bavariya",
+   "nat": "DE",
+   "q": "Chempionlar ligasi finali · 2013",
+   "lines": [
     4,
     2,
+    3,
     1
    ],
    "xi": [
-    "Markos",
-    "Roke Junior",
-    "Edmilson",
-    "Lusio",
-    "Roberto Karlos",
-    "Kleberson",
-    "Gilberto Silva",
-    "Kafu",
-    "Rivaldu",
-    "Ronaldinyo",
-    "Ronaldu"
+    {
+     "n": "Noyer",
+     "f": "DE"
+    },
+    {
+     "n": "Alaba",
+     "f": "AT"
+    },
+    {
+     "n": "Dante",
+     "f": "BR"
+    },
+    {
+     "n": "Boateng",
+     "f": "DE"
+    },
+    {
+     "n": "Lam",
+     "f": "DE"
+    },
+    {
+     "n": "Shvaynshtayger",
+     "f": "DE"
+    },
+    {
+     "n": "X. Martines",
+     "f": "ES"
+    },
+    {
+     "n": "Riberi",
+     "f": "FR"
+    },
+    {
+     "n": "Myuller",
+     "f": "DE"
+    },
+    {
+     "n": "Robben",
+     "f": "NL"
+    },
+    {
+     "n": "Manjukich",
+     "f": "HR"
+    }
+   ]
+  },
+  {
+   "id": "porto2004",
+   "name": "Porto",
+   "nat": "PT",
+   "q": "Chempionlar ligasi finali · 2004",
+   "lines": [
+    4,
+    3,
+    1,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Vitor Baya",
+     "f": "PT"
+    },
+    {
+     "n": "N. Valenti",
+     "f": "PT"
+    },
+    {
+     "n": "R. Karvalyu",
+     "f": "PT"
+    },
+    {
+     "n": "J. Kosta",
+     "f": "PT"
+    },
+    {
+     "n": "P. Ferreyra",
+     "f": "PT"
+    },
+    {
+     "n": "Manishe",
+     "f": "PT"
+    },
+    {
+     "n": "Kostinya",
+     "f": "PT"
+    },
+    {
+     "n": "P. Mendesh",
+     "f": "PT"
+    },
+    {
+     "n": "Deku",
+     "f": "PT"
+    },
+    {
+     "n": "Derley",
+     "f": "BR"
+    },
+    {
+     "n": "K. Alberto",
+     "f": "BR"
+    }
+   ]
+  },
+  {
+   "id": "milan2007",
+   "name": "Milan",
+   "nat": "IT",
+   "q": "Chempionlar ligasi finali · 2007",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Dida",
+     "f": "BR"
+    },
+    {
+     "n": "Yankulovski",
+     "f": "CZ"
+    },
+    {
+     "n": "Maldini",
+     "f": "IT"
+    },
+    {
+     "n": "Nesta",
+     "f": "IT"
+    },
+    {
+     "n": "Oddo",
+     "f": "IT"
+    },
+    {
+     "n": "Sedorf",
+     "f": "NL"
+    },
+    {
+     "n": "Ambrozini",
+     "f": "IT"
+    },
+    {
+     "n": "Pirlo",
+     "f": "IT"
+    },
+    {
+     "n": "Gattuzo",
+     "f": "IT"
+    },
+    {
+     "n": "Kaka",
+     "f": "BR"
+    },
+    {
+     "n": "Indzagi",
+     "f": "IT"
+    }
+   ]
+  },
+  {
+   "id": "barca2015",
+   "name": "Barselona",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2015",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    {
+     "n": "Ter Shtegen",
+     "f": "DE"
+    },
+    {
+     "n": "Alba",
+     "f": "ES"
+    },
+    {
+     "n": "Maskerano",
+     "f": "AR"
+    },
+    {
+     "n": "Pike",
+     "f": "ES"
+    },
+    {
+     "n": "Alves",
+     "f": "BR"
+    },
+    {
+     "n": "Inyesta",
+     "f": "ES"
+    },
+    {
+     "n": "Buskets",
+     "f": "ES"
+    },
+    {
+     "n": "Rakitich",
+     "f": "HR"
+    },
+    {
+     "n": "Neymar",
+     "f": "BR"
+    },
+    {
+     "n": "Suares",
+     "f": "UY"
+    },
+    {
+     "n": "Messi",
+     "f": "AR"
+    }
+   ]
+  },
+  {
+   "id": "real2017",
+   "name": "Real Madrid",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2017",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    {
+     "n": "Navas",
+     "f": "CR"
+    },
+    {
+     "n": "Marselo",
+     "f": "BR"
+    },
+    {
+     "n": "Ramos",
+     "f": "ES"
+    },
+    {
+     "n": "Varan",
+     "f": "FR"
+    },
+    {
+     "n": "Karvaxal",
+     "f": "ES"
+    },
+    {
+     "n": "Kroos",
+     "f": "DE"
+    },
+    {
+     "n": "Kazemiro",
+     "f": "BR"
+    },
+    {
+     "n": "Modrich",
+     "f": "HR"
+    },
+    {
+     "n": "Ronaldu",
+     "f": "PT"
+    },
+    {
+     "n": "Benzema",
+     "f": "FR"
+    },
+    {
+     "n": "Isko",
+     "f": "ES"
+    }
    ]
   }
  ],
  "o‘rtacha": [
   {
-   "id": "it2006",
-   "name": "Italiya",
-   "nat": "IT",
-   "q": "Jahon chempionati-2006 finali · 1:1 (pen. 5:3)",
+   "id": "bayern2020",
+   "name": "Bavariya",
+   "nat": "DE",
+   "q": "Chempionlar ligasi finali · 2020",
    "lines": [
     4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    {
+     "n": "Noyer",
+     "f": "DE"
+    },
+    {
+     "n": "Deyvis",
+     "f": "CA"
+    },
+    {
+     "n": "Alaba",
+     "f": "AT"
+    },
+    {
+     "n": "Boateng",
+     "f": "DE"
+    },
+    {
+     "n": "Kimmix",
+     "f": "DE"
+    },
+    {
+     "n": "Goretska",
+     "f": "DE"
+    },
+    {
+     "n": "Tiago",
+     "f": "ES"
+    },
+    {
+     "n": "Koman",
+     "f": "FR"
+    },
+    {
+     "n": "Myuller",
+     "f": "DE"
+    },
+    {
+     "n": "Gnabri",
+     "f": "DE"
+    },
+    {
+     "n": "Levandovski",
+     "f": "PL"
+    }
+   ]
+  },
+  {
+   "id": "real2014",
+   "name": "Real Madrid",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2014",
+   "lines": [
     4,
+    3,
+    3
+   ],
+   "xi": [
+    {
+     "n": "Kasilyas",
+     "f": "ES"
+    },
+    {
+     "n": "Koentrau",
+     "f": "PT"
+    },
+    {
+     "n": "Ramos",
+     "f": "ES"
+    },
+    {
+     "n": "Varan",
+     "f": "FR"
+    },
+    {
+     "n": "Karvaxal",
+     "f": "ES"
+    },
+    {
+     "n": "Di Mariya",
+     "f": "AR"
+    },
+    {
+     "n": "Xedira",
+     "f": "DE"
+    },
+    {
+     "n": "Modrich",
+     "f": "HR"
+    },
+    {
+     "n": "Ronaldu",
+     "f": "PT"
+    },
+    {
+     "n": "Benzema",
+     "f": "FR"
+    },
+    {
+     "n": "Beyl",
+     "f": "WLS"
+    }
+   ]
+  },
+  {
+   "id": "liverpool2019",
+   "name": "Liverpul",
+   "nat": "ENG",
+   "q": "Chempionlar ligasi finali · 2019",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    {
+     "n": "Alisson",
+     "f": "BR"
+    },
+    {
+     "n": "Robertson",
+     "f": "SCT"
+    },
+    {
+     "n": "Van Deyk",
+     "f": "NL"
+    },
+    {
+     "n": "Matip",
+     "f": "CM"
+    },
+    {
+     "n": "Arnold",
+     "f": "ENG"
+    },
+    {
+     "n": "Veynaldum",
+     "f": "NL"
+    },
+    {
+     "n": "Fabinyo",
+     "f": "BR"
+    },
+    {
+     "n": "Xenderson",
+     "f": "ENG"
+    },
+    {
+     "n": "Mane",
+     "f": "SN"
+    },
+    {
+     "n": "Firmino",
+     "f": "BR"
+    },
+    {
+     "n": "Salah",
+     "f": "EG"
+    }
+   ]
+  },
+  {
+   "id": "real2024",
+   "name": "Real Madrid",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2024",
+   "lines": [
+    4,
+    3,
     1,
-    1
-   ],
-   "xi": [
-    "Buffon",
-    "Grosso",
-    "Materatstsi",
-    "Kannavaro",
-    "Dzambrotta",
-    "Perrotta",
-    "Pirlo",
-    "Gattuzo",
-    "Kamoranezi",
-    "Totti",
-    "Toni"
-   ]
-  },
-  {
-   "id": "nl2010",
-   "name": "Niderlandiya",
-   "nat": "NL",
-   "q": "Jahon chempionati-2010 finali · 0:1",
-   "lines": [
-    4,
-    2,
-    3,
-    1
-   ],
-   "xi": [
-    "Stekelenburg",
-    "Van Bronkhorst",
-    "Matheysen",
-    "Xeytinga",
-    "Van der Vil",
-    "De Yong",
-    "Van Bommel",
-    "Kaut",
-    "Sneydeyr",
-    "Robben",
-    "Van Persi"
-   ]
-  },
-  {
-   "id": "hr2018",
-   "name": "Xorvatiya",
-   "nat": "HR",
-   "q": "Jahon chempionati-2018 finali · 2:4",
-   "lines": [
-    4,
-    2,
-    3,
-    1
-   ],
-   "xi": [
-    "Subashich",
-    "Strinich",
-    "Vida",
-    "Lovren",
-    "Vrsalko",
-    "Rakitich",
-    "Brozovich",
-    "Perishich",
-    "Modrich",
-    "Rebich",
-    "Mandjukich"
-   ]
-  },
-  {
-   "id": "pt2016",
-   "name": "Portugaliya",
-   "nat": "PT",
-   "q": "Yevropa chempionati-2016 finali · 1:0 (q.v.)",
-   "lines": [
-    4,
-    4,
     2
    ],
    "xi": [
-    "Rui Patrisiu",
-    "Gerreyru",
-    "Fonte",
-    "Pepe",
-    "Sedrik",
-    "Joau Mariu",
-    "Adrien Silva",
-    "Uilyam Karvalyu",
-    "Renatu Sanches",
-    "Nani",
-    "Ronaldu"
+    {
+     "n": "Kurtua",
+     "f": "BE"
+    },
+    {
+     "n": "Mendi",
+     "f": "FR"
+    },
+    {
+     "n": "Nacho",
+     "f": "ES"
+    },
+    {
+     "n": "Ryudiger",
+     "f": "DE"
+    },
+    {
+     "n": "Karvaxal",
+     "f": "ES"
+    },
+    {
+     "n": "Kamavinga",
+     "f": "FR"
+    },
+    {
+     "n": "Kroos",
+     "f": "DE"
+    },
+    {
+     "n": "Valverde",
+     "f": "UY"
+    },
+    {
+     "n": "Bellingem",
+     "f": "ENG"
+    },
+    {
+     "n": "Vinisius",
+     "f": "BR"
+    },
+    {
+     "n": "Rodrigo",
+     "f": "BR"
+    }
    ]
   },
   {
-   "id": "es2024",
-   "name": "Ispaniya",
-   "nat": "ES",
-   "q": "Yevropa chempionati-2024 finali · 2:1",
-   "lines": [
-    4,
-    2,
-    3,
-    1
-   ],
-   "xi": [
-    "Unai Simon",
-    "Kukurelya",
-    "Laporte",
-    "Le Normand",
-    "Karvaxal",
-    "Fabian Ruis",
-    "Rodri",
-    "Niko Uilyams",
-    "Olmo",
-    "Yamal",
-    "Morata"
-   ]
-  },
-  {
-   "id": "it2020",
-   "name": "Italiya",
-   "nat": "IT",
-   "q": "Yevropa chempionati-2020 finali · 1:1 (pen. 3:2)",
-   "lines": [
-    4,
-    3,
-    3
-   ],
-   "xi": [
-    "Donnarumma",
-    "Emerson",
-    "Kyellini",
-    "Bonuchchi",
-    "Di Lorentso",
-    "Verratti",
-    "Jorjinyo",
-    "Barella",
-    "Insinye",
-    "Immobile",
-    "Kyeza"
-   ]
-  },
-  {
-   "id": "eng2020",
-   "name": "Angliya",
+   "id": "city2023",
+   "name": "Manchester Siti",
    "nat": "ENG",
-   "q": "Yevropa chempionati-2020 finali · 1:1 (pen. 2:3)",
+   "q": "Chempionlar ligasi finali · 2023",
    "lines": [
     3,
-    4,
     2,
+    4,
     1
    ],
    "xi": [
-    "Pikford",
-    "Maguayr",
-    "Stouns",
-    "Uoker",
-    "Shou",
-    "Fillips",
-    "Rays",
-    "Tripper",
-    "Sterling",
-    "Maunt",
-    "Keyn"
+    {
+     "n": "Ederson",
+     "f": "BR"
+    },
+    {
+     "n": "Ake",
+     "f": "NL"
+    },
+    {
+     "n": "Dias",
+     "f": "PT"
+    },
+    {
+     "n": "Akanji",
+     "f": "CH"
+    },
+    {
+     "n": "Stouns",
+     "f": "ENG"
+    },
+    {
+     "n": "Rodri",
+     "f": "ES"
+    },
+    {
+     "n": "Grilish",
+     "f": "ENG"
+    },
+    {
+     "n": "Gyundogan",
+     "f": "DE"
+    },
+    {
+     "n": "De Brüyne",
+     "f": "BE"
+    },
+    {
+     "n": "B. Silva",
+     "f": "PT"
+    },
+    {
+     "n": "Xoland",
+     "f": "NO"
+    }
    ]
   },
   {
-   "id": "es2012",
-   "name": "Ispaniya",
+   "id": "juve2015",
+   "name": "Yuventus",
+   "nat": "IT",
+   "q": "Chempionlar ligasi finali · 2015",
+   "lines": [
+    4,
+    3,
+    1,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Buffon",
+     "f": "IT"
+    },
+    {
+     "n": "Evra",
+     "f": "FR"
+    },
+    {
+     "n": "Bardzalli",
+     "f": "IT"
+    },
+    {
+     "n": "Bonuchchi",
+     "f": "IT"
+    },
+    {
+     "n": "Lixtshtayner",
+     "f": "CH"
+    },
+    {
+     "n": "Pogba",
+     "f": "FR"
+    },
+    {
+     "n": "Pirlo",
+     "f": "IT"
+    },
+    {
+     "n": "Markizio",
+     "f": "IT"
+    },
+    {
+     "n": "Vidal",
+     "f": "CL"
+    },
+    {
+     "n": "Tevez",
+     "f": "AR"
+    },
+    {
+     "n": "Morata",
+     "f": "ES"
+    }
+   ]
+  },
+  {
+   "id": "real2002",
+   "name": "Real Madrid",
    "nat": "ES",
-   "q": "Yevropa chempionati-2012 finali · 4:0",
+   "q": "Chempionlar ligasi finali · 2002",
+   "lines": [
+    4,
+    3,
+    1,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Sezar",
+     "f": "ES"
+    },
+    {
+     "n": "R. Karlos",
+     "f": "BR"
+    },
+    {
+     "n": "Elgera",
+     "f": "ES"
+    },
+    {
+     "n": "Yerro",
+     "f": "ES"
+    },
+    {
+     "n": "Salgado",
+     "f": "ES"
+    },
+    {
+     "n": "Solari",
+     "f": "AR"
+    },
+    {
+     "n": "Makelele",
+     "f": "FR"
+    },
+    {
+     "n": "Figu",
+     "f": "PT"
+    },
+    {
+     "n": "Zidan",
+     "f": "FR"
+    },
+    {
+     "n": "Raul",
+     "f": "ES"
+    },
+    {
+     "n": "Moryentes",
+     "f": "ES"
+    }
+   ]
+  },
+  {
+   "id": "psg2020",
+   "name": "PSJ",
+   "nat": "FR",
+   "q": "Chempionlar ligasi finali · 2020",
    "lines": [
     4,
     3,
     3
    ],
    "xi": [
-    "Kasilyas",
-    "Jordi Alba",
-    "Ramos",
-    "Pike",
-    "Arbeloa",
-    "Shabi Alonso",
-    "Buskets",
-    "Xavi",
-    "Iniesta",
-    "Fabregas",
-    "Silva"
+    {
+     "n": "Navas",
+     "f": "CR"
+    },
+    {
+     "n": "Bernat",
+     "f": "ES"
+    },
+    {
+     "n": "Kimpembe",
+     "f": "FR"
+    },
+    {
+     "n": "T. Silva",
+     "f": "BR"
+    },
+    {
+     "n": "Kerer",
+     "f": "DE"
+    },
+    {
+     "n": "Paredes",
+     "f": "AR"
+    },
+    {
+     "n": "Markinyos",
+     "f": "BR"
+    },
+    {
+     "n": "Errera",
+     "f": "ES"
+    },
+    {
+     "n": "Neymar",
+     "f": "BR"
+    },
+    {
+     "n": "Mbappe",
+     "f": "FR"
+    },
+    {
+     "n": "Di Mariya",
+     "f": "AR"
+    }
    ]
   }
  ],
  "qiyin": [
   {
-   "id": "ar1986",
-   "name": "Argentina",
-   "nat": "AR",
-   "q": "Jahon chempionati-1986 finali · 3:2",
-   "lines": [
-    3,
-    5,
-    2
-   ],
-   "xi": [
-    "Pumpido",
-    "Rudjeri",
-    "Braun",
-    "Kuchuffo",
-    "Olartikoechea",
-    "Enrike",
-    "Batista",
-    "Djusti",
-    "Burruchaga",
-    "Maradona",
-    "Valdano"
-   ]
-  },
-  {
-   "id": "fr1998",
-   "name": "Fransiya",
-   "nat": "FR",
-   "q": "Jahon chempionati-1998 finali · 3:0",
+   "id": "inter2010",
+   "name": "Inter",
+   "nat": "IT",
+   "q": "Chempionlar ligasi finali · 2010",
    "lines": [
     4,
-    3,
     2,
-    1
-   ],
-   "xi": [
-    "Bartez",
-    "Lizarazyu",
-    "Desayi",
-    "Lebyof",
-    "Tyuram",
-    "Peti",
-    "Deshan",
-    "Karembyo",
-    "Zidan",
-    "Jorkaeff",
-    "Givarsh"
-   ]
-  },
-  {
-   "id": "br1994",
-   "name": "Braziliya",
-   "nat": "BR",
-   "q": "Jahon chempionati-1994 finali · 0:0 (pen. 3:2)",
-   "lines": [
-    4,
-    4,
-    2
-   ],
-   "xi": [
-    "Taffarel",
-    "Branku",
-    "Marsiu Santus",
-    "Aldair",
-    "Jorjinyo",
-    "Zinyo",
-    "Dunga",
-    "Mauru Silva",
-    "Mazinyo",
-    "Romariu",
-    "Bebetu"
-   ]
-  },
-  {
-   "id": "de2002",
-   "name": "Germaniya",
-   "nat": "DE",
-   "q": "Jahon chempionati-2002 finali · 0:2",
-   "lines": [
     3,
-    5,
-    2
-   ],
-   "xi": [
-    "Kan",
-    "Metsselder",
-    "Ramelov",
-    "Linke",
-    "Bode",
-    "Yeremis",
-    "Hamann",
-    "Frings",
-    "Shnayder",
-    "Kloze",
-    "Noyvil"
-   ]
-  },
-  {
-   "id": "es2008",
-   "name": "Ispaniya",
-   "nat": "ES",
-   "q": "Yevropa chempionati-2008 finali · 1:0",
-   "lines": [
-    4,
-    1,
-    4,
     1
    ],
    "xi": [
-    "Kasilyas",
-    "Kapdevila",
-    "Puyol",
-    "Marchena",
-    "Ramos",
-    "Senna",
-    "Silva",
-    "Fabregas",
-    "Xavi",
-    "Iniesta",
-    "Torres"
+    {
+     "n": "Julio Sezar",
+     "f": "BR"
+    },
+    {
+     "n": "Kivu",
+     "f": "RO"
+    },
+    {
+     "n": "Samuel",
+     "f": "AR"
+    },
+    {
+     "n": "Lusio",
+     "f": "BR"
+    },
+    {
+     "n": "Maykon",
+     "f": "BR"
+    },
+    {
+     "n": "Kambyasso",
+     "f": "AR"
+    },
+    {
+     "n": "Sanetti",
+     "f": "AR"
+    },
+    {
+     "n": "Pandev",
+     "f": "MK"
+    },
+    {
+     "n": "Sneyder",
+     "f": "NL"
+    },
+    {
+     "n": "Eto'o",
+     "f": "CM"
+    },
+    {
+     "n": "Milito",
+     "f": "AR"
+    }
    ]
   },
   {
-   "id": "nl1988",
-   "name": "Niderlandiya",
-   "nat": "NL",
-   "q": "Yevropa chempionati-1988 finali · 2:0",
+   "id": "chelsea2012",
+   "name": "Chelsi",
+   "nat": "ENG",
+   "q": "Chempionlar ligasi finali · 2012",
+   "lines": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "xi": [
+    {
+     "n": "Chex",
+     "f": "CZ"
+    },
+    {
+     "n": "Koul",
+     "f": "ENG"
+    },
+    {
+     "n": "Keyhill",
+     "f": "ENG"
+    },
+    {
+     "n": "D. Luis",
+     "f": "BR"
+    },
+    {
+     "n": "Bozingva",
+     "f": "PT"
+    },
+    {
+     "n": "Mikel",
+     "f": "NG"
+    },
+    {
+     "n": "Lempard",
+     "f": "ENG"
+    },
+    {
+     "n": "Bertran",
+     "f": "ENG"
+    },
+    {
+     "n": "Mata",
+     "f": "ES"
+    },
+    {
+     "n": "Kalu",
+     "f": "CI"
+    },
+    {
+     "n": "Drogba",
+     "f": "CI"
+    }
+   ]
+  },
+  {
+   "id": "liverpool2005",
+   "name": "Liverpul",
+   "nat": "ENG",
+   "q": "Chempionlar ligasi finali · 2005",
    "lines": [
     4,
     4,
     2
    ],
    "xi": [
-    "Van Breykelen",
-    "Van Tiggelen",
-    "R. Kuman",
-    "Rayxard",
-    "Van Arle",
-    "E. Kuman",
-    "Myuren",
-    "Vouters",
-    "Vanenburg",
-    "Gullit",
-    "Van Basten"
+    {
+     "n": "Dudek",
+     "f": "PL"
+    },
+    {
+     "n": "Traore",
+     "f": "ML"
+    },
+    {
+     "n": "Hyupya",
+     "f": "FI"
+    },
+    {
+     "n": "Karrager",
+     "f": "ENG"
+    },
+    {
+     "n": "Finnan",
+     "f": "IE"
+    },
+    {
+     "n": "Riise",
+     "f": "NO"
+    },
+    {
+     "n": "Alonso",
+     "f": "ES"
+    },
+    {
+     "n": "Jerrard",
+     "f": "ENG"
+    },
+    {
+     "n": "L. Garsiya",
+     "f": "ES"
+    },
+    {
+     "n": "Kyuell",
+     "f": "AU"
+    },
+    {
+     "n": "Barosh",
+     "f": "CZ"
+    }
+   ]
+  },
+  {
+   "id": "arsenal2006",
+   "name": "Arsenal",
+   "nat": "ENG",
+   "q": "Chempionlar ligasi finali · 2006",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Leman",
+     "f": "DE"
+    },
+    {
+     "n": "Koul",
+     "f": "ENG"
+    },
+    {
+     "n": "Kempbell",
+     "f": "ENG"
+    },
+    {
+     "n": "Ture",
+     "f": "CI"
+    },
+    {
+     "n": "Eboue",
+     "f": "CI"
+    },
+    {
+     "n": "Xleb",
+     "f": "BY"
+    },
+    {
+     "n": "Jilberto",
+     "f": "BR"
+    },
+    {
+     "n": "Fabregas",
+     "f": "ES"
+    },
+    {
+     "n": "Pires",
+     "f": "FR"
+    },
+    {
+     "n": "Lyungberg",
+     "f": "SE"
+    },
+    {
+     "n": "Anri",
+     "f": "FR"
+    }
+   ]
+  },
+  {
+   "id": "barca2006",
+   "name": "Barselona",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2006",
+   "lines": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    {
+     "n": "Valdes",
+     "f": "ES"
+    },
+    {
+     "n": "V. Bronkxorst",
+     "f": "NL"
+    },
+    {
+     "n": "Puyol",
+     "f": "ES"
+    },
+    {
+     "n": "Markes",
+     "f": "MX"
+    },
+    {
+     "n": "Oleger",
+     "f": "ES"
+    },
+    {
+     "n": "Van Bommel",
+     "f": "NL"
+    },
+    {
+     "n": "Edmilson",
+     "f": "BR"
+    },
+    {
+     "n": "Deku",
+     "f": "PT"
+    },
+    {
+     "n": "Ronaldinyo",
+     "f": "BR"
+    },
+    {
+     "n": "Eto'o",
+     "f": "CM"
+    },
+    {
+     "n": "Jyuli",
+     "f": "FR"
+    }
+   ]
+  },
+  {
+   "id": "manutd1999",
+   "name": "Manchester Yunayted",
+   "nat": "ENG",
+   "q": "Chempionlar ligasi finali · 1999",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Shmeykel",
+     "f": "DK"
+    },
+    {
+     "n": "Irvin",
+     "f": "IE"
+    },
+    {
+     "n": "Yonsen",
+     "f": "NO"
+    },
+    {
+     "n": "Stam",
+     "f": "NL"
+    },
+    {
+     "n": "G. Nevill",
+     "f": "ENG"
+    },
+    {
+     "n": "Blomqvist",
+     "f": "SE"
+    },
+    {
+     "n": "Batt",
+     "f": "ENG"
+    },
+    {
+     "n": "Bekxem",
+     "f": "ENG"
+    },
+    {
+     "n": "Giggz",
+     "f": "WLS"
+    },
+    {
+     "n": "Koul",
+     "f": "ENG"
+    },
+    {
+     "n": "York",
+     "f": "TT"
+    }
+   ]
+  },
+  {
+   "id": "atletico2014",
+   "name": "Atletiko Madrid",
+   "nat": "ES",
+   "q": "Chempionlar ligasi finali · 2014",
+   "lines": [
+    4,
+    4,
+    2
+   ],
+   "xi": [
+    {
+     "n": "Kurtua",
+     "f": "BE"
+    },
+    {
+     "n": "F. Luis",
+     "f": "BR"
+    },
+    {
+     "n": "Miranda",
+     "f": "BR"
+    },
+    {
+     "n": "Godin",
+     "f": "UY"
+    },
+    {
+     "n": "Xuanfran",
+     "f": "ES"
+    },
+    {
+     "n": "Koke",
+     "f": "ES"
+    },
+    {
+     "n": "Tiago",
+     "f": "PT"
+    },
+    {
+     "n": "Gabi",
+     "f": "ES"
+    },
+    {
+     "n": "R. Garsiya",
+     "f": "ES"
+    },
+    {
+     "n": "Vilya",
+     "f": "ES"
+    },
+    {
+     "n": "D. Kosta",
+     "f": "ES"
+    }
    ]
   }
  ],
- "_izoh": "Turnir + 5 asosiy futbolchi (o'sha turnirdagi klubi). Javob: terma jamoa."
+ "_izoh": "Chempionlar ligasi finali tarkibi: futbolchilar bayrog'i -> klub. Manba: en.wikipedia final sahifalari."
 }

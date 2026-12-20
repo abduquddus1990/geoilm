@@ -173,6 +173,12 @@ def pick_questions(mode="davlat", seed=None, region=None) -> list[dict]:
                  or (today - dt.date.fromisoformat(used[_key(mode, c["id"])])).days >= REPEAT_DAYS]
         if len(fresh) < count:
             fresh = sorted(pool, key=lambda c: used.get(_key(mode, c["id"]), "0000-00-00"))[:max(count, len(pool))]
+        if mode == "terma":   # bitta videoda bir klub ikki marta chiqmasin (masalan, ikki xil yilgi Real Madrid)
+            taken, picked = {i["name"] for i in items}, []
+            for c in rnd.sample(fresh, len(fresh)):
+                if len(picked) < count and c["name"] not in taken:
+                    picked.append(c); taken.add(c["name"])
+            fresh, count = picked or fresh, len(picked) or count
         for c in rnd.sample(fresh, min(count, len(fresh))):
             items.append({**c, "level": level})
     return items

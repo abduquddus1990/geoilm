@@ -66,7 +66,7 @@ const timerNum=text(360,RY+26,'3',72,{},timerG);
 const ARC=2*Math.PI*54; timerArc.setAttribute('stroke-dasharray',ARC);
 // vaqt jadvali
 const INTRO=0.6, OUTRO=4.2, STEP=0.38, CD=3, REVT=1.5;
-let T=INTRO; const TL=LIST.map(it=>{const n=it.xi?6:(it.clubs||[]).length+(it.shirt?2:0), s=T, build=0.3+n*STEP, cd=s+build+0.3, rev=cd+CD, end=rev+REVT; T=end; return {s,cd,rev,end};});
+let T=INTRO; const TL=LIST.map(it=>{const n=it.xi?6:(it.clubs||[]).length+(it.shirt?2:0), s=T, build=0.3+n*STEP, cd=s+build+0.3, rev=cd+CD, end=rev+REVT+(it.xi?1.2:0); /* bayroq ustidagi ismlarni o'qishga vaqt */ T=end; return {s,cd,rev,end};});
 window.DURATION=T+OUTRO;
 window.EVENTS=LIST.map((it,i)=>({start:TL[i].s,cd:TL[i].cd,rev:TL[i].rev,level:it.level,levelChange:i>0&&LIST[i-1].level!==it.level}));
 // har savol uchun kartochkalar guruhi
@@ -100,14 +100,22 @@ const groups=LIST.map((it,i)=>{
     if(k<n-1){ cg.appendChild(rc.line(360,y+h+3,360,y+h+gap-3,R({strokeWidth:2,stroke:'#8a93b5'}))); }
     return {cg,y,h};
   });
-  // terma jamoa: 11 kishilik tarkib maydonda sxema bo'yicha (darvozabon pastda, hujum tepada)
-  if(it.xi){ const lines=[1,...it.lines], yTop=top0+40, yBot=LIST_BOT-20, nl=lines.length; let k=0;
-    lines.forEach((cnt,li)=>{ const y=yBot-li*(yBot-yTop)/(nl-1), cw=Math.min(170,640/cnt-10);
-      for(let j=0;j<cnt;j++,k++){ const nm=it.xi[k], x=360+(j-(cnt-1)/2)*(640/cnt), fs=Math.min(30,(cw-14)/(nm.length*.42));
+  // Qaysi klub?: final tarkibi maydonda sxema bo'yicha (darvozabon pastda) — har futbolchi o'rnida terma bayrog'i,
+  // javob ochilganda bayroq ustida ismi chiqadi. Kenglik 540 (o'ngdagi YouTube tugmalariga tegmaydi).
+  let names=null;
+  if(it.xi){ const lines=[1,...it.lines], yTop=top0+45, yBot=LIST_BOT-10, nl=lines.length, gapY=(yBot-yTop)/(nl-1), r=Math.min(40,gapY*.44); let k=0;
+    names=el('g',{opacity:0},g);
+    lines.forEach((cnt,li)=>{ const y=yBot-li*gapY, sp=Math.min(160,540/cnt);
+      for(let j=0;j<cnt;j++,k++){ const p=it.xi[k], x=350+(j-(cnt-1)/2)*sp, id='fx'+i+'_'+k, code=FLAG_CODE[p.f]||p.f.toLowerCase();
         const cg=el('g',{opacity:0},g);
-        el('circle',{cx:x,cy:y-26,r:13,fill:'#fffdf6',stroke:INK,'stroke-width':2.5},cg);
-        cg.appendChild(rc.rectangle(x-cw/2,y-8,cw,46,R({fill:'#fffdf6',fillStyle:'solid',strokeWidth:2,seed:900+i*20+k})));
-        text(x,y+15+fs*.33,nm,fs,{},cg); cards.push({cg,y:y-8,h:46,x,d:k*.15}); } }); }
+        el('circle',{cx:x,cy:y,r},el('clipPath',{id},cg));
+        el('image',{href:`node_modules/flag-icons/flags/1x1/${code}.svg`,x:x-r,y:y-r,width:2*r,height:2*r,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${id})`},cg);
+        el('circle',{cx:x,cy:y,r,fill:'none',stroke:'#fffdf6','stroke-width':4},cg); el('circle',{cx:x,cy:y,r:r+3,fill:'none',stroke:INK,'stroke-width':2},cg);
+        cards.push({cg,y:y-r,h:2*r,x,d:k*.15});
+        const fs=Math.min(28,(sp-14)/(p.n.length*.45)), w=Math.min(sp-4,p.n.length*fs*.47+18);
+        el('rect',{x:x-w/2,y:y-17,width:w,height:34,rx:10,fill:'#0b1a33','fill-opacity':.92,stroke:'#ffcf3f','stroke-width':2},names);
+        text(x,y+fs*.33,p.n,fs,{color:'#ffffff'},names); } });
+    g.appendChild(names); }   // ismlar bayroqlar ustida turishi uchun eng oxirida
   if(shirtCg) cards.unshift({cg:shirtCg,y:top0-Math.round(330*SK),h:Math.round(300*SK)});
   // javob
   const rev=el('g',{opacity:0},g), cut=it.name.length>18?it.name.indexOf(' ('):-1, name=cut>0?it.name.slice(0,cut):it.name, sub2=cut>0?it.name.slice(cut+1):'';
@@ -116,7 +124,7 @@ const groups=LIST.map((it,i)=>{
   text(it.nat?360+40:360,RY+rfs*.33-(sub2?16:0),name,rfs,{},rev);
   if(sub2) text(it.nat?360+40:360,RY+42,sub2,rfs*.6,{color:'#5a6390'},rev);
   if(it.nat) flagImg(rev,360-w/2+62,RY,42,it.nat);
-  return {g,cards,rev};
+  return {g,cards,rev,names};
 });
 // Yakuniy ekran: layk / izoh / obuna (+ bot kartasi). Sarlavha ostida, YouTube yozuvlari yopmaydigan joyda (y 280–905).
 const ICON = {
@@ -155,7 +163,7 @@ window.render=function(t){
     const cd=t-tl.cd; if(cd>=0&&t<tl.rev){timerG.setAttribute('opacity',1); const n=3-Math.floor(cd), fr=cd%1; timerNum.textContent=n;
       timerArc.setAttribute('stroke',n===3?'#1f8a5a':n===2?'#e0a21b':'#d9534f'); timerArc.setAttribute('stroke-dashoffset',ARC*fr);
       const sc=1+.12*Math.max(0,1-fr*5); timerG.setAttribute('transform',`translate(360 ${RY}) scale(${sc}) translate(-360 ${-RY})`);}
-    const r=ease((t-tl.rev)/.25); G.rev.setAttribute('opacity',r); const sc=.85+.15*r; G.rev.setAttribute('transform',`translate(360 ${RY}) scale(${sc}) translate(-360 ${-RY})`);
+    const r=ease((t-tl.rev)/.25); G.rev.setAttribute('opacity',r); if(G.names) G.names.setAttribute('opacity',ease((t-tl.rev-.15)/.3)); const sc=.85+.15*r; G.rev.setAttribute('transform',`translate(360 ${RY}) scale(${sc}) translate(-360 ${-RY})`);
     const lv=LIST[i].level; levelTxt.textContent='Daraja: '+lv; levelTxt.setAttribute('fill',LEVEL_COLOR[lv]||INK);
     counter.textContent=(i+1)+'/'+N; outro.setAttribute('opacity',0);
   } else { counter.textContent=''; const lt=t-TL[N-1].end; outro.setAttribute('opacity',t>=TL[N-1].end?ease(lt/.4):0); if(promoBar) promoBar.setAttribute('opacity',t>=TL[N-1].end?1-ease(lt/.3):1);
