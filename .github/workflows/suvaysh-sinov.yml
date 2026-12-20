@@ -2,7 +2,7 @@ name: Suvaysh — 15 s sinov (Hormuz dvigateli)
 on:
   workflow_dispatch:
     inputs:
-      voice: { description: "ElevenLabs ovoz nomi yoki Voice ID (hormuz = Hormuz/Malakkadagi ovoz)", required: false, default: "hormuz" }
+      voice: { description: "ElevenLabs ovoz nomi yoki Voice ID (standart: M. Danisch – Narrator)", required: false, default: "1KGG4Q8LqRdNII9xBurw" }
       model: { description: "ElevenLabs model", required: false, default: "eleven_v3" }
 permissions:
   contents: write
