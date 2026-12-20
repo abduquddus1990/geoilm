@@ -1,0 +1,67 @@
+"""ElevenLabs TTS (timestamps bilan) → voice/01.mp3 + voice/01.json (kalit so'zlar vaqti).
+Ishlatish: python tools/el_voice.py <matn.txt> <voice_id>   (ELEVENLABS_API_KEY muhitda)
+Chiqish: stdout'ga render uchun query qismi: vd=..&k1=..&k2=.."""
+import base64, json, os, re, sys, requests
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+KEY = os.environ["ELEVENLABS_API_KEY"]
+H = {"xi-api-key": KEY}
+
+
+def voices():
+    r = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=60); r.raise_for_status()
+    return r.json()["voices"]
+
+
+def main():
+    text = open(sys.argv[1], encoding="utf-8").read().strip()
+    vid = (sys.argv[2] if len(sys.argv) > 2 else "").strip()
+    vs = voices()
+    print("Hisobdagi ovozlar:", file=sys.stderr)
+    for v in vs: print(f"  {v['voice_id']}  {v['name']}  ({v.get('category')})", file=sys.stderr)
+    if vid.lower().startswith("hormuz"):   # Hormuz/Malakka ovozlari qaysi ovozda yasalgan bo'lsa — o'sha
+        r = requests.get("https://api.elevenlabs.io/v1/history?page_size=1000", headers=H, timeout=60)
+        items = r.json().get("history", []) if r.ok else []
+        if not r.ok: print("history o'qilmadi:", r.status_code, r.text[:200], file=sys.stderr)
+        hit = [h for h in items if re.search(r"hormuz|malakka|bo'g'oz", h.get("text", ""), re.I)]
+        pool = hit or items
+        if pool:
+            from collections import Counter
+            vid = Counter(h["voice_id"] for h in pool).most_common(1)[0][0]
+            nm = next(h.get("voice_name") for h in pool if h["voice_id"] == vid)
+            print(f"Hormuzdagi ovoz: {nm} ({vid}) · tarixdan {len(hit)} ta mos yozuv", file=sys.stderr)
+        else:
+            sys.exit("ElevenLabs tarixida Hormuz ovozi topilmadi — ovoz nomini yozing")
+    if vid and not re.fullmatch(r"[A-Za-z0-9]{16,32}", vid):   # nom berilgan bo'lsa — ID'ga aylantiramiz
+        m = [v for v in vs if v["name"].lower().startswith(vid.lower())]
+        if not m: sys.exit(f"'{vid}' nomli ovoz topilmadi")
+        vid = m[0]["voice_id"]
+    if not vid: vid = vs[0]["voice_id"]
+    model = os.environ.get("EL_MODEL", "eleven_v3")
+    body = {"text": text, "model_id": model, "language_code": "uz",
+            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_192",
+                      headers=H, json=body, timeout=300)
+    if r.status_code == 422 and "language_code" in r.text:
+        body.pop("language_code"); r = requests.post(r.request.url, headers=H, json=body, timeout=300)
+    if not r.ok: sys.exit(f"ElevenLabs xato {r.status_code}: {r.text[:400]}")
+    j = r.json()
+    os.makedirs(os.path.join(ROOT, "voice"), exist_ok=True)
+    open(os.path.join(ROOT, "voice", "01.mp3"), "wb").write(base64.b64decode(j["audio_base64"]))
+    al = j.get("normalized_alignment") or j["alignment"]
+    chars, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    full = "".join(chars)
+    json.dump({"voice_id": vid, "model": model, "text": full, "start": st, "end": en}, open(os.path.join(ROOT, "voice", "01.json"), "w"), ensure_ascii=False)
+
+    def at(word):
+        i = full.lower().find(word.lower())
+        return round(st[i], 3) if i >= 0 else None
+    k1, k2 = at("Ikki yil"), at("Misr")
+    vd = round(max(e for e in en if e), 3)
+    q = f"vd={vd}" + (f"&k1={k1}" if k1 else "") + (f"&k2={k2}" if k2 else "")
+    print(f"ovoz: {vid} · {model} · {vd}s · k1={k1} k2={k2}", file=sys.stderr)
+    print(q)
+
+
+if __name__ == "__main__":
+    main()

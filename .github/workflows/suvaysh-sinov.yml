@@ -1,0 +1,70 @@
+name: Suvaysh — 15 s sinov (Hormuz dvigateli)
+on:
+  workflow_dispatch:
+    inputs:
+      voice: { description: "ElevenLabs ovoz nomi yoki Voice ID (hormuz = Hormuz/Malakkadagi ovoz)", required: false, default: "hormuz" }
+      model: { description: "ElevenLabs model", required: false, default: "eleven_v3" }
+permissions:
+  contents: write
+concurrency: { group: suvaysh-sinov, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      EL_MODEL: ${{ inputs.model }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    defaults: { run: { working-directory: episodes/suvaysh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Paketlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q numpy requests pillow scipy
+          npm install --silent
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Sentinel-2 yamoqlari (Suvaysh)
+        run: |
+          mkdir -p assets/raw/tiles
+          python tools/tiles.py assets/tex/region_z8.jpg 8 26 42 23 34 180
+          python tools/tiles.py assets/tex/strait_z10.jpg 10 31.8 33.0 29.6 31.45 720
+          python tools/tiles.py assets/tex/island_z13.jpg 13 32.2 32.62 30.15 30.48 4000
+          ls -la assets/tex
+      - name: Ovoz (ElevenLabs)
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "ELEVENLABS_API_KEY yo'q — ovozsiz sinov"; echo "vd=13.5" > q.txt; exit 0; fi
+          python tools/el_voice.py hook.txt "${{ inputs.voice }}" > q.txt
+          cat q.txt
+      - name: Render
+        run: |
+          mkdir -p out
+          node tools/render.js stills out/stills "$(cat q.txt)" 1 4 7 10 12.5 14.5
+          node tools/render.js video out/silent.mp4 "$(cat q.txt)"
+      - name: Tovush
+        run: |
+          if [ ! -f voice/01.mp3 ]; then mkdir -p voice; ffmpeg -y -v error -f lavfi -i anullsrc=r=44100:cl=stereo -t 14 voice/01.mp3; fi
+          python tools/mix.py short out/silent.events.json out/mix.wav 1
+          ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/suvaysh_sinov.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/suvaysh_sinov.mp4
+      - name: Release + bot
+        run: |
+          cd out && zip -q stills.zip stills/*.jpg
+          gh release create suvaysh-sinov suvaysh_sinov.mp4 stills.zip --title "Suvaysh 15 s sinov" --notes "Hormuz dvigateli" || gh release upload suvaysh-sinov suvaysh_sinov.mp4 stills.zip --clobber
+          T="${GEOILM_BOT_TOKEN:-$TG_BOT_TOKEN}"
+          curl -s -F chat_id="$TG_ADMIN_CHAT_ID" -F video=@suvaysh_sinov.mp4 -F supports_streaming=true -F parse_mode=HTML \
+            --form-string caption="🧪 <b>Suvaysh — 15 s sinov</b> (Hormuz dvigateli, ElevenLabs ovozi). Yoqsa Claude chatida «tasdiq» deb yoz." \
+            "https://api.telegram.org/bot$T/sendVideo" | head -c 300
+      - name: Xato
+        if: failure()
+        run: |
+          T="${GEOILM_BOT_TOKEN:-$TG_BOT_TOKEN}"
+          curl -s "https://api.telegram.org/bot$T/sendMessage" --data-urlencode chat_id="$TG_ADMIN_CHAT_ID" --data-urlencode text="⛔ Suvaysh sinovida xato: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
