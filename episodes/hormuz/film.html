@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Hormuz bo'g'ozi — GeoIlm</title>
+<link rel="stylesheet" href="node_modules/@fontsource/lora/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/lora/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/lora/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/lora/400-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/300.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/800.css">
+<style>
+  :root { --w: 1920px; --h: 1080px; --ink: #F4ECDF; --dim: rgba(244,236,223,.62); --amber: #E9A23B; --cyan: #5CC8EC;
+          --red: #EF4B4B; --green: #4FD18B; --serif: 'Lora', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --u: 1px; }
+  body.v { --w: 1080px; --h: 1920px; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: #000; color: var(--ink); font-family: var(--sans); }
+  canvas#gl { position: absolute; inset: 0; }
+  #ov, #fx { position: absolute; inset: 0; pointer-events: none; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .serif { font-family: var(--serif); }
+  .shadow { text-shadow: 0 2px 18px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.6); }
+
+  /* HUD */
+  #hud { position: absolute; left: 64px; right: 64px; bottom: 40px; height: 34px; opacity: 0; }
+  #hud .chap { position: absolute; left: 0; bottom: 14px; font: 600 15px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  #hud .chap b { color: var(--amber); font-weight: 800; margin-right: 14px; }
+  #hud .brand { position: absolute; right: 0; bottom: 12px; font: 800 17px var(--sans); letter-spacing: .38em; color: var(--ink); }
+  #hud .brand i { font-style: normal; color: var(--amber); }
+  #hud .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.14); }
+  #hud .bar div { height: 100%; width: 0; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  #hud .ticks span { position: absolute; bottom: -3px; width: 2px; height: 8px; background: rgba(255,255,255,.45); }
+  body.v #hud { left: 54px; right: 54px; bottom: 120px; }
+  #corner { position: absolute; left: 64px; top: 48px; font: 600 14px var(--sans); letter-spacing: .3em; color: var(--dim); opacity: 0; text-transform: uppercase; }
+  #corner b { color: var(--ink); font-weight: 600; }
+  body.v #corner { left: 54px; top: 120px; }
+
+  /* Bob kartasi */
+  .chapcard { left: 110px; top: 50%; transform: translateY(-50%); }
+  .chapcard .n { font: 800 20px var(--sans); color: var(--amber); letter-spacing: .3em; }
+  .chapcard .t { font: 600 64px var(--serif); margin-top: 10px; max-width: 1200px; line-height: 1.08; }
+  .chapcard .ln { height: 2px; background: var(--amber); margin-top: 22px; width: 0; box-shadow: 0 0 12px var(--amber); }
+  body.v .chapcard { left: 70px; right: 70px; } body.v .chapcard .t { font-size: 72px; }
+
+  /* Katta sarlavha */
+  .title { left: 0; right: 0; top: 50%; text-align: center; transform: translateY(-50%); }
+  .title::before { content: ''; position: absolute; left: 50%; top: 50%; width: 1500px; height: 700px; transform: translate(-50%,-50%); background: radial-gradient(ellipse at center, rgba(0,0,0,.62), rgba(0,0,0,0) 65%); z-index: -1; }
+  .title .k { font: 600 22px var(--sans); letter-spacing: .6em; color: var(--amber); margin-bottom: 18px; }
+  .title .m { font: 700 132px/1 var(--serif); letter-spacing: .06em; }
+  .title .s { font: 400 italic 30px var(--serif); color: var(--dim); margin-top: 22px; }
+  body.v .title .m { font-size: 112px; line-height: 1.05; }
+
+  /* Joy yorliqlari */
+  .pin { transform: translate(-50%, -50%); white-space: nowrap; }
+  .pin .dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--c, var(--amber)); box-shadow: 0 0 14px var(--c, var(--amber)); }
+  .pin .ring { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -8px; border-radius: 50%; border: 2px solid var(--c, var(--amber)); }
+  .pin .lab { position: absolute; left: 22px; top: -14px; font: 600 22px var(--sans); letter-spacing: .08em; }
+  .pin .lab small { display: block; font: 400 16px var(--sans); color: var(--dim); letter-spacing: .04em; margin-top: 3px; }
+  .pin.left .lab { left: auto; right: 22px; text-align: right; }
+  .pin.big .lab { font: 600 30px var(--serif); letter-spacing: .02em; }
+  .ocean { transform: translate(-50%, -50%); font: 400 italic 30px var(--serif); letter-spacing: .32em; color: rgba(190,225,255,.8); white-space: nowrap; text-transform: uppercase; }
+
+  /* Raqamlar */
+  .stat { left: 110px; top: 210px; }
+  .stat .v { font: 700 150px/1 var(--serif); letter-spacing: -.01em; }
+  .stat .v small { font-size: .42em; color: var(--amber); margin-left: 10px; }
+  .stat .l { font: 600 22px var(--sans); letter-spacing: .2em; color: var(--dim); text-transform: uppercase; margin-top: 14px; }
+  .stat .src { font: 400 15px var(--sans); color: rgba(244,236,223,.45); margin-top: 12px; letter-spacing: .06em; }
+  body.v .stat { left: 70px; top: 300px; }
+  .note { font: 400 34px/1.35 var(--serif); max-width: 760px; }
+  .note b { color: var(--amber); font-weight: 600; }
+
+  /* Rasm paneli */
+  .photo { padding: 14px 14px 52px; background: #EDE3CF; box-shadow: 0 30px 80px rgba(0,0,0,.65); }
+  .photo .im { position: relative; overflow: hidden; background: #222; }
+  .photo .im img { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; }
+  .photo .cap { position: absolute; left: 18px; right: 18px; bottom: 14px; font: 400 italic 20px var(--serif); color: #3b3024; }
+  .full { inset: 0; overflow: hidden; }
+  .full img { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; }
+  .full .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,.7) 100%), linear-gradient(0deg, rgba(0,0,0,.75), rgba(0,0,0,0) 45%); }
+  .lower { left: 110px; bottom: 150px; max-width: 1300px; }
+  .lower .k { font: 600 18px var(--sans); letter-spacing: .3em; color: var(--amber); text-transform: uppercase; }
+  .lower .t { font: 600 54px/1.15 var(--serif); margin-top: 10px; }
+  body.v .lower { left: 60px; right: 60px; bottom: 360px; } body.v .lower .t { font-size: 58px; }
+
+  /* Vaqt chizig'i */
+  #tl { left: 160px; right: 160px; bottom: 140px; height: 90px; }
+  #tl .axis { position: absolute; left: 0; right: 0; top: 40px; height: 2px; background: rgba(60,40,20,.0); border-top: 2px solid rgba(244,226,190,.55); }
+  #tl .yr { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font: 600 26px var(--serif); color: #F3E2BE; opacity: 0; }
+  #tl .yr i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #F3E2BE; margin: 6px auto 0; box-shadow: 0 0 12px rgba(243,226,190,.8); }
+  #tl .yr span { display: block; font: 600 15px var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-top: 10px; color: rgba(243,226,190,.75); }
+  #tl .prog { position: absolute; left: 0; top: 40px; height: 2px; background: #F3E2BE; box-shadow: 0 0 10px #F3E2BE; }
+  body.v #tl { left: 60px; right: 60px; bottom: 330px; }
+
+  /* Iqtibos */
+  .quote { left: 820px; top: 290px; width: 960px; }
+  .quote .q { font: 600 86px/1.05 var(--serif); }
+  .quote .q em { color: var(--amber); font-style: normal; }
+  .quote .by { font: 600 20px var(--sans); letter-spacing: .26em; color: var(--dim); margin-top: 26px; text-transform: uppercase; }
+  body.v .quote { left: 70px; width: 940px; top: 900px; text-align: center; } body.v .quote .q { font-size: 76px; }
+
+  /* Ustunli taqqoslash */
+  .bars { left: 110px; bottom: 200px; width: 900px; }
+  .bars .row { margin-bottom: 30px; }
+  .bars .nm { font: 600 22px var(--sans); letter-spacing: .1em; margin-bottom: 10px; }
+  .bars .nm span { color: var(--dim); font-weight: 400; margin-left: 10px; letter-spacing: .02em; }
+  .bars .b { height: 26px; background: var(--amber); box-shadow: 0 0 16px rgba(233,162,59,.5); width: 0; }
+  body.v .bars { left: 60px; right: 60px; width: auto; top: 290px; bottom: auto; }
+
+  /* Kesim sxemasi */
+  #xsec { left: 0; right: 0; bottom: 0; height: 520px; }
+  body.v #xsec { height: 760px; bottom: 260px; }
+
+  .stamp { transform: translate(-50%, -50%) rotate(-8deg); font: 800 64px var(--sans); letter-spacing: .2em; color: var(--red); border: 6px solid var(--red); padding: 6px 26px; border-radius: 8px; text-shadow: 0 0 20px rgba(239,75,75,.5); box-shadow: 0 0 30px rgba(239,75,75,.35), inset 0 0 20px rgba(239,75,75,.25); background: rgba(20,0,0,.25); }
+  .stamp { white-space: nowrap; font-size: 52px; }
+  .stamp.ok { color: var(--green); border-color: var(--green); text-shadow: 0 0 20px rgba(79,209,139,.5); box-shadow: 0 0 30px rgba(79,209,139,.35); background: rgba(0,20,8,.25); }
+  .legend { left: 110px; top: 220px; }
+  .legend .it { display: flex; align-items: center; margin-bottom: 18px; font: 600 26px var(--sans); opacity: 0; }
+  .legend .it i { width: 46px; height: 5px; border-radius: 3px; margin-right: 18px; }
+  body.v .legend { left: 60px; top: 260px; }
+
+  .measure { transform: translate(-50%, -50%); font: 700 40px var(--serif); white-space: nowrap; padding: 6px 18px; background: rgba(8,14,22,.55); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; }
+  .cta { left: 0; right: 0; top: 50%; text-align: center; transform: translateY(-50%); }
+  .cta .k { font: 600 22px var(--sans); letter-spacing: .5em; color: var(--amber); }
+  .cta .t { font: 700 104px/1.05 var(--serif); margin-top: 18px; }
+  .cta .q { font: 400 italic 38px/1.35 var(--serif); margin: 26px auto 0; max-width: 1200px; color: var(--ink); }
+  .btn { display: inline-block; margin-top: 30px; padding: 16px 40px; border-radius: 40px; background: #E5383B; font: 800 28px var(--sans); letter-spacing: .14em; color: #fff; box-shadow: 0 10px 40px rgba(229,56,59,.5); }
+
+  /* Subtitrlar (Shorts) */
+  #subs { left: 60px; right: 60px; bottom: 560px; text-align: center; font: 800 62px/1.18 var(--sans); letter-spacing: -.005em; }
+  #subs .w { opacity: .5; display: inline-block; margin: 0 .12em; transition: none; text-shadow: 0 4px 24px rgba(0,0,0,.9), 0 0 3px #000; }
+  #subs .w.on { opacity: 1; } #subs .w.hot { color: #FFD166; }
+  body.h #subs { display: none; }
+
+  /* Hormuz: yil belgisi, etimologiya zanjiri, chiplar */
+  .year { left: 110px; top: 150px; font: 700 120px/1 var(--serif); color: #F3E2BE; letter-spacing: .02em; }
+  .year small { display: block; font: 600 20px var(--sans); letter-spacing: .3em; color: rgba(243,226,190,.7); margin-top: 12px; text-transform: uppercase; }
+  body.v .year { left: 70px; top: 300px; font-size: 104px; }
+  .ety { left: 0; right: 0; top: 50%; transform: translateY(-50%); } .ety .row { display: flex; justify-content: center; align-items: center; gap: 34px; }
+  .ety::before { content: ''; position: absolute; left: 50%; top: 50%; width: 1700px; height: 520px; transform: translate(-50%,-50%); background: radial-gradient(ellipse at center, rgba(0,0,0,.66), rgba(0,0,0,0) 66%); z-index: -1; }
+  .ety .w { font: 700 84px/1 var(--serif); opacity: .12; text-align: center; }
+  .ety .w small { display: block; font: 600 17px var(--sans); letter-spacing: .26em; color: var(--dim); margin-top: 16px; text-transform: uppercase; }
+  .ety .w.on { opacity: 1; } .ety .w.hot { color: var(--amber); }
+  .ety .ar { font: 400 64px var(--sans); color: var(--amber); opacity: .12; }
+  body.v .ety .row { flex-direction: column; gap: 22px; } body.v .ety .w { font-size: 92px; } body.v .ety .ar { transform: rotate(90deg); }
+  .chips { left: 110px; bottom: 170px; } .chips .row { display: flex; gap: 18px; }
+  .chips .c { padding: 14px 26px; border-radius: 40px; font: 700 30px var(--sans); letter-spacing: .08em; color: #111; opacity: 0; }
+  body.v .chips { left: 60px; right: 60px; bottom: 380px; } body.v .chips .row { flex-wrap: wrap; }
+  .card { left: 110px; top: 50%; transform: translateY(-50%); max-width: 900px; }
+  .card::before { content: ''; position: absolute; left: -200px; top: -160px; width: 1400px; height: calc(100% + 320px); background: radial-gradient(ellipse at 35% 50%, rgba(0,0,0,.6), rgba(0,0,0,0) 65%); z-index: -1; }
+  .lower::before { content: ''; position: absolute; left: -200px; top: -120px; width: 1700px; height: calc(100% + 240px); background: radial-gradient(ellipse at 30% 60%, rgba(0,0,0,.5), rgba(0,0,0,0) 66%); z-index: -1; }
+  .card .k { font: 600 20px var(--sans); letter-spacing: .32em; color: var(--amber); text-transform: uppercase; }
+  .card .t { font: 600 72px/1.08 var(--serif); margin-top: 14px; }
+  .card .s { font: 400 italic 30px/1.35 var(--serif); color: var(--dim); margin-top: 18px; }
+  body.v .card { left: 70px; right: 70px; top: 330px; transform: none; } body.v .card .t { font-size: 76px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="ov"></div>
+  <canvas id="fx"></canvas>
+  <div id="corner"><b>Hormuz boʻgʻozi</b> &nbsp;·&nbsp; GeoIlm</div>
+  <div id="hud"><div class="chap"></div><div class="brand">GEO<i>ILM</i></div><div class="bar"><div></div></div><div class="ticks"></div></div>
+</div>
+<script src="node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script src="node_modules/d3/dist/d3.min.js"></script>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="js/film.js"></script>
+</body>
+</html>

@@ -5,9 +5,16 @@ node_modules/
 quiz_generator/quiz.js
 __pycache__/
 *.pyc
-episodes/
+# hujjatli epizodlar: kod, matn, ovoz va assets repoda; tayyor videolar va qayta yasaladigan keshlar emas
+episodes/*/out/
+episodes/*/node_modules/
+episodes/*/qa/
+episodes/*/assets/raw/tiles/
+episodes/olmaliq/
+episodes/suez/
 quiz_generator/tex/tiles/
 quiz_generator/tex/patch/
 data/local_runs.json
 globe3d_test.py
 quiz_generator/bg_mockups.html
+episodes/malakka/assets/img/port_rays.png
