@@ -22,6 +22,8 @@ import schedule                                      # noqa: E402
 REPO = os.environ.get("GITHUB_REPOSITORY", "abduquddus1990/geoilm")
 SF = UZUN / "state" / ("bot.json" if os.environ.get("GITHUB_ACTIONS") else "bot.local.json")
 QUIET = (23, 8)                 # 23:00–08:00 eslatma yo'q
+# 2026-12-20: ovoz endi ElevenLabs'dan avtomatik — diktor matnini yuborish va "ovoz kelmadi" eslatmalari o'chirilgan
+VOICE_BY_USER = os.environ.get("GEOILM_VOICE_BY_USER") == "1"
 DAYS = ["dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba", "yakshanba"]
 
 
@@ -201,6 +203,8 @@ def handle(s, m):
             L.append("Navbat bo'sh. Claude chatida yangi ssenariylarni kelishish kerak.")
         L.append("\n/matn — navbatdagi matn · /ovoz &lt;seriya&gt; — keyingi ovozni shu epizodga biriktirish")
         say("\n".join(L))
+    elif text.startswith("/matn") and not VOICE_BY_USER:
+        say("Diktor matni endi yuborilmaydi — ovoz ElevenLabs orqali avtomatik yasaladi.")
     elif text.startswith("/matn"):
         cands = [e for e in up if not es(s, e["series"])["voice"]] or up
         if cands:
@@ -221,7 +225,7 @@ def handle(s, m):
 def tick(s):
     t = now()
     up = upcoming(s)
-    for e in up:
+    for e in (up if VOICE_BY_USER else []):
         st = es(s, e["series"])
         if not st["text_sent"] and t >= schedule.text_at(e["date"]) and not quiet(t):
             send_text(s, e)

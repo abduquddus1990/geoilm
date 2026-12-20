@@ -37,6 +37,16 @@ def main():
         if not m: sys.exit(f"'{vid}' nomli ovoz topilmadi")
         vid = m[0]["voice_id"]
     if not vid: vid = vs[0]["voice_id"]
+    # Oylik chegara: hisobdagi sarf + shu matn > EL_BUDGET bo'lsa — to'xtaymiz
+    budget = int(os.environ.get("EL_BUDGET", "120000"))
+    r = requests.get("https://api.elevenlabs.io/v1/user/subscription", headers=H, timeout=60)
+    if r.ok:
+        sub = r.json(); used = sub.get("character_count", 0); lim = sub.get("character_limit", 0)
+        print(f"ElevenLabs: shu oy {used} / {lim} kredit ishlatilgan · chegara {budget} · bu matn {len(text)} belgi", file=sys.stderr)
+        if used + len(text) > min(budget, lim or budget):
+            sys.exit(f"⛔ Oylik chegara: {used} + {len(text)} > {min(budget, lim or budget)} — ovoz yasalmadi")
+    else:
+        sys.exit(f"Obuna ma'lumoti o'qilmadi ({r.status_code}) — chegarani tekshirib bo'lmadi, ovoz yasalmadi")
     model = os.environ.get("EL_MODEL", "eleven_v3")
     body = {"text": text, "model_id": model, "language_code": "uz",
             "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
