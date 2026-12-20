@@ -83,7 +83,7 @@ def main():
         sys.exit(f"⛔ Oylik chegara (daftar): {led.get(mon, 0)} + {len(text)} > {budget} — ovoz yasalmadi")
     model = os.environ.get("EL_MODEL", "eleven_v3")
     body = {"text": text, "model_id": model, "language_code": "uz",
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
+            "voice_settings": {"stability": float(os.environ.get("EL_STABILITY", "0.0")), "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_192",
                       headers=H, json=body, timeout=300)
     if r.status_code in (400, 422) and "language_code" in r.text:
