@@ -23,7 +23,7 @@ def main():
         r = requests.get("https://api.elevenlabs.io/v1/history?page_size=1000", headers=H, timeout=60)
         items = r.json().get("history", []) if r.ok else []
         if not r.ok: print("history o'qilmadi:", r.status_code, r.text[:200], file=sys.stderr)
-        hit = [h for h in items if re.search(r"hormuz|malakka|bo'g'oz", h.get("text", ""), re.I)]
+        hit = [h for h in items if re.search(r"hormuz|malakka|bo'g'oz", h.get("text") or "", re.I)]
         pool = hit or items
         if pool:
             from collections import Counter
@@ -46,7 +46,14 @@ def main():
         if used + len(text) > min(budget, lim or budget):
             sys.exit(f"⛔ Oylik chegara: {used} + {len(text)} > {min(budget, lim or budget)} — ovoz yasalmadi")
     else:
-        sys.exit(f"Obuna ma'lumoti o'qilmadi ({r.status_code}) — chegarani tekshirib bo'lmadi, ovoz yasalmadi")
+        print(f"Obuna ma'lumoti o'qilmadi ({r.status_code}) — repodagi hisob daftari ishlatiladi", file=sys.stderr)
+    # Repodagi hisob daftari (kalitda User:read ruxsati bo'lmasa ham chegara ishlaydi)
+    import datetime as _dt
+    LED = os.path.join(ROOT, "..", "..", "uzun", "state", "elevenlabs_usage.json")
+    led = json.load(open(LED)) if os.path.exists(LED) else {}
+    mon = _dt.date.today().strftime("%Y-%m")
+    if led.get(mon, 0) + len(text) > budget:
+        sys.exit(f"⛔ Oylik chegara (daftar): {led.get(mon, 0)} + {len(text)} > {budget} — ovoz yasalmadi")
     model = os.environ.get("EL_MODEL", "eleven_v3")
     body = {"text": text, "model_id": model, "language_code": "uz",
             "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
@@ -56,6 +63,8 @@ def main():
         body.pop("language_code"); r = requests.post(r.request.url, headers=H, json=body, timeout=300)
     if not r.ok: sys.exit(f"ElevenLabs xato {r.status_code}: {r.text[:400]}")
     j = r.json()
+    led[mon] = led.get(mon, 0) + len(text); os.makedirs(os.path.dirname(LED), exist_ok=True)
+    json.dump(led, open(LED, "w"), indent=1)
     os.makedirs(os.path.join(ROOT, "voice"), exist_ok=True)
     open(os.path.join(ROOT, "voice", "01.mp3"), "wb").write(base64.b64decode(j["audio_base64"]))
     al = j.get("normalized_alignment") or j["alignment"]
