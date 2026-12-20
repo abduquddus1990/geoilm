@@ -13,6 +13,31 @@ def voices():
     return r.json()["voices"]
 
 
+def by_timbre(vs):
+    """Tarixda yo'q bo'lsa: Hormuz ovoziga tembr bo'yicha eng yaqin ovozni topamiz (preview mp3, MFCC + d-vektorsiz oddiy o'xshashlik)."""
+    import numpy as np, librosa, tempfile
+    def emb(path):
+        y, sr = librosa.load(path, sr=16000, mono=True, duration=40)
+        y, _ = librosa.effects.trim(y, top_db=30)
+        m = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=24)[1:]
+        return np.concatenate([m.mean(1), m.std(1)])
+    ref = np.mean([emb(os.path.join(ROOT, "..", "hormuz", "voice", f"{k:02d}.mp3")) for k in (1, 3, 5)], 0)
+    sc = []
+    for v in vs:
+        u = v.get("preview_url")
+        if not u: continue
+        try:
+            f = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False); f.write(requests.get(u, timeout=60).content); f.close()
+            e = emb(f.name); d = float(np.linalg.norm((e - ref) / (np.abs(ref) + 1)))
+            sc.append((d, v["voice_id"], v["name"]))
+        except Exception as ex:
+            print("  preview xato:", v["name"], ex, file=sys.stderr)
+    sc.sort()
+    print("Tembr bo'yicha eng yaqinlari:", file=sys.stderr)
+    for d, i, n in sc[:6]: print(f"  {d:.3f}  {n}  {i}", file=sys.stderr)
+    return sc[0][1]
+
+
 def main():
     text = open(sys.argv[1], encoding="utf-8").read().strip()
     vid = (sys.argv[2] if len(sys.argv) > 2 else "").strip()
@@ -25,13 +50,14 @@ def main():
         if not r.ok: print("history o'qilmadi:", r.status_code, r.text[:200], file=sys.stderr)
         hit = [h for h in items if re.search(r"hormuz|malakka|bo'g'oz", h.get("text") or "", re.I)]
         pool = hit or items
+        pool = [h for h in pool if h.get("voice_id")]
         if pool:
             from collections import Counter
             vid = Counter(h["voice_id"] for h in pool).most_common(1)[0][0]
             nm = next(h.get("voice_name") for h in pool if h["voice_id"] == vid)
             print(f"Hormuzdagi ovoz: {nm} ({vid}) · tarixdan {len(hit)} ta mos yozuv", file=sys.stderr)
-        else:
-            sys.exit("ElevenLabs tarixida Hormuz ovozi topilmadi — ovoz nomini yozing")
+        if not vid:
+            vid = by_timbre(vs)
     if vid and not re.fullmatch(r"[A-Za-z0-9]{16,32}", vid):   # nom berilgan bo'lsa — ID'ga aylantiramiz
         m = [v for v in vs if v["name"].lower().startswith(vid.lower())]
         if not m: sys.exit(f"'{vid}' nomli ovoz topilmadi")
@@ -59,7 +85,7 @@ def main():
             "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_192",
                       headers=H, json=body, timeout=300)
-    if r.status_code == 422 and "language_code" in r.text:
+    if r.status_code in (400, 422) and "language_code" in r.text:
         body.pop("language_code"); r = requests.post(r.request.url, headers=H, json=body, timeout=300)
     if not r.ok: sys.exit(f"ElevenLabs xato {r.status_code}: {r.text[:400]}")
     j = r.json()
