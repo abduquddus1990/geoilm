@@ -669,7 +669,8 @@ const CAM = [
   K(T(6, 'Olti yil', -0.3), 28, 34, 5.0, { ox: .1 }),
   K(S1(6), 32, 32, 5.2, { ox: .1 }),
   K(S0(7) - 0.6, 32.2, 25.5, 1.5, { ox: .12 }),
-  K(T(7, 'Lekin'), 30, 28, 1.8, { ox: .12 }),
+  K(T(7, 'Lekin', -0.6), 32.4, 25.2, 1.45, { ox: .12 }),
+  K(T(7, 'Lekin', 0.6), 30, 28, 1.8, { ox: .12 }),
   K(T(7, 'Chexoslovakiya', -0.5), 25, 43, 3.4, { ox: .1 }),
   K(T(7, 'Vashington'), 31.6, 30.5, 1.6, { ox: -.15 }),
   K(T(7, 'Bir hafta'), 32.3, 30.6, 0.5, { ox: -.15 }),
@@ -694,14 +695,16 @@ const CAM = [
   K(S0(12) - 0.4, 36, 42, 3.5, { ox: .15 }),
   K(S1(12), 34, 40, 3.3, { ox: .15 }),
   K(S0(13) - 0.4, 32.4, 30.5, 0.65, { tilt: 15, ox: -.15 }),
-  K(T(13, 'Bir ming toqqiz yuz yetmish sakkizinchi', -0.3), -24, 36, 5.6),
+  K(T(13, 'Bir ming toqqiz yuz yetmish sakkizinchi', -1.2), 32.5, 30.6, 0.75, { tilt: 12, ox: -.15 }),
+  K(T(13, 'Amerika Misrga', -0.6), -24, 36, 5.6),
   K(S1(13), -18, 36, 5.6),
   K(S0(14) - 0.4, 32.5, 30.2, 0.45, { tilt: 15, ox: .12 }),
   K(T(14, 'kuchli'), 32.58, 30.03, 0.09, { tilt: 35, ox: .12 }),
   K(T(14, 'Olti kun'), 32.42, 30.6, 0.62, { ox: .12 }),
   K(S1(14), 32.42, 30.6, 0.7, { ox: .12 }),
   K(S0(15) - 0.4, 40, 18, 1.9, { ox: .12 }),
-  K(T(15, 'Yirik'), 30, -6, 6.0, { ox: .12 }),
+  K(T(15, 'Yirik', -0.9), 41.5, 16, 1.8, { ox: .12 }),
+  K(T(15, 'Yirik', 1.2), 30, -6, 6.0, { ox: .12 }),
   K(T(15, 'Daromad'), 34, 4, 5.8, { ox: .12 }),
   K(T(15, 'Ikki ming yigirma beshinchi', -0.3), 32.4, 30.5, 0.7, { ox: .12 }),
   K(S1(15), 32.4, 30.5, 0.6, { ox: .12 }),
@@ -711,7 +714,8 @@ const CAM = [
   K(T(16, 'Amerika kanaldan'), 32.4, 30.4, 1.1),
   K(S1(16), 32.4, 30.4, 1.2),
   K(S0(17) - 0.4, 56.3, 26.6, 0.85, { tilt: 15, ox: .12 }),
-  K(T(17, 'Neft yangi'), 45, 25, 2.7, { ox: .12 }),
+  K(T(17, 'Neft yangi', -0.8), 56.6, 26.0, 0.95, { tilt: 12, ox: .12 }),
+  K(T(17, 'Neft yangi', 1.0), 45, 25, 2.7, { ox: .12 }),
   K(T(17, 'Kanal jonlansa'), 38, 22, 2.3, { ox: .1 }),
   K(T(17, 'Yopilsa', -0.3), 25, -10, 5.7, { ox: .1 }),
   K(T(17, 'Yaman'), 44, 14, 1.5, { ox: .1 }),
@@ -956,7 +960,7 @@ function render(tt) {
     const a = T(5, 'Oddiy'), b = T(5, 'dengiz'), c = T(5, 'Ikki ming yigirma'), d = T(5, 'Ikki ming on'), e = T(5, 'Bu Misr');
     setHL('EGY', 0.5 * W_(S0(5) - 1, S1(5) + 1.5), 0xE9A23B);
     up(s5a, a, c - 0.2); count(s5a, a, 12, 0, 1.2); up(s5b, b, c - 0.2); count(s5b, b, 9, 0, 1.2);
-    up(s5c, c, e); count(s5c, T(5, 'on milliard', -0.4), 10.3, 1, 1.4); up(s5d, d, e); count(s5d, d, 40, 0, 1.4);
+    up(s5c, c, e); count(s5c, c + 0.4, 10.3, 1, 1.6); up(s5d, d, e); count(s5d, d, 40, 0, 1.4);
     up(low5, e, S1(5) + 0.8);
     laneOp.push(0.6 * W_(S0(5) - 1, S1(5) + 1));
   }
@@ -1019,7 +1023,7 @@ function render(tt) {
   // ═════════ 11. OLTI KUNLIK URUSH ═════════
   if (t > S0(11) - 2 && t < S1(11) + 2.5) {
     const a = T(11, 'Beshinchi'), b = T(11, 'Olti kun'), c = T(11, 'Suvaysh front'), d = T(11, 'Kanal ichida'), e = T(11, 'ulardan'), f = T(11, 'Ular qancha'), g = T(11, 'Sakkiz yil', 0, 2), h = T(11, 'Kemalarni');
-    if (up(yearEl11, a, b + 1) > 0) yearEl11.innerHTML = '5-iyun, 1967<small>Olti kunlik urush</small>';
+    if (up(yearEl11, a, b - 0.1) > 0) yearEl11.innerHTML = '5-iyun, 1967<small>Olti kunlik urush</small>';
     flashO = Math.max(flashO, 0.5 * (1 - prog(t, a, a + 0.5)) * (t >= a ? 1 : 0));
     ['isr67a', 'isr67b', 'isr67c', 'isr67d'].forEach((k, i) => drawR(k, a + 0.4 + i * 0.3, c + 1, 1, 1, 1.6));
     setHL('ISR', 0.5 * W_(a - 1, c + 1), 0xEF4B4B); setHL('EGY', 0.3 * W_(a - 1, c + 1), 0xF3E2BE);
