@@ -23,7 +23,10 @@ IMGS = [  # fayl, [Commons nomlari — birinchi topilgani], kenglik, izoh (video
 API = "https://commons.wikimedia.org/w/api.php"
 def info(title, w):
     p = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": w, "titles": "File:" + title, "redirects": 1}
-    r = S.get(API, params=p, timeout=60).json()
+    for i in range(5):
+        try: r = S.get(API, params=p, timeout=60).json(); break
+        except Exception as e: print("  qayta urinish:", e); time.sleep(8 * (i + 1))
+    else: return None
     pg = next(iter(r.get("query", {}).get("pages", {}).values()), None)
     if not pg or "imageinfo" not in pg: return None
     return pg["title"][5:], pg["imageinfo"][0]
@@ -41,7 +44,11 @@ for f, ts, w, cmap in IMGS:
         if key in x[0]: caps[f] = c
     title, ii = x; m = ii.get("extmetadata", {})
     url = ii.get("thumburl") or ii["url"]
-    open(os.path.join(ROOT, "assets", "img", f), "wb").write(S.get(url, timeout=120).content)
+    for i in range(5):
+        rr = S.get(url, timeout=120)
+        if rr.ok and rr.headers.get("content-type", "").startswith("image"): break
+        print("  yuklab olish qayta:", rr.status_code); time.sleep(8 * (i + 1))
+    open(os.path.join(ROOT, "assets", "img", f), "wb").write(rr.content)
     strip = lambda s: __import__("re").sub("<[^>]+>", "", s or "").strip()
     cred.append({"file": f, "title": title, "author": strip(m.get("Artist", {}).get("value"))[:60] or "?", "license": m.get("LicenseShortName", {}).get("value", "?"),
                  "url": "https://commons.wikimedia.org/wiki/File:" + title.replace(" ", "_")})
