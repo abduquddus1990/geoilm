@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       voice: { description: "ElevenLabs Voice ID (alhimik1)", required: false, default: "lULnr0IF02wXmcO71zJN" }
-      publish: { description: "auto (09–22 da darhol, aks holda 21:00) | now | ISO-UTC vaqt | none (yuklamaslik)", required: false, default: "auto" }
+      publish: { description: "none (faqat botga — egasi o'zi yuklaydi) | auto | now | ISO-UTC", required: false, default: "none" }
       only_prep: { description: "faqat tayyorlov + QA kadrlar (render yo'q)", type: boolean, default: false }
 permissions:
   contents: write

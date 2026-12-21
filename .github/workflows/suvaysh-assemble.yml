@@ -1,0 +1,62 @@
+name: Suvaysh — yig'ish va botga yuborish (render bo'laklaridan)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "Render qilingan suvaysh-full run ID", required: true }
+      sha: { description: "O'sha run ishlatgan commit", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    defaults: { run: { working-directory: episodes/suvaysh } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.sha }}" }
+      - name: Yangi skriptlar (main'dan)
+        run: git fetch -q origin main && git checkout origin/main -- tools/tg_send.py
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Paketlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q numpy requests pillow
+          npm install --silent
+          npx playwright install --with-deps chromium > /dev/null
+      - uses: actions/download-artifact@v4
+        with: { path: episodes/suvaysh/out, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Ulash + tovush
+        run: |
+          python tools/plan.py
+          cd out && ls c*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt && wc -l < list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy silent.mp4
+          cd .. && HIST_SEC=6 python tools/mix.py long out/c00.events.json out/mix.wav
+          ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 12M -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart out/Suvaysh_kanali_1080p.mp4
+          ls -la out/Suvaysh_kanali_1080p.mp4
+          TH=$(python -c "import json,re;js=open('js/film.js').read();G=json.loads(re.search(r'const GAP = (\[[^\]]+\])',js).group(1));S=json.load(open('voice/timing.json'))['sections'];print(round(G[0]+S[0]['dur']+G[1]+S[1]['dur']+0.6,2))")
+          node tools/render.js stills out/th "" $TH && cp out/th/*.jpg out/thumb.jpg
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/Suvaysh_kanali_1080p.mp4)
+          VB=$(python -c "print(int(46*8*1024/$D - 96))")
+          ffmpeg -y -v error -i out/Suvaysh_kanali_1080p.mp4 -vf scale=854:-2 -c:v libx264 -preset medium -b:v ${VB}k -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 96k -movflags +faststart out/preview.mp4
+          ls -la out/preview.mp4
+      - name: Release
+        run: |
+          gh release delete suvaysh-full -y --cleanup-tag 2>/dev/null || true
+          gh release create suvaysh-full out/Suvaysh_kanali_1080p.mp4 out/thumb.jpg --title "Suvaysh kanali — tayyor video" --notes "YouTube'ga qo'lda yuklash uchun 1080p fayl va muqova."
+      - name: Botga
+        run: python tools/tg_send.py out/thumb.jpg chapters.json out/preview.mp4 "https://github.com/${{ github.repository }}/releases/download/suvaysh-full/Suvaysh_kanali_1080p.mp4"
+      - name: Xato
+        if: failure()
+        run: |
+          T="${GEOILM_BOT_TOKEN:-$TG_BOT_TOKEN}"
+          curl -s "https://api.telegram.org/bot$T/sendMessage" --data-urlencode chat_id="$TG_ADMIN_CHAT_ID" --data-urlencode text="⛔ Suvaysh yig'ishda xato: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null

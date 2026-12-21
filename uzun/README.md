@@ -62,4 +62,4 @@ sudo systemctl enable --now geoilm-uzun-bot
 - Ovoz: ElevenLabs, alhimik1 (lULnr0IF02wXmcO71zJN) — Hormuz/Malakka ovozi, oylik chegara 120 000 belgi (`uzun/state/elevenlabs_usage.json` + obuna tekshiruvi).
 - Diktor matni botga yuborilmaydi (`GEOILM_VOICE_BY_USER=1` bo'lsagina qaytadi).
 - Har bir ssenariy ishlab chiqarishdan OLDIN Claude chatida egasi bilan maslahatlashib tasdiqlanadi.
-- Tayyor video YouTube'ga avtomatik yuklanadi.
+- Tayyor video avval @geoilmbot ga yuboriladi (1080p havola + ko'rik nusxa + nom, tavsif, izoh); egasi ko'rib, YouTube'ga qo'lda yuklaydi (2026-12-21).
