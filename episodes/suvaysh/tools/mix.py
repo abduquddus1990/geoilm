@@ -72,9 +72,12 @@ def main():
         v = load(os.path.join(ROOT, "voice", f"{k + 1:02d}.mp3"), VOICE_FX)
         place(voice, v, secs[k]["t0"] - T0)
     M = load(LD); Dm = load(DC); xf = 2.5; F = int(xf * SR); fin = np.linspace(0, 1, F)[:, None]
+    while len(M) < (D + 120) * SR:   # uzun video: musiqa yetmasa — silliq ulab takrorlaymiz
+        G = int(4 * SR); r = np.linspace(0, 1, G)[:, None]; head = M[:G] * r; tail = M[-G:] * (1 - r)
+        M = np.concatenate([M[:-G], tail + head, M[G:len(M) if len(M) < 400 * SR else int(380 * SR)]])
     if mode == "long":
         # Lightless Dawn → tarix bo'limlari (5–6) ostida Desert City → yana Lightless Dawn (to'xtagan joyidan)
-        t5 = secs[4]["t0"] - T0 - 2.0
+        t5 = secs[int(os.environ.get("HIST_SEC", "5")) - 1]["t0"] - T0 - 2.0
         a = M[: int((t5 + xf) * SR)].copy(); a[-F:] *= 1 - fin
         d = Dm.copy(); d[:F] *= fin; d[-F:] *= 1 - fin
         tb = t5 + len(d) / SR - xf

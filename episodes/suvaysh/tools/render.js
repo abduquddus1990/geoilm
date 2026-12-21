@@ -30,6 +30,7 @@ function serve() {
   await page.goto(`http://127.0.0.1:${port}/film.html?${query || ''}`);
   await page.waitForFunction('window.READY === true', null, { timeout: 300000 });
   const D = await page.evaluate('DURATION');
+  const miss = await page.evaluate('window.MISSING || []'); if (miss.length) { console.error('TOPILMAGAN KALIT SOʻZLAR:', miss.join(' | ')); if (process.env.STRICT) process.exit(2); }
   const cdp = await page.context().newCDPSession(page);
   const shot = async (fmt) => (await cdp.send('Page.captureScreenshot', { format: fmt, quality: fmt === 'jpeg' ? 95 : undefined, optimizeForSpeed: true })).data;
 
@@ -46,7 +47,7 @@ function serve() {
     fs.writeFileSync(out.replace(/\.mp4$/, '.events.json'), JSON.stringify({ D, ev: await page.evaluate('EVENTS'), sections: await page.evaluate('SECTIONS'), T0: await page.evaluate('T0') }, null, 1));
     const N = Math.round((t1 - t0) * FPS);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', process.env.CRF || '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const st = Date.now();
     for (let f = 0; f < N; f++) {
       await page.evaluate(`render(${(t0 + f / FPS).toFixed(5)})`);
