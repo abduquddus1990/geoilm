@@ -1165,6 +1165,7 @@ function buildCues() {
   globeU.tL0.value = landMask(land10, globeU.b0.value, 4096); globeU.tL1.value = landMask(land10, globeU.b1.value, 4096);
   const m = maskTextures(); globeU.tM0.value = m[0]; globeU.tM1.value = m[1]; globeU.tM2.value = m[2]; globeU.tM3.value = m[3];
   try { const cr = await (await fetch('assets/img/credits.json')).json(); document.getElementById('credits').textContent = cr.map(c => `${c.author} (${c.license})`).join(' · '); } catch (e) { }
+  try { const cp = await (await fetch('assets/img/captions.json')).json(); OV.querySelectorAll('.photo').forEach(p => { const f = p.querySelector('img').getAttribute('src').split('/').pop(); if (cp[f]) p.querySelector('.cap').textContent = cp[f]; }); } catch (e) { }
   buildObjects(); buildCues();
   window.MISSING = MISSING; if (MISSING.length) console.error('Topilmagan kalit so\'zlar: ' + MISSING.join(' | '));
   await document.fonts.ready;
