@@ -1,0 +1,46 @@
+"""Kod bilan yasalgan tovushlar. Har epizodning <nom>.audio.json fayli ularni vaqtga joylaydi."""
+import json, sys, wave
+import numpy as np
+
+SR = 44100
+R = np.random.default_rng(5)
+T = lambda d: np.arange(int(d * SR)) / SR
+noise = lambda t: R.standard_normal(len(t))
+lp = lambda x, k: np.convolve(x, np.ones(k) / k, "same")
+edge = lambda t, a=.15, b=.4: np.minimum(1, t / a) * np.minimum(1, (t[-1] - t) / b)
+
+
+def clank():
+    t = T(1.2)
+    ring = sum(np.sin(2 * np.pi * 170 * m * t + m) * np.exp(-t * (7 + 3 * i)) for i, m in enumerate([1, 1.53, 2.27, 3.1, 4.6])) / 3
+    return ring * .6 + noise(t) * np.exp(-t * 60) * .4 + np.sin(2 * np.pi * (38 + 40 * np.exp(-t * 14)) * t) * np.exp(-t * 5) * 1.1
+def horn():
+    t = T(1.7); return sum(np.sin(2 * np.pi * f * t) * a for f, a in [(92, 1), (184, .6), (276, .4), (116, .7), (232, .35), (370, .15)]) * edge(t, .12, .5) / 3
+def whoosh():
+    t = T(.9); return lp(noise(t), 22) * np.sin(np.pi * t / .9) ** 2 * 3
+def motor(d):
+    t = T(d); f = 95 + 45 * np.sin(np.pi * t / d); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .6 + lp(noise(t), 12) * .4) * edge(t, .3, .5)
+def diesel(d):
+    t = T(d); p = 2 * np.pi * np.cumsum(46 + 10 * np.sin(np.pi * t / d)) / SR; return np.tanh(2 * (np.sin(p) + .5 * np.sin(2 * p + 1) + .35 * np.sin(3 * p))) * (.8 + .2 * np.sin(p / 2)) * edge(t, .2, .6)
+def train(d):
+    t = T(d); s = lp(noise(t), 60) * 4; k = np.zeros_like(t)
+    for c in np.arange(.15, d, .42):
+        for o in (0, .09): k += np.exp(-np.maximum(t - c - o, 0) * 45) * (t >= c + o) * np.sin(2 * np.pi * 120 * (t - c - o))
+    return (s * .5 + k * .6) * edge(t, .5, .6)
+def brake(d):
+    t = T(d); return (np.sin(2 * np.pi * 2300 * t + 3 * np.sin(2 * np.pi * 7 * t)) + .5 * np.sin(2 * np.pi * 3110 * t)) * edge(t, .3, .5)
+def sea(d):
+    t = T(d); return lp(noise(t), 18) * 3 * (.7 + .3 * np.sin(2 * np.pi * .45 * t)) * edge(t, .4, .5)
+
+
+def mix(cfg, music, out):
+    w = wave.open(music); n = w.getnframes(); x = np.frombuffer(w.readframes(n), "<i2").reshape(-1, 2) / 32768 * cfg["music_gain"]
+    fx = np.zeros(n)
+    for name, at, *a in cfg["sfx"]:
+        s = globals()[name](*a[:-1]) * a[-1]; i = int(at * SR); m = min(len(s), n - i); fx[i:i + m] += s[:m]
+    y = x + fx[:, None]; y = np.tanh(y * 1.05) * .92
+    o = wave.open(out, "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y * 32767).astype("<i2").tobytes()); o.close()
+
+
+if __name__ == "__main__":
+    mix(json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3])
