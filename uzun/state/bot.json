@@ -1,5 +1,5 @@
 {
- "offset": 565517206,
+ "offset": 565517207,
  "ep": {
   "2026-12-19-suvaysh": {
    "text_sent": "2026-12-18T12:26+05:00",
@@ -98,6 +98,18 @@
    "size": 155324,
    "dur": 31,
    "file_id": "AwACAgIAAxkBAAIEzmsmfrNLGeOy2NSO2ltGJupC7jU1AALcrgACcikxSTz-Kt_d4VH1PQQ"
+  },
+  {
+   "at": "2026-12-26T01:58+05:00",
+   "chat_ok": false,
+   "kinds": [
+    "text"
+   ],
+   "mime": null,
+   "name": null,
+   "size": null,
+   "dur": null,
+   "file_id": null
   }
  ]
 }
