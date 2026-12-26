@@ -153,9 +153,12 @@ const globeMat = new THREE.ShaderMaterial({
     vec3 toneP(vec3 c){
       float l = dot(c, vec3(0.30, 0.59, 0.11));
       vec3 sand = vec3(0.50, 0.33, 0.185) * (0.26 + 0.34 * l + 0.62 * c.b) + (c - l) * 0.05;   // ko'k kanal kuymagan — relyef shundan
-      c = mix(c * vec3(0.80, 0.78, 0.74), sand, smoothstep(0.22, 0.72, l));
+      float rd = smoothstep(0.03, 0.14, c.r - c.g * 1.35); sand = mix(sand, vec3(0.36, 0.235, 0.14) * (0.35 + 1.5 * l), rd);
+      c = mix(c * vec3(0.80, 0.78, 0.74), sand, max(smoothstep(0.22, 0.72, l), rd * 0.85));
       float w = smoothstep(0.0, 0.03, c.b - c.r) * (1.0 - smoothstep(0.10, 0.25, l));
-      return mix(c, c * vec3(0.55, 0.88, 1.28), w);
+      c = mix(c, c * vec3(0.55, 0.88, 1.28), w);
+      float deep = w * (1.0 - smoothstep(0.06, 0.105, l));   // ma'lumotsiz to'q dog'lar yo'qolsin: chuqur dengiz bir tekis
+      return mix(c, vec3(0.009, 0.036, 0.088), deep * 0.94);
     }
     vec2 puv(vec4 b, float lo, float la){ return vec2((lo - b.x) / (b.y - b.x), (la - b.z) / (b.w - b.z)); }
     vec4 patchC(sampler2D t, vec4 b, float lo, float la){
@@ -473,7 +476,7 @@ const pOm = mkPin('UMMON', '', 'big', '#5CC8EC'), pDg = mkPin('DIYEGO-GARSIYA', 
 const ph8 = photo('assets/img/kesib1973.jpg', 'Misr qoʻshinlari kanalni kesib oʻtmoqda · 7-oktabr, 1973', 640, 450);
 const pSu8 = mkPin('SUVAYSH', 'front', 'left', '#EF4B4B'), pBa8 = mkPin('BOB AL-MANDAB', 'Misr harbiy kemalari', 'big', '#EF4B4B'), m8 = el('', 'measure shadow');
 const st8 = stamp('TOʻSILDI'), pEi = mkPin('EYLAT', 'Isroil porti', 'big', '#5CC8EC'), l8a = lower('nishon', `Eron nefti Isroilga ${A('shu yoʻldan')} kelardi`);
-const q8 = el(`<div class="q shadow">Suvayshni yopish uchun<br>Suvayshning <em>oʻzi shart emas</em></div><div class="by">1973-yil sabogʻi</div>`, 'quote');
+const q8 = el(`<div class="q shadow" style="font-size:50px;white-space:nowrap">Suvayshni yopish uchun<br>Suvayshning <em>oʻzi shart emas</em></div><div class="by">1973-yil sabogʻi</div>`, 'quote');
 
 // ───────── 9 ─────────
 const cta9 = el(`<div class="k">dunyo savdo yoʻllari</div><div class="t shadow" style="font-size:84px">Hali koʻp darvoza bor</div><div class="btn">OBUNA BOʻLING</div>`, 'cta');
@@ -484,7 +487,7 @@ const BASES = [['AQSH', 'Lemonnye lageri', [43.158, 11.541], '#5CC8EC', ''], ['X
 const baseEls = BASES.map(b => mkPin(b[0], b[1], b[4], b[3]));
 const f10 = full('assets/img/f_lemonnye.jpg'), s10a = stat('$63 <small>mln</small>', 'yiliga · AQSh', '#5CC8EC'), s10b = stat('≈$20 <small>mln</small>', 'yiliga · Xitoy', '#EF4B4B', Y2);
 const l10b = lower('2017-yil', `Xitoyning xorijdagi ${RED('birinchi')} harbiy bazasi`), m10 = el('≈ 10 km', 'measure shadow');
-const ph10 = photo('assets/img/xitoy_aqsh.jpg', 'Xitoy harbiylari Amerika bazasida mehmonda · Jibuti, 7-noyabr 2016', 620, 480);
+const ph10 = photo('assets/img/xitoy_aqsh.jpg', 'Xitoy harbiylari Amerika bazasida · 7-noyabr, 2016', 620, 480);
 const q10 = el(`<div class="q shadow">«Bizning neftimiz —<br><em>geografiyamiz</em>»</div><div class="by">Jibutida shunday deyishadi</div>`, 'quote');
 
 // ───────── 11 ─────────
@@ -512,7 +515,7 @@ const l13 = lower('bitta langar', `uch qitʼada ${RED('internet sekinlashdi')}`)
 const pHo14 = mkPin('HORMUZ', '', 'big', '#EF4B4B'), st14 = stamp('TOʻSILDI'), pYa14 = mkPin('YANBU', 'quvur oxiri', 'left big', '#4FD18B'), pJe14 = mkPin('JIDDA', '', 'left', '#4FD18B');
 const s14 = stat('<span class="n">0</span> <small>mln</small>', 'barrel · har kuni · bahor 2026', '#4FD18B'), s14b = stat('≈2×', 'bir yil avvalgidan koʻp', '', Y2);
 const st14b = stamp('QAMAL'), y14 = el('', 'year shadow'), pPe14 = mkPin('PERIM', 'husiylar qoʻlida', 'big', '#EF4B4B');
-const l14 = lower('Perim oroli', `kecha Britaniya — bugun ${RED('husiylarniki')}`);
+const l14 = lower('Perim oroli', `bir paytlar Britaniya — endi ${RED('husiylarniki')}`);
 
 // ───────── 15 ─────────
 const s15 = stat('1 380', 'kema · noyabr 2026'), s15b = stat('eng yuqori', '2023-yil dekabridan beri', '#4FD18B', Y2 + ';');
@@ -687,8 +690,8 @@ const CAM = [
   K(T(10, 'Xitoy ikki'), 43.10, 11.565, 0.013, { tilt: 30, hd: -6 }),
   K(T(10, 'xorijdagi'), 43.070, 11.588, 0.0085, { tilt: 44, hd: -14 }),
   K(T(10, 'Amerika bazasidan', -0.4), 43.078, 11.586, 0.0085, { tilt: 44, hd: -4 }),
-  K(T(10, 'on kilometrcha', -0.2), 43.108, 11.564, 0.012, { tilt: 26, ox: -.12 }),
-  K(T(10, 'Jibutida shunday'), 43.108, 11.564, 0.0125, { tilt: 28, ox: -.12 }),
+  K(T(10, 'on kilometrcha', -0.2), 43.108, 11.564, 0.012, { tilt: 26, ox: .15 }),
+  K(T(10, 'Jibutida shunday'), 43.108, 11.564, 0.0125, { tilt: 28, ox: .15 }),
   K(S1(10), 43.0, 11.9, 0.14, { tilt: 20 }),
   K(S0(11) - 0.4, 40.5, 10.5, 0.62, { ox: .12 }),
   K(T(11, 'bir ming', -0.4), 40.6, 11.2, 0.56, { ox: .12 }),
@@ -886,7 +889,7 @@ function putShip(g, p, q, len, wake = true) { // p — joy, q — oldinga nuqta 
 let rbShip; const laneShips = [], lakeShips = []; let shipPath = null;
 const _z = new THREE.Vector3();
 function shipsOnLane(h, op) {
-  if (h > 0.16 || op < 0.05) return; const len = clamp(h * 0.042, 0.00016, 0.0011); const n = laneShips.length;
+  if (h > 0.16 || op < 0.05) return; const len = clamp(h * 0.058, 0.0002, 0.0016); const n = laneShips.length;
   for (let i = 0; i < n; i++) {
     // ikki karvon: janubga va shimolga
     const dir = i % 2 ? 1 : -1; let s = ((i / n + NOW * 0.0011 * dir) % 1 + 1) % 1; const a = at(shipPath, s), b = at(shipPath, clamp(s + 0.0015 * dir));
@@ -934,7 +937,7 @@ function render(tt) {
   const h_ = h; CAMH = h; const sd = sunAt(t); globeU.sunDir.value.copy(sd); globeU.camPos.value.copy(camera.position);
   sun.position.copy(sd).multiplyScalar(45);
   globeU.po.value.set(1 - prog(h, 0.75, 1.25), 1 - prog(h, 0.30, 0.5), 1 - prog(h, 0.05, 0.085));
-  globeU.lowK.value = 1 - prog(h, 0.14, 0.30);
+  globeU.lowK.value = 1 - prog(h, 0.05, 0.12);
   cloudU.k.value = 0.55 * prog(h, 0.6, 1.6);
   atmoU.k.value = prog(h, 0.25, 0.9);
   globeU.hazeK.value = 0.35 + 0.65 * prog(h, 0.05, 0.6);
@@ -1004,9 +1007,9 @@ function render(tt) {
   // ═════════ 4. GEOGRAFIYA ═════════
   if (t > S0(4) - 2 && t < S1(4) + 2) {
     const a = T(4, 'Yaman'), b = T(4, 'Jibuti'), c = T(4, 'Shimolda'), d = T(4, 'Bogoz'), e = T(4, 'mahalliy'), f = T(4, 'U yolni'), g = T(4, 'sharqiy'), h2 = T(4, 'Garbiy'), i = T(4, 'Katta');
-    pinA(pYe, [43.75, 13.15], a, d); pinA(pDj, [42.9, 12.0], b, d); pinA(pEr, [42.55, 12.95], T(4, 'Eritreya'), d);
+    { const u = T(4, 'undan', 0.6); pinA(pYe, [43.75, 13.15], a, u); pinA(pDj, [42.9, 12.0], b, u); pinA(pEr, [42.55, 12.95], T(4, 'Eritreya'), u); }
     setHL('YEM', 0.4 * W_(a, d), 0xEF4B4B); setHL('DJI', 0.45 * W_(b, d), 0x5CC8EC); setHL('ERI', 0.45 * W_(T(4, 'Eritreya'), d), 0x5CC8EC);
-    pinA(ocRed, [42.4, 13.65], c, d, .5, .5); pinA(ocGul, [45.6, 12.1], T(4, 'Adan'), d, .5, .5); pinA(ocInd, [56, 11.5], T(4, 'Hind'), d, .5, .5);
+    pinA(ocRed, [40.4, 16.6], c, d, .5, .5); pinA(ocGul, [46.6, 12.2], T(4, 'Adan'), d, .5, .5); pinA(ocInd, [56, 11.5], T(4, 'Hind'), d, .5, .5);
     pinA(pPer, P.perim, T(4, 'Perim'), e + 0.4);
     FULL(fPer, t, e - 0.2, g - 0.1, 1.04, 1.16, 20, 'Perim oroli va Yaman qirgʻogʻi · Xalqaro kosmik stansiyadan, 13-mart 2010 · NASA (jamoat mulki)'); up(l4, e + 0.4, g - 0.4);
     setLine(LN.east, W_(g, i, .4, .6), eo(prog(t, g, g + 1.2))); setLine(LN.west, W_(h2, i, .4, .6), eo(prog(t, h2, h2 + 1.2)));
@@ -1018,7 +1021,7 @@ function render(tt) {
   if (t > S0(5) - 1.5 && t < S1(5) + 2) {
     const a = T(5, 'toqqiz million'), b = T(5, 'tort million'), c = T(5, 'Ikki barobardan'), d = T(5, 'Agar'), e = T(5, 'Afrikani'), f = T(5, 'Va eng'), g = T(5, 'Bob');
     drawR('redsea', S0(5) - 0.5, d + 0.4, 0.9, 1, 1.6); pinA(pBabA, P.bab, S0(5), d);
-    up(s5a, S0(5) + 0.6, d - 0.1); count(s5a, a - 0.2, 9.3, 1, 1.6); up(s5b, b - 0.2, d - 0.1); count(s5b, b - 0.2, 4.1, 1, 1.2); up(l5a, c, d - 0.1);
+    up(s5a, S0(5) + 1.7, d - 0.1); count(s5a, a - 0.2, 9.3, 1, 1.6); up(s5b, b - 0.2, d - 0.1); count(s5b, b - 0.2, 4.1, 1, 1.2); up(l5a, c, d - 0.1);
     setLine(LN.block, W_(d, e), 1); drawR('capeR', e - 0.6, f + 0.6, 0.9, 1, 2.4); up(s5c, T(5, 'on besh'), f);
     pinA(pBa5, P.bab, g, S1(5) + 1.2); pinA(pSu5, P.suez, T(5, 'Suvayshning'), S1(5) + 1.2); drawR('redsea', g, S1(5) + 1.2, 1, 1, 1.8); up(l5b, T(5, 'Suvayshning'), S1(5) + 0.8);
   }
@@ -1096,11 +1099,11 @@ function render(tt) {
   // ═════════ 14. 2026 ═════════
   if (t > S0(14) - 2 && t < S1(14) + 2) {
     const a = T(14, 'Hormuz'), b = T(14, 'Saudiya'), c = T(14, 'Bahorda'), d = T(14, 'Iyulda'), e = T(14, 'on birinchi'), f = T(14, 'Perim'), g = T(14, 'Bir paytlar');
-    YR(y14, S0(14), b - 0.1, '2026', ''); pinA(pHo14, P.hormuz, a, b + 1); STAMPM(st14, [58.6, 24.6], T(14, 'tosilgach'), b + 0.8);
+    YR(y14, S0(14), b - 0.1, '2026', ''); pinA(pHo14, P.hormuz, a, b + 1); STAMPM(st14, [59.5, 22.4], T(14, 'tosilgach'), b + 0.8);
     drawR('pipe', b, d, 1, 1, 1.6); pinA(pYa14, P.yanbu, T(14, 'quvur'), e); setHL('SAU', 0.45 * W_(b, e), 0x4FD18B); drawR('yanS', T(14, 'Qizil'), d + 0.4, prog(h_, 0.02, 0.1) * 0.95, prog(h_, 0.02, 0.1), 2.0); laneOp.push(W_(c, d + 0.6, 1, .8));
     up(s14, T(14, 'sakkiz', -0.6), d - 0.1); count(s14, T(14, 'sakkiz', -0.6), 8.1, 1, 1.6); up(s14b, T(14, 'deyarli'), d - 0.1);
     pinA(pJe14, P.jeddah, d + 0.8, e); STAMP(st14b, T(14, 'qamal'), e + 0.2, 1240, 470); setHL('YEM', 0.55 * W_(d, S1(14) + 1), 0xEF4B4B);
-    YR(y14, e, g - 0.1, '11-sentabr, 2026', 'Perim oroli qoʻldan ketdi'); pinA(pPe14, P.perim, f, S1(14) + 1.4); up(l14, g, S1(14) + 0.7); laneOp.push(0.8 * W_(f - 0.5, S1(14) + 2));
+    YR(y14, e, g - 0.1, '11-sentabr, 2026', 'Perim oroli husiylar qoʻliga oʻtdi'); pinA(pPe14, P.perim, f, S1(14) + 1.4); up(l14, g, S1(14) + 0.7); laneOp.push(0.8 * W_(f - 0.5, S1(14) + 2));
   }
   // ═════════ 15. KIMGA OCHIQ ═════════
   if (t > S0(15) - 2 && t < S1(15) + 2) {

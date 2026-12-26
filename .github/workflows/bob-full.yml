@@ -1,0 +1,102 @@
+name: Bob al-Mandab — to'liq video (Hormuz dvigateli, parallel render, YouTube)
+on:
+  workflow_dispatch:
+    inputs:
+      only_prep: { description: "faqat tayyorlov + QA kadrlar (render yo'q)", type: boolean, default: false }
+permissions:
+  contents: write
+concurrency: { group: bob-full, cancel-in-progress: false }
+env:
+  PYTHONUNBUFFERED: "1"
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      thumb: ${{ steps.plan.outputs.thumb }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults: { run: { working-directory: episodes/bob-al-mandab } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Paketlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q numpy scipy requests pillow
+          npm install --silent
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Reja
+        id: plan
+        run: python tools/plan.py
+      - name: Repoga saqlash (qayta ishga tushirishda kredit sarflanmasin)
+        id: commit
+        run: |
+          cd ../.. && git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
+          git add -f episodes/bob-al-mandab/voice episodes/bob-al-mandab/assets/img episodes/bob-al-mandab/chapters.json
+          git commit -qm "Bob al-Mandab: boblar" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+      - name: QA kadrlar
+        run: |
+          python - <<'EOF' > /tmp/qa_times.txt
+          import json
+          import re
+          js = open('js/film.js').read(); G = json.loads(re.search(r"const GAP = (\[[^\]]+\])", js).group(1))
+          S = json.load(open('voice/timing.json'))['sections']; a = 0; out = []
+          for i, s in enumerate(S):
+              a += G[i]; out += [a + s['dur'] * f for f in (0.15, 0.45, 0.8)]; a += s['dur']
+          print(' '.join(f'{x:.2f}' for x in out))
+          EOF
+          STRICT=1 node tools/render.js stills qa "" $(cat /tmp/qa_times.txt)
+          python - <<'EOF'
+          import glob
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob('qa/f_*.jpg'))
+          for k in range(0, len(fs), 12):
+              ims = fs[k:k + 12]; s = Image.new('RGB', (3 * 640, 360 * ((len(ims) + 2) // 3)))
+              for i, f in enumerate(ims):
+                  im = Image.open(f).resize((640, 360)); ImageDraw.Draw(im).text((8, 8), f[5:-4], fill=(255, 255, 0)); s.paste(im, ((i % 3) * 640, (i // 3) * 360))
+              s.save(f'qa/sheet{k // 12}.jpg', quality=85)
+          EOF
+          gh release delete bob-qa -y --cleanup-tag 2>/dev/null || true
+          gh release create bob-qa qa/sheet*.jpg --title "Bob al-Mandab QA" --notes "QA kadrlar"
+
+  render:
+    needs: prep
+    if: ${{ !inputs.only_prep }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.prep.outputs.matrix) }}
+    defaults: { run: { working-directory: episodes/bob-al-mandab } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.prep.outputs.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Paketlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          npm install --silent
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Render ${{ matrix.k }}
+        run: mkdir -p out && CRF=18 node tools/render.js video out/c${{ matrix.k }}.mp4 "" ${{ matrix.a }} ${{ matrix.b }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "c${{ matrix.k }}", path: "episodes/bob-al-mandab/out/c${{ matrix.k }}*", retention-days: 3 }
+
+  assemble:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - name: Yig'ish va botga yuborishni boshlash
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/bob-assemble.yml/dispatches -f ref=main -f 'inputs[run_id]=${{ github.run_id }}' -f 'inputs[sha]=${{ needs.prep.outputs.sha }}'
