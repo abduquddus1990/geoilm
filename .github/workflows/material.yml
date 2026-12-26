@@ -1,0 +1,30 @@
+name: Epizod materiallari (surat qidirish / suratlar / Sentinel-2 yamoqlari)
+on:
+  workflow_dispatch:
+    inputs:
+      ep: { description: "episodes/<ep>", required: true }
+      ish: { description: "qidir | suratlar | xarita", required: true, type: choice, options: [qidir, suratlar, xarita] }
+permissions:
+  contents: write
+jobs:
+  ish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env: { GH_TOKEN: "${{ github.token }}", EP: "${{ inputs.ep }}", ISH: "${{ inputs.ish }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests pillow
+      - if: ${{ inputs.ish == 'qidir' }}
+        run: |
+          python uzun/tools/commons_qidir.py "episodes/$EP/rasm_sorov.json" out
+          gh release delete "rasm-$EP" -y --cleanup-tag 2>/dev/null || true
+          gh release create "rasm-$EP" out/* --title "$EP: surat nomzodlari" --notes "Wikimedia Commons nomzodlari"
+      - if: ${{ inputs.ish == 'suratlar' }}
+        run: cd "episodes/$EP" && python tools/getimg.py
+      - if: ${{ inputs.ish == 'xarita' }}
+        run: cd "episodes/$EP" && mkdir -p assets/raw/tiles && bash xarita.sh && rm -rf assets/raw && ls -la assets/tex
+      - if: ${{ inputs.ish != 'qidir' }}
+        run: |
+          git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
+          git add -f "episodes/$EP/assets/tex" "episodes/$EP/assets/img" 2>/dev/null; git commit -qm "$EP: $ISH" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

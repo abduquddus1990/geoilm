@@ -1176,7 +1176,7 @@ function render(tt) {
     drawR('shaSuez', T(16, 'Xitoy esa'), c, 1, 1, 1.8); up(s16a, b, c - 0.1);
     pinA(pTeda, [32.33, 29.62], c, f); up(s16b, T(16, 'tort milliard', -0.3), e - 0.1); up(s16c, d, e - 0.1); up(s16d, e, f - 0.1);
     pinA(pEPS, [32.36, 31.2], f, g); pinA(pSok, [32.35, 29.6], T(16, 'Ayn'), g); setLine(LN.canal, 0.8 * W_(f, S1(16) + 1), 1);
-    const vo = up(vs16, g, S1(16) + 1.2, 'translateY(-50%)'); if (vo > 0) expo = Math.min(expo, 1 - 0.3 * vo);
+    const vo = up(vs16, g, S1(16) + 0.1, 'translateY(-50%)'); if (vo > 0) expo = Math.min(expo, 1 - 0.3 * vo);
   }
   // ═════════ 17. 2026 ═════════
   if (t > S0(17) - 2 && t < S1(17) + 2) {
