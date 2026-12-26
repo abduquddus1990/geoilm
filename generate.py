@@ -234,6 +234,26 @@ GLOBE3D = os.getenv("GEOILM_GLOBE3D", "0") == "1"
 PROMO = os.getenv("GEOILM_PROMO", "@gamebozorbot")   # video ostidagi reklama (bo'sh qiymat = o'chiq)
 
 
+# Oson bosqichdan keyingi Gamebozor reklamasi (quiz_generator/promo_ad.js). O'chirish: GEOILM_AD=0
+AD_ON = (os.getenv("GEOILM_AD") or "1") != "0"
+AD_VOICE = [GEN / "voice" / f"reklama_gamebozor.{e}" for e in ("mp3", "wav", "m4a", "ogg")]   # ElevenLabs ovozi shu nom bilan qo'yiladi
+
+
+def _ad_voice() -> Path | None:
+    return next((p for p in AD_VOICE if p.exists()), None)
+
+
+def _ad_config() -> dict | None:
+    """Reklama sozlamasi. Ovoz fayli bo'lsa, reklama uzunligi ovozga moslanadi."""
+    if not AD_ON:
+        return None
+    v = _ad_voice()
+    if not v:
+        return {}
+    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)]))
+    return {"dur": round(d + 0.8, 2)}
+
+
 def _globe3d_plan(items: list[dict]) -> None:
     """Har savolga kamera rejasi (item["plan"]) va kerak bo'lsa sun'iy yo'ldosh mozaikasi."""
     OUT.mkdir(exist_ok=True)
@@ -282,6 +302,9 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
     style = dict(STYLE, globe=False, labels=False) if mode in ("viloyat", "tuman") else STYLE
     quiz = {"title": cfg["title"], "handle": handle, "items": items, "style": style, "names": _names(), "promo": PROMO,
             "mode": {"poytaxt": "capital", "globus_poytaxt": "capital", "viloyat": "region", "stadion": "stadium"}.get(mode, mode)}
+    ad = _ad_config()
+    if ad is not None:
+        quiz["ad"] = ad
     if cfg.get("subtitle"):
         quiz["subtitle"] = cfg["subtitle"]
     if mode == "viloyat":
@@ -336,7 +359,7 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
 
     sys.path.insert(0, str(GEN))
     from sfx import build as build_sfx
-    duration = build_sfx(str(events), str(sfx), voice_wav, answers, outro_wav)
+    duration = build_sfx(str(events), str(sfx), voice_wav, answers, outro_wav, to_wav(_ad_voice(), "reklama") if AD_ON and _ad_voice() else None)
 
     final = OUT / f"geoilm_{mode}_{stamp}.mp4"
     # fon musiqasi: avval music/<mode>/ yoki music/ dagi o'z treklaring, bo'lmasa — original trek generatsiya qilinadi
@@ -350,7 +373,9 @@ def build_video(mode: str, items: list[dict], handle="@geoilm") -> Path:
         track, vol = OUT / "music.wav", 0.20
         gen_music("sport" if mode == "futbolchi" else "geo", duration + 1, str(track), random.randrange(10**6))
         print("Musiqa: original generatsiya")
-    filt = (f"[2:a]volume={vol},afade=t=in:d=1,afade=t=out:st={max(0, duration - 2):.2f}:d=2[m];"
+    ad = json.loads(events.read_text(encoding="utf-8")).get("ad")   # reklamaning o'z kuyi bor — fon musiqasi shu payt pasayadi
+    duck = f",volume=0.12:enable='between(t,{ad['t']:.2f},{ad['t'] + ad['d']:.2f})'" if ad else ""
+    filt = (f"[2:a]volume={vol}{duck},afade=t=in:d=1,afade=t=out:st={max(0, duration - 2):.2f}:d=2[m];"
             f"[1:a][m]amix=inputs=2:duration=first:normalize=0[a]")
     _run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", sfx, "-stream_loop", "-1", "-i", track,
           "-filter_complex", filt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
