@@ -43,7 +43,7 @@ jobs:
           cd .. && HIST_SEC=6 python tools/mix.py long out/c00.events.json out/mix.wav
           ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 12M -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart out/Bob_al_Mandab_1080p.mp4
           ls -la out/Bob_al_Mandab_1080p.mp4
-          TH=$(python -c "import json,re;js=open('js/film.js').read();G=json.loads(re.search(r'const GAP = (\[[^\]]+\])',js).group(1));S=json.load(open('voice/timing.json'))['sections'];print(round(G[0]+S[0]['dur']+G[1]+S[1]['dur']+0.6,2))")
+          TH=$(python -c "import json,re;js=open('js/film.js').read();G=json.loads(re.search(r'const GAP = (\[[^\]]+\])',js).group(1));S=json.load(open('voice/timing.json'))['sections'];print(round(G[0]+S[0]['dur']+G[1]+S[1]['dur']-1.2,2))")
           node tools/render.js stills out/th "" $TH && cp out/th/*.jpg out/thumb.jpg
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/Bob_al_Mandab_1080p.mp4)
           VB=$(python -c "print(int(46*8*1024/$D - 96))")
@@ -52,7 +52,7 @@ jobs:
       - name: Release
         run: |
           gh release delete bob-full -y --cleanup-tag 2>/dev/null || true
-          gh release create bob-full out/Bob_al_Mandab_1080p.mp4 out/thumb.jpg --title "Bob al-Mandab kanali — tayyor video" --notes "YouTube'ga qo'lda yuklash uchun 1080p fayl va muqova."
+          gh release create bob-full out/Bob_al_Mandab_1080p.mp4 out/thumb.jpg --title "Bob al-Mandab — tayyor video" --notes "YouTube'ga qo'lda yuklash uchun 1080p fayl va muqova."
       - name: Botga
         run: python tools/tg_send.py out/thumb.jpg chapters.json out/preview.mp4 "https://github.com/${{ github.repository }}/releases/download/bob-full/Bob_al_Mandab_1080p.mp4"
       - name: Xato
