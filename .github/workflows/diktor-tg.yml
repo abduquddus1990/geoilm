@@ -1,0 +1,17 @@
+name: Diktor matnini botga yuborish
+on:
+  workflow_dispatch:
+    inputs:
+      files: { description: "diktor.txt fayllari (bo'sh joy bilan)", required: true, default: "episodes/suvaysh/diktor.txt episodes/bob-al-mandab/diktor.txt" }
+permissions: { contents: read }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      FILES: ${{ inputs.files }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python uzun/tools/diktor_tg.py $FILES
