@@ -3,6 +3,7 @@ t=json.load(open('/home/claude/geoilm/episodes/suvaysh/tts.json')); t=[re.sub(r'
 def r(k,a,b):
     assert a in t[k-1],(k,a); t[k-1]=t[k-1].replace(a,b)
 r(3,"Har kuni bu yerdan ellik-oltmishta kema o'tadi, ularning har biri bilan milliardlab dollarlik yuk.","Ikki ming yigirma uchinchi yilda bu yerdan har kuni yetmishdan ortiq kema o'tgan. Ular bilan birga — milliardlab dollarlik yuk.")
+r(4,"olti ming besh yuz kilometr","olti yarim ming kilometr")
 r(5,"Bu Misr uchun eng katta valyuta manbai.","Bu Misrning eng katta valyuta manbalaridan biri.")
 r(6,"haydaldi, ularning ko'pi qaytib kelmadi.","haydaldi. Minglab odam uyiga qaytib kelmadi.")
 r(6,"Olti yil o'tib qarzga","Qarzga")          # ovozda 'O'n yil o'tib' deyilgan — kesildi

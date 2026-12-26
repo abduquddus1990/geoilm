@@ -2,8 +2,6 @@ name: Suvaysh — to'liq video (Hormuz dvigateli, parallel render, YouTube)
 on:
   workflow_dispatch:
     inputs:
-      voice: { description: "ElevenLabs Voice ID (alhimik1)", required: false, default: "lULnr0IF02wXmcO71zJN" }
-      publish: { description: "none (faqat botga — egasi o'zi yuklaydi) | auto | now | ISO-UTC", required: false, default: "none" }
       only_prep: { description: "faqat tayyorlov + QA kadrlar (render yo'q)", type: boolean, default: false }
 permissions:
   contents: write
@@ -19,7 +17,6 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       thumb: ${{ steps.plan.outputs.thumb }}
     env:
-      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       GH_TOKEN: ${{ github.token }}
     defaults: { run: { working-directory: episodes/suvaysh } }
     steps:
@@ -31,20 +28,9 @@ jobs:
       - name: Paketlar
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
-          pip install -q numpy requests pillow
+          pip install -q numpy scipy requests pillow
           npm install --silent
           npx playwright install --with-deps chromium > /dev/null
-      - name: Sentinel-2 yamoqlari
-        run: |
-          mkdir -p assets/raw/tiles
-          [ -f assets/tex/region_z8.jpg ] || python tools/tiles.py assets/tex/region_z8.jpg 8 26 42 23 34 180
-          [ -f assets/tex/strait_z10.jpg ] || python tools/tiles.py assets/tex/strait_z10.jpg 10 31.8 33.0 29.6 31.45 720
-          [ -f assets/tex/island_z13.jpg ] || python tools/tiles.py assets/tex/island_z13.jpg 13 32.2 32.62 29.95 30.48 4000
-          rm -rf assets/raw/tiles
-      - name: Arxiv suratlari (Commons)
-        run: python tools/getimg.py
-      - name: Ovoz (ElevenLabs, 18 bo'lim)
-        run: python tools/el_sections.py tts.json "${{ inputs.voice }}"
       - name: Reja
         id: plan
         run: python tools/plan.py
@@ -52,8 +38,8 @@ jobs:
         id: commit
         run: |
           cd ../.. && git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
-          git add -f episodes/suvaysh/voice episodes/suvaysh/assets/tex/region_z8.jpg episodes/suvaysh/assets/tex/strait_z10.jpg episodes/suvaysh/assets/tex/island_z13.jpg episodes/suvaysh/assets/img episodes/suvaysh/chapters.json uzun/state/elevenlabs_usage.json
-          git commit -qm "Suvaysh: ovoz, yamoqlar, suratlar" || true
+          git add -f episodes/suvaysh/voice episodes/suvaysh/assets/img episodes/suvaysh/chapters.json
+          git commit -qm "Suvaysh: boblar" || true
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
       - name: QA kadrlar
@@ -109,51 +95,8 @@ jobs:
   assemble:
     needs: [prep, render]
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env:
-      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
-      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-      GH_TOKEN: ${{ github.token }}
-    defaults: { run: { working-directory: episodes/suvaysh } }
+    permissions: { actions: write }
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ needs.prep.outputs.sha }}" }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - name: Paketlar
-        run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
-          pip install -q numpy requests pillow
-          npm install --silent
-          npx playwright install --with-deps chromium > /dev/null
-      - uses: actions/download-artifact@v4
-        with: { path: episodes/suvaysh/out, merge-multiple: true }
-      - name: Ulash + tovush
-        run: |
-          cd out && ls c*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt && cat list.txt | wc -l
-          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy silent.mp4
-          cd .. && HIST_SEC=6 python tools/mix.py long out/c00.events.json out/mix.wav
-          ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart out/suvaysh.mp4
-          ffprobe -v error -show_entries format=duration:format=size -of default=nw=1 out/suvaysh.mp4
-          node tools/render.js stills out/th "" ${{ needs.prep.outputs.thumb }} && cp out/th/*.jpg out/thumb.jpg
-          python -c "from PIL import Image; Image.open('out/thumb.jpg').convert('RGB').save('out/thumb.jpg', quality=88)"
-          ffmpeg -y -v error -i out/suvaysh.mp4 -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 128k -movflags +faststart out/suvaysh_720p.mp4
-      - name: Release
-        run: |
-          gh release delete suvaysh-full -y --cleanup-tag 2>/dev/null || true
-          gh release create suvaysh-full out/suvaysh_720p.mp4 out/thumb.jpg --title "Suvaysh kanali — to'liq video" --notes "1080p asl nusxa YouTube'ga yuklandi; bu yerda 720p ko'rik nusxasi."
-      - name: YouTube
-        if: ${{ inputs.publish != 'none' }}
-        run: python tools/yt_upload.py out/suvaysh.mp4 out/thumb.jpg chapters.json "${{ inputs.publish }}"
-      - name: Xato
-        if: failure()
-        run: |
-          T="${GEOILM_BOT_TOKEN:-$TG_BOT_TOKEN}"
-          curl -s "https://api.telegram.org/bot$T/sendMessage" --data-urlencode chat_id="$TG_ADMIN_CHAT_ID" --data-urlencode text="⛔ Suvaysh to'liq videoda xato: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
+      - name: Yig'ish va botga yuborishni boshlash
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/suvaysh-assemble.yml/dispatches -f ref=main -f 'inputs[run_id]=${{ github.run_id }}' -f 'inputs[sha]=${{ needs.prep.outputs.sha }}'
