@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests && python uzun/tools/fetch_inbox.py && cd out && zip -q ../ovoz.zip * && cd .. && gh release create ovoz-xom-${{ github.run_id }} ovoz.zip --draft --title "Xom ovoz (yopiq)" --notes ""
-      - run: pip install -q faster-whisper 'av<14' && python uzun/tools/inbox_whisper.py && gh release upload ovoz-xom-${{ github.run_id }} tr.json
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q faster-whisper numpy && python uzun/tools/inbox_whisper.py && gh release upload ovoz-xom-${{ github.run_id }} tr.json
