@@ -43,3 +43,19 @@ for host, name, i in ids:
     # Bo'sh yuklash seansi: video yuborilmaydi va e'lon qilinmaydi, 24 soatda o'zi o'chadi
     r = requests.post(f"https://{host}/{VER}/{i}/media", data={"media_type": "REELS", "upload_type": "resumable", "access_token": T.strip()}, timeout=30)
     print("    yuklash seansi (resumable) ->", "ochildi" if r.ok else err(r.json()))
+
+# Unified Login (EAA token, /me — tizim foydalanuvchisi): akkauntlar shu yerda ko'rinadi
+print("\n[Unified Login]")
+for v in ("v23.0", "v25.0", "v27.0", ""):
+    base = f"https://{FB}/{v}/".replace("//me", "/me") if v else f"https://{FB}/"
+    q = lambda path, **p: (lambda r: (r.ok, r.json()))(requests.get(base + path, params={**p, "access_token": T.strip()}, timeout=30))
+    ok, j = q("me/assigned_instagram_accounts", fields="id,username")
+    print(f"{v or 'standart'} akkauntlar:", [(x.get("username"), mask(x["id"]), "SECRETGA MOS" if x["id"] == U.strip() else "secretdan farqli") for x in j.get("data", [])] if ok else err(j))
+    for x in (j.get("data", []) if ok else []):
+        ok2, l = q(f"{x['id']}/content_publishing_limit", fields="quota_usage,config")
+        print("   joylash limiti:", l.get("data") if ok2 else err(l))
+        r = requests.post(base + f"{x['id']}/media", data={"media_type": "REELS", "upload_type": "resumable", "access_token": T.strip()}, timeout=30)
+        print("   yuklash seansi (resumable):", "ochildi" if r.ok else err(r.json()))
+ok, j = get(FB, "debug_token", input_token=T.strip())
+d = j.get("data", {})
+print("Token:", {"turi": d.get("type"), "ilova": d.get("application"), "muddati": d.get("expires_at"), "ma'lumot muddati": d.get("data_access_expires_at"), "akkauntlar": [(g["scope"], [mask(i) for i in g.get("target_ids", [])]) for g in d.get("granular_scopes", [])]} if ok else err(j))
