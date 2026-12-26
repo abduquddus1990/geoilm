@@ -130,7 +130,7 @@ const globeU = {
   tP0: { value: null }, tP1: { value: null }, tP2: { value: null }, tL0: { value: null }, tL1: { value: null },
   b0: { value: new THREE.Vector4(36, 50, 9, 20) }, b1: { value: new THREE.Vector4(42.4, 43.7, 11.4, 13.0) }, b2: { value: new THREE.Vector4(43.18, 43.58, 12.45, 12.85) },
   b3: { value: new THREE.Vector4(42.98, 43.24, 11.46, 11.68) }, b4: { value: new THREE.Vector4(44.75, 45.25, 12.62, 13.0) }, b5: { value: new THREE.Vector4(26, 42, 23, 34) },
-  tP3: { value: null }, tP4: { value: null }, tP5: { value: null },
+  b6: { value: new THREE.Vector4(28, 60, 2, 26) }, tP6: { value: null }, tP3: { value: null }, tP4: { value: null }, tP5: { value: null },
   po: { value: new THREE.Vector3() }, lowK: { value: 0 },
   tM0: { value: null }, tM1: { value: null }, tM2: { value: null }, tM3: { value: null },
   hc: { value: hlColor }, ha: { value: hlAmt },
@@ -148,7 +148,7 @@ const globeMat = new THREE.ShaderMaterial({
     uniform vec4 b0, b1, b2; uniform vec3 po; uniform vec3 hc[12]; uniform float ha[12];
     uniform vec3 sunDir, camPos, dimC; uniform float lowK, nightK, specK, hazeK, dayK, dimA, dimR;
     varying vec2 vUv; varying vec3 vN; varying vec3 vW;
-    uniform sampler2D tL0, tL1, tP3, tP4, tP5; uniform vec4 b3, b4, b5;
+    uniform sampler2D tL0, tL1, tP3, tP4, tP5, tP6; uniform vec4 b3, b4, b5, b6;
     // cho'l: oq-sariq kuyib ketgan joylar iliq qum rangiga, suv chuqurroq ko'kka
     vec3 toneP(vec3 c){
       float l = dot(c, vec3(0.30, 0.59, 0.11));
@@ -173,6 +173,7 @@ const globeMat = new THREE.ShaderMaterial({
       { float l0 = dot(day, vec3(0.30, 0.59, 0.11)); float dz = (1.0 - water) * smoothstep(0.015, 0.07, day.r - day.b) * smoothstep(0.10, 0.34, l0);
         day = mix(day, vec3(0.47, 0.315, 0.175) * (0.42 + 0.62 * l0) + (day - l0) * 0.25, dz * 0.85); }
       vec4 p;
+      p = patchC(tP6, b6, lo, la); p.a *= mix(1.0 - water, 1.0, lowK); day = mix(day, toneP(p.rgb), p.a * po.x);
       p = patchC(tP5, b5, lo, la); p.a *= mix(1.0 - water, 1.0, lowK); day = mix(day, toneP(p.rgb), p.a * po.x);
       p = patchC(tP0, b0, lo, la); p.a *= mix(texture2D(tL0, clamp(puv(b0, lo, la), 0.0, 1.0)).r, 1.0, lowK); day = mix(day, toneP(p.rgb), p.a * po.x);
       p = patchC(tP1, b1, lo, la); p.a *= mix(texture2D(tL1, clamp(puv(b1, lo, la), 0.0, 1.0)).r, 1.0, lowK); day = mix(day, toneP(p.rgb), p.a * po.y);
@@ -479,7 +480,7 @@ const cta9 = el(`<div class="k">dunyo savdo yoʻllari</div><div class="t shadow"
 
 // ───────── 10 ─────────
 const pJi = mkPin('JIBUTI', '', 'big', '#E9A23B'), l10a = lower('nefti yoʻq davlat', `lekin uning ${A('manzili')} bor`);
-const BASES = [['AQSH', 'Lemonnye lageri', [43.150, 11.541], '#5CC8EC', ''], ['XITOY', 'Doraleh · 2017', [43.062, 11.590], '#EF4B4B', 'left'], ['FRANSIYA', '', [43.166, 11.553], '#A6B8FF', ''], ['YAPONIYA', '', [43.137, 11.548], '#F3E2BE', 'left'], ['ITALIYA', '', [43.160, 11.527], '#4FD18B', '']];
+const BASES = [['AQSH', 'Lemonnye lageri', [43.158, 11.541], '#5CC8EC', ''], ['XITOY', 'Doraleh · 2017', [43.062, 11.590], '#EF4B4B', 'left'], ['FRANSIYA', '', [43.150, 11.558], '#A6B8FF', ''], ['YAPONIYA', '', [43.139, 11.549], '#F3E2BE', 'left'], ['ITALIYA', '', [43.134, 11.536], '#4FD18B', 'left']];
 const baseEls = BASES.map(b => mkPin(b[0], b[1], b[4], b[3]));
 const f10 = full('assets/img/f_lemonnye.jpg'), s10a = stat('$63 <small>mln</small>', 'yiliga · AQSh', '#5CC8EC'), s10b = stat('≈$20 <small>mln</small>', 'yiliga · Xitoy', '#EF4B4B', Y2);
 const l10b = lower('2017-yil', `Xitoyning xorijdagi ${RED('birinchi')} harbiy bazasi`), m10 = el('≈ 10 km', 'measure shadow');
@@ -701,7 +702,7 @@ const CAM = [
   K(S0(12) - 0.4, 43.0, 15.0, 0.62, { tilt: 12, ox: .1 }),
   K(T(12, 'vertolyotdan'), 41.6, 14.6, 0.24, { tilt: 24, ox: .06 }),
   K(T(12, 'Keyingi', -0.2), 41.8, 14.6, 0.36, { tilt: 18, ox: .1 }),
-  K(T(12, 'Tortasi'), 43.0, 13.6, 0.44, { tilt: 16, ox: .14 }),
+  K(T(12, 'Torttasi'), 43.0, 13.6, 0.44, { tilt: 16, ox: .14 }),
   K(T(12, 'Amerika', 0.4), 43.4, 13.8, 0.50, { tilt: 14, ox: .14 }),
   K(T(12, 'Ummon', -0.6), 50, 17.5, 1.35),
   K(T(12, 'Lekin'), 48, 16.5, 1.2),
@@ -711,10 +712,10 @@ const CAM = [
   K(T(13, 'Yevropa', -0.4), 43.2, 13.0, 0.20, { tilt: 26, ox: .1 }),
   K(T(13, 'aloqaning', 0.2), 36, 25, 3.4, { ox: .14 }),
   K(T(13, 'ikki ming'), 40, 21, 2.8, { ox: .14 }),
-  K(T(13, 'Rubimar', 0.3), 43.10, 12.95, 0.036, { tilt: 42, hd: -10 }),
-  K(T(13, 'Amerika', -0.2), 43.02, 13.10, 0.028, { tilt: 46, hd: -18 }),
-  K(T(13, 'kabelni', 0.4), 42.95, 13.22, 0.020, { tilt: 50, hd: -26 }),
-  K(T(13, 'Bitta langar', 0.4), 42.95, 13.22, 0.022, { tilt: 46, hd: -26 }),
+  K(T(13, 'Rubimar', 0.3), 43.19, 12.92, 0.036, { tilt: 42, hd: -10 }),
+  K(T(13, 'Amerika', -0.2), 43.12, 13.08, 0.028, { tilt: 46, hd: -18 }),
+  K(T(13, 'kabelni', 0.4), 43.05, 13.19, 0.020, { tilt: 50, hd: -26 }),
+  K(T(13, 'Bitta langar', 0.4), 43.04, 13.2, 0.022, { tilt: 46, hd: -26 }),
   K(T(13, 'va uch'), 40, 22, 3.2),
   K(S1(13), 42, 22, 3.4),
   K(S0(14) - 0.4, 55, 26, 0.95, { ox: .08 }),
@@ -823,7 +824,7 @@ function drawR(key, a, b, op = 0.9, fop = 1, drawDur = 1.6) {
   if (FL[key]) FL[key].update(flowT(NOW), o * fop * prog(NOW, a + drawDur * 0.6, a + drawDur + 0.4));
 }
 const MOS = [37.62, 55.75], WAS = [-77.04, 38.9], LON = [-0.12, 51.5], BOM = [72.88, 19.07], MAL = [14.5, 35.9], PS = [32.3, 31.27];
-const RUBY = [[43.42, 12.50], [43.30, 12.66], [43.18, 12.84], [43.05, 13.04], [42.96, 13.22], [42.94, 13.34]];
+const RUBY = [[43.42, 12.50], [43.33, 12.64], [43.24, 12.82], [43.14, 13.04], [43.03, 13.22], [42.98, 13.34]];
 let rubyPath = null;
 function buildObjects() {
   rbShip = mkShip(2); shipPath = slerpPath(LANE.slice(3, -2), 1.0, 0.01); rubyPath = slerpPath(RUBY, 1.0, 0.01);
@@ -832,7 +833,7 @@ function buildObjects() {
   LN.width = makeLine([NARROW.a, NARROW.b], 0xE9A23B, 5, { r: 1.00006, step: 0.01 });
   LN.east = makeLine(EASTCH, 0xEF6B5B, 7, { r: 1.00006, step: 0.004 }); LN.west = makeLine(WESTCH, 0x4FD18B, 9, { r: 1.00006, step: 0.004 });
   LN.tin = makeLine(TSS_IN, 0xE9A23B, 4, { r: 1.00005, step: 0.004 }); LN.tout = makeLine(TSS_OUT, 0x7FE3FF, 4, { r: 1.00005, step: 0.004 });
-  LN.rift = makeLine(RIFT, 0xFF7A3C, 9, { step: 0.05 }); LN.base = makeLine([[43.150, 11.541], [43.062, 11.590]], 0xE9A23B, 4, { r: 1.00004, step: 0.002 });
+  LN.rift = makeLine(RIFT, 0xFF7A3C, 9, { step: 0.05 }); LN.base = makeLine([[43.158, 11.541], [43.062, 11.590]], 0xE9A23B, 4, { r: 1.00004, step: 0.002 });
   FL.cur = new Flow([slerpPath(offsetLine(WESTCH, 0.03), 1.00006, 0.004), slerpPath(WESTCH, 1.00006, 0.004), slerpPath(offsetLine(WESTCH, -0.03), 1.00006, 0.004), slerpPath(EASTCH, 1.00006, 0.004)], { n: 90, color: 0x9FE8FF, size: 7, speed: 0.10, trail: 14, trailGap: 0.00009, seed: 9 });
   route('capeR', [[50, 13], [51.5, 9], [46, -2], [42, -16], [36, -30], [26, -35.6], [18.4, -35], [12, -24], [6, -8], [-6, 2], [-15.5, 8.5], [-18.5, 16], [-17.5, 26], [-12.5, 34], [-9.8, 38.5], [-9.8, 43], [-5.5, 48.5], [1.7, 51], [4.1, 51.95]], 0xEF6B5B, 4, { n: 70, size: 8, speed: 0.016, trail: 10, trailGap: 0.004 }, { step: 0.2 });
   route('redsea', [[32.56, 29.9], [33.9, 27.6], [37.0, 23.4], ...LANE.slice(0, 11)], 0xE9A23B, 4, { n: 60, size: 8, speed: 0.02 }, { step: 0.1 });
@@ -993,7 +994,7 @@ function render(tt) {
     const a = T(3, 'Arabchada'), b = T(3, 'mandab'), c = T(3, 'Birinchi'), d = T(3, 'bu yerda'), e = T(3, 'Ikkinchisi'), f = T(3, 'Goyo'), g = T(3, 'Arabistonni'), h = T(3, 'Darvoza osh');
     pinA(pBabA, P.bab, S0(3), c); up(s3a, a, c - 0.1); up(s3b, b, c - 0.1);
     up(l3a, c, e - 0.1); FL.cur.update(ft, W_(d - 0.4, e + 0.3, .6, .6), { sizeK: 1.1 });
-    if (t > d && t < e + 0.4) { const p = prog(t, d, e + 0.4); lakeShips.slice(0, 3).forEach((s, i) => { const x = 43.345 + i * 0.03 + p * 0.004, y = 12.60 + i * 0.022; const w = Math.sin(t * 0.9 + i) * 0.3; putShip(s, ll2v(x, y), ll2v(x + 0.02 * Math.cos(2.3 + i + w), y + 0.02 * Math.sin(2.3 + i + w)), clamp(h_ * 0.05, 0.0002, 0.0012), false); }); }
+    if (t > d && t < e + 0.4) { const p = prog(t, d, e + 0.4); lakeShips.slice(0, 3).forEach((s, i) => { const x = 43.345 + i * 0.03 + p * 0.004, y = 12.60 - i * 0.02; const w = Math.sin(t * 0.9 + i) * 0.3; putShip(s, ll2v(x, y), ll2v(x + 0.02 * Math.cos(2.3 + i + w), y + 0.02 * Math.sin(2.3 + i + w)), clamp(h_ * 0.05, 0.0002, 0.0012), false); }); }
     up(l3b, e, f - 0.1); up(l3c, f, h - 0.2); sepia = Math.max(sepia, 0.55 * W_(e, S1(3) + 0.6, 1, 1));
     setLine(LN.rift, W_(T(3, 'dahshatli'), h + 0.6, .3, .8), eo(prog(t, T(3, 'dahshatli'), g + 0.8)));
     const z = T(3, 'zilzila'); flashO = Math.max(flashO, 0.45 * (t >= z ? 1 - prog(t, z, z + 0.6) : 0));
@@ -1035,7 +1036,7 @@ function render(tt) {
   if (t > S0(7) - 2 && t < S1(7) + 2) {
     const a = S0(7), b = T(7, 'bir ming'), c = T(7, 'Adan'), d = T(7, 'Qarshi'), e = T(7, 'Dahlak'), f = T(7, 'Shunday'), g = T(7, 'Vashington');
     setHL('RUS', 0.55 * W_(a - 0.5, c), 0xEF4B4B); setHL('YEM', 0.5 * W_(a, c + 1), 0xEF4B4B); drawR('mosAden', a + 0.4, c + 1, 1, 1, 1.6); pinA(pMo, MOS, a, c); pinA(pAd7, P.aden, c - 0.6, d + 0.6); up(l7a, a, b + 0.6);
-    if (t > c - 0.5 && t < d + 1) lakeShips.slice(0, 4).forEach((s, i) => putShip(s, ll2v(44.965 + i * 0.011, 12.775 + i * 0.004), ll2v(44.99 + i * 0.011, 12.80 + i * 0.004), clamp(h_ * 0.04, 0.0002, 0.0009), false));
+    if (t > c - 0.5 && t < d + 1) lakeShips.slice(0, 4).forEach((s, i) => putShip(s, ll2v(44.925 + i * 0.013, 12.79 + i * 0.004), ll2v(44.95 + i * 0.013, 12.795 + i * 0.004), clamp(h_ * 0.04, 0.0002, 0.0009), false));
     drawR('mosDah', d + 0.4, f + 0.6, 1, 1, 1.4); pinA(pDa7, P.dahlak, e, g); setHL('ETH', 0.4 * W_(T(7, 'Efiopiyaga'), f), 0xEF4B4B); setHL('ERI', 0.45 * W_(T(7, 'Efiopiyaga'), g), 0xEF4B4B);
     pinA(pAd7, P.aden, f + 0.8, g + 0.2); setHL('YEM', 0.5 * W_(f, g), 0xEF4B4B); up(l7b, f, g - 0.1);
     setHL('USA', 0.5 * W_(g, S1(7) + 1), 0x5CC8EC); setHL('OMN', 0.6 * W_(T(7, 'Ummon'), S1(7) + 1), 0x5CC8EC); pinA(pOm, [57.5, 21], T(7, 'Ummon'), S1(7) + 1); pinA(pDg, [72.4, -7.3], T(7, 'Hind'), S1(7) + 1); drawR('dgOm', T(7, 'Ummon'), S1(7) + 1, 1, 1, 1.4); drawR('dgBab', T(7, 'Hind'), S1(7) + 1, 1, 1, 1.4); up(l7c, g, S1(7) + 0.6);
@@ -1074,7 +1075,7 @@ function render(tt) {
   }
   // ═════════ 12. HUSIYLAR ═════════
   if (t > S0(12) - 2 && t < S1(12) + 2) {
-    const a = S0(12), b = T(12, 'Yamandagi'), c = T(12, 'Gelaksi'), d = T(12, 'Ular buni'), e = T(12, 'Keyingi'), f = T(12, 'Tortasi'), g = T(12, 'Amerika'), h2 = T(12, 'ikki ming yigirma beshinchi'), i = T(12, 'Lekin');
+    const a = S0(12), b = T(12, 'Yamandagi'), c = T(12, 'Gelaksi'), d = T(12, 'Ular buni'), e = T(12, 'Keyingi'), f = T(12, 'Torttasi'), g = T(12, 'Amerika'), h2 = T(12, 'ikki ming yigirma beshinchi'), i = T(12, 'Lekin');
     YR(y12, a, c - 0.2, '19-noyabr, 2023', 'Qizil dengiz'); setHL('YEM', 0.55 * W_(b - 0.5, h2 + 1), 0xEF4B4B); pinA(pYe12, [44.2, 15.4], b, h2);
     FULL(f12, t, c - 0.5, d + 0.1, 1.02, 1.12, 20, '«Galaxy Leader» · 2006-yilgi surat · Wikimedia Commons (jamoat mulki)'); up(l12a, c - 0.1, d - 0.1); up(l12b, d + 0.1, e - 0.1);
     hitEls.forEach((h, k) => pinA(h, HITS[k], e + 0.4 + k * 0.22, g + 0.3, .15, .4)); up(s12a, T(12, 'yuzdan'), g - 0.1); up(s12b, f, g - 0.1); laneOp.push(0.6 * W_(d, g));
@@ -1163,7 +1164,7 @@ function buildCues() {
   cue(T(8, 'Misr'), 'boom', -6); cue(T(8, 'tosdi'), 'hit', -6); cue(T(8, 'Eylat'), 'ping', -16); cue(T(8, 'Suvayshni yopish'), 'boom', -8);
   ['Amerika', 'Xitoy', 'Frantsiya', 'Yaponiya', 'Italiya'].forEach(n => cue(T(10, n), 'ping', -15)); cue(T(10, 'oltmish'), 'hit', -12); cue(T(10, 'Xitoy ikki'), 'whoosh', -15);
   cue(T(11, 'ayrildi', -0.3), 'hit', -8); cue(T(11, 'qariyb'), 'hit', -12); cue(T(11, 'bitta'), 'port', -20);
-  cue(T(12, 'Gelaksi', -0.4), 'alarm', -20, 2.5); for (let i = 0; i < 12; i++) cue(T(12, 'Keyingi', 0.4 + i * 0.22), 'blip', -19); cue(T(12, 'Tortasi'), 'boom', -8); cue(T(12, 'Amerika', -0.1), 'boom', -6); cue(T(12, 'toxtatdi', -0.4), 'hit', -10);
+  cue(T(12, 'Gelaksi', -0.4), 'alarm', -20, 2.5); for (let i = 0; i < 12; i++) cue(T(12, 'Keyingi', 0.4 + i * 0.22), 'blip', -19); cue(T(12, 'Torttasi'), 'boom', -8); cue(T(12, 'Amerika', -0.1), 'boom', -6); cue(T(12, 'toxtatdi', -0.4), 'hit', -10);
   for (let i = 0; i < 5; i++) cue(S0(13) + 0.3 + i * 0.25, 'blip', -20); cue(T(13, 'uchta'), 'hit', -7); cue(T(13, 'uzgan'), 'alarm', -22, 2);
   cue(T(14, 'tosilgach'), 'hit', -9); cue(T(14, 'sakkiz'), 'hit', -12); cue(T(14, 'qamal'), 'hit', -8); cue(T(14, 'on birinchi'), 'alarm', -20, 2.5); cue(T(14, 'Perim'), 'boom', -4);
   cue(T(15, 'noyabrda'), 'horn', -16); cue(T(15, 'Saudiya'), 'hit', -12); ['Saudiyaning', 'Misr', 'Amerika', 'Rossiya', 'Xitoy'].forEach(n => cue(T(15, n), 'ping', -17));
@@ -1176,13 +1177,13 @@ function buildCues() {
 (async () => {
   topo = await (await fetch('node_modules/world-atlas/countries-50m.json')).json();
   countries = topojson.feature(topo, topo.objects.countries).features;
-  const [day, night, spec, cl, st, p0, p1, p2, p3, p4, p5] = await Promise.all([
+  const [day, night, spec, cl, st, p0, p1, p2, p3, p4, p5, p6] = await Promise.all([
     tex('assets/tex/day.jpg'), tex('assets/tex/night.jpg'), tex('assets/tex/spec.jpg', false), tex('assets/tex/clouds.jpg', false), tex('assets/tex/stars.jpg'),
-    tex('assets/tex/region_z9.jpg'), tex('assets/tex/strait_z12.jpg'), tex('assets/tex/perim_z14.jpg'), tex('assets/tex/jibuti_z14.jpg'), tex('assets/tex/adan_z13.jpg'), tex('assets/tex/shimol_z9.jpg')]);
-  globeU.tP3.value = p3; globeU.tP4.value = p4; globeU.tP5.value = p5;
+    tex('assets/tex/region_z9.jpg'), tex('assets/tex/strait_z12.jpg'), tex('assets/tex/perim_z14.jpg'), tex('assets/tex/jibuti_z14.jpg'), tex('assets/tex/adan_z13.jpg'), tex('assets/tex/shimol_z9.jpg'), tex('assets/tex/keng_z8.jpg')]);
+  globeU.tP3.value = p3; globeU.tP4.value = p4; globeU.tP5.value = p5; globeU.tP6.value = p6;
   globeU.tDay.value = day; globeU.tNight.value = night; globeU.tSpec.value = spec;
   globeU.tP0.value = p0; globeU.tP1.value = p1; globeU.tP2.value = p2; cloudU.tC.value = cl; starsMat.map = st; starsMat.needsUpdate = true;
-  for (const t of [p0, p1, p2, p3, p4, p5]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; }
+  for (const t of [p0, p1, p2, p3, p4, p5, p6]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; }
   const t10 = await (await fetch('node_modules/world-atlas/countries-10m.json')).json(); const land10 = topojson.merge(t10, t10.objects.countries.geometries);
   globeU.tL0.value = landMask(land10, globeU.b0.value, 4096); globeU.tL1.value = landMask(land10, globeU.b1.value, 4096);
   const m = maskTextures(); globeU.tM0.value = m[0]; globeU.tM1.value = m[1]; globeU.tM2.value = m[2]; globeU.tM3.value = m[3];
