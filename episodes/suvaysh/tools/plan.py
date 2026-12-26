@@ -14,7 +14,7 @@ chap = [[0, "Kirish"]] + [[round(SEC[i][0] - GAP[i], 1), CHAP[i]] for i in range
 json.dump(chap, open(os.path.join(ROOT, "chapters.json"), "w"), ensure_ascii=False)
 CH = int(os.environ.get("CHUNK", "0")) or max(15, math.ceil(END / 20)); n = math.ceil(END / CH)
 chunks = [{"k": f"{i:02d}", "a": i * CH, "b": min(END, (i + 1) * CH)} for i in range(n)]
-thumb = SEC[1][0] + SEC[1][1] - 0.6
+thumb = SEC[1][0] + SEC[1][1] - 1.2   # sarlavha to'liq ko'ringan payt
 print(f"Davomiylik {END/60:.2f} daq · {n} bo'lak · muqova {thumb:.1f}s")
 out = os.environ.get("GITHUB_OUTPUT")
 if out:
