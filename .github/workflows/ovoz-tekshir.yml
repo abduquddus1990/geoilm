@@ -1,0 +1,11 @@
+name: Ovozdagi shubhali joylarni tekshirish
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GEOILM_BOT_TOKEN: "${{ secrets.GEOILM_BOT_TOKEN }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q requests faster-whisper numpy && python uzun/tools/fetch_inbox.py && python uzun/tools/check_reads.py
