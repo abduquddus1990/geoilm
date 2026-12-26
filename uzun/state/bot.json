@@ -1,5 +1,5 @@
 {
- "offset": 565517249,
+ "offset": 565517251,
  "ep": {
   "2026-12-19-suvaysh": {
    "text_sent": "2026-12-18T12:26+05:00",
@@ -30,30 +30,6 @@
  "warned_token": true,
  "last_voice_series": "2026-12-19-suvaysh",
  "log": [
-  {
-   "at": "2026-12-26T17:22+05:00",
-   "chat_ok": true,
-   "kinds": [
-    "voice"
-   ],
-   "mime": "audio/ogg",
-   "name": null,
-   "size": 203628,
-   "dur": 39,
-   "file_id": "AwACAgIAAxkBAAIFtGsvsZOe0G4ydFr90GVDO-_BumaiAALjtgACxh2BSWcrFJZWeFGgPQQ"
-  },
-  {
-   "at": "2026-12-26T17:22+05:00",
-   "chat_ok": true,
-   "kinds": [
-    "voice"
-   ],
-   "mime": "audio/ogg",
-   "name": null,
-   "size": 186906,
-   "dur": 35,
-   "file_id": "AwACAgIAAxkBAAIFtWsvsZN_HQq_1gq5ObNt8-ZnteC6AALotgACxh2BSVNmh1sDuzyZPQQ"
-  },
   {
    "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
@@ -389,6 +365,30 @@
    "size": 40411,
    "dur": 7,
    "file_id": "AwACAgIAAxkBAAIF0msvsbTuyp8HH-WkAhdp6zMickulAAIztwACxh2BSbgQ19Nijt6FPQQ"
+  },
+  {
+   "at": "2026-12-26T18:20+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "text"
+   ],
+   "mime": null,
+   "name": null,
+   "size": null,
+   "dur": null,
+   "file_id": null
+  },
+  {
+   "at": "2026-12-26T18:21+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 115577,
+   "dur": 21,
+   "file_id": "AwACAgIAAxkBAAIF1msvvz9V7s5NPKklb7fqxGno6zBSAAJDtgACxh2BSdsQntC2S57MPQQ"
   }
  ],
  "inbox": {
@@ -581,6 +581,15 @@
     "mime": "audio/ogg",
     "size": 43456,
     "cap": ""
+   },
+   {
+    "mid": 1494,
+    "file_id": "AwACAgIAAxkBAAIF1msvvz9V7s5NPKklb7fqxGno6zBSAAJDtgACxh2BSdsQntC2S57MPQQ",
+    "dur": 21,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 115577,
+    "cap": ""
    }
   ],
   "bob-al-mandab": [
@@ -757,6 +766,6 @@
    }
   ]
  },
- "box": "bob-al-mandab",
+ "box": "suvaysh",
  "box_dirty": null
 }
