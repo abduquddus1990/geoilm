@@ -1,0 +1,35 @@
+name: Suvaysh — yuqori aniqlikdagi xarita va surat nomzodlari
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests pillow
+      - name: Sentinel-2 yamoqlari
+        working-directory: episodes/suvaysh
+        run: |
+          mkdir -p assets/raw/tiles
+          python tools/tiles.py assets/tex/region_z9.jpg 9 26 42 23 34 370
+          python tools/tiles.py assets/tex/strait_z12.jpg 12 31.8 33.0 29.45 31.45 2900
+          python tools/tiles.py assets/tex/island_z14.jpg 14 32.2 32.62 30.0 30.65 9000
+          rm -rf assets/raw/tiles; ls -la assets/tex
+      - run: |
+          git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
+          git add -f episodes/suvaysh/assets/tex && git commit -qm "Suvaysh: yuqori aniqlikdagi Sentinel-2 yamoqlari" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+  rasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow && python uzun/tools/commons_qidir.py episodes/suvaysh/rasm_sorov.json out
+      - run: |
+          gh release delete suvaysh-rasm -y --cleanup-tag 2>/dev/null || true
+          gh release create suvaysh-rasm out/* --title "Suvaysh: surat nomzodlari" --notes "Wikimedia Commons nomzodlari"
