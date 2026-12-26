@@ -1,5 +1,5 @@
 {
- "offset": 565517207,
+ "offset": 565517249,
  "ep": {
   "2026-12-19-suvaysh": {
    "text_sent": "2026-12-18T12:26+05:00",
@@ -31,77 +31,128 @@
  "last_voice_series": "2026-12-19-suvaysh",
  "log": [
   {
-   "at": "2026-12-20T00:40+05:00",
+   "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
    "kinds": [
     "voice"
    ],
    "mime": "audio/ogg",
    "name": null,
-   "size": 1239721,
-   "dur": 244
+   "size": 203628,
+   "dur": 39,
+   "file_id": "AwACAgIAAxkBAAIFtGsvsZOe0G4ydFr90GVDO-_BumaiAALjtgACxh2BSWcrFJZWeFGgPQQ"
   },
   {
-   "at": "2026-12-20T00:40+05:00",
+   "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
    "kinds": [
     "voice"
    ],
    "mime": "audio/ogg",
    "name": null,
-   "size": 1815826,
-   "dur": 353
+   "size": 186906,
+   "dur": 35,
+   "file_id": "AwACAgIAAxkBAAIFtWsvsZN_HQq_1gq5ObNt8-ZnteC6AALotgACxh2BSVNmh1sDuzyZPQQ"
   },
   {
-   "at": "2026-12-20T00:40+05:00",
+   "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
    "kinds": [
     "voice"
    ],
    "mime": "audio/ogg",
    "name": null,
-   "size": 155324,
-   "dur": 31
+   "size": 121020,
+   "dur": 23,
+   "file_id": "AwACAgIAAxkBAAIFtmsvsZMeWy_H9UDqls9H4tH2hLGWAALstgACxh2BSex4pVV3l0l3PQQ"
   },
   {
-   "at": "2026-12-20T01:16+05:00",
+   "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
    "kinds": [
     "voice"
    ],
    "mime": "audio/ogg",
    "name": null,
-   "size": 1239721,
-   "dur": 244,
-   "file_id": "AwACAgIAAxkBAAIEzGsmfrMQxlNSA7b4E77P94PLPQ78AAK8rgACcikxSVOnG4IzATTqPQQ"
+   "size": 195496,
+   "dur": 37,
+   "file_id": "AwACAgIAAxkBAAIFt2svsZOvUTMn7oyjVc-1oA3iC6VSAALytgACxh2BSeu17SY_Jxi6PQQ"
   },
   {
-   "at": "2026-12-20T01:16+05:00",
+   "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
    "kinds": [
     "voice"
    ],
    "mime": "audio/ogg",
    "name": null,
-   "size": 1815826,
-   "dur": 353,
-   "file_id": "AwACAgIAAxkBAAIEzWsmfrMfsajQxwzumwNVGLsI0z5wAALYrgACcikxSUWJRNsVR8dbPQQ"
+   "size": 283179,
+   "dur": 53,
+   "file_id": "AwACAgIAAxkBAAIFuGsvsZOwRs633eOyFqbJNBoPCsn_AAL7tgACxh2BSfo9FvEr93jxPQQ"
   },
   {
-   "at": "2026-12-20T01:16+05:00",
+   "at": "2026-12-26T17:22+05:00",
    "chat_ok": true,
    "kinds": [
     "voice"
    ],
    "mime": "audio/ogg",
    "name": null,
-   "size": 155324,
-   "dur": 31,
-   "file_id": "AwACAgIAAxkBAAIEzmsmfrNLGeOy2NSO2ltGJupC7jU1AALcrgACcikxSTz-Kt_d4VH1PQQ"
+   "size": 202227,
+   "dur": 38,
+   "file_id": "AwACAgIAAxkBAAIFuWsvsZPZ9ZZD9uO-POaZeJvOyUKWAAL_tgACxh2BSdrgK4WItFf4PQQ"
   },
   {
-   "at": "2026-12-26T01:58+05:00",
-   "chat_ok": false,
+   "at": "2026-12-26T17:22+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 206684,
+   "dur": 39,
+   "file_id": "AwACAgIAAxkBAAIFumsvsZMW_5jCC3qB7jHhpqRr-gXyAAIFtwACxh2BSRNom39yrfMmPQQ"
+  },
+  {
+   "at": "2026-12-26T17:22+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 49410,
+   "dur": 9,
+   "file_id": "AwACAgIAAxkBAAIFu2svsZPkN5NkZjgWaqaOmNkl1MIKAAIGtwACxh2BSerY24r5tYcePQQ"
+  },
+  {
+   "at": "2026-12-26T17:22+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 46519,
+   "dur": 8,
+   "file_id": "AwACAgIAAxkBAAIFvGsvsZNiz3lgAyPlAl_SXKrL_Un7AAIItwACxh2BSe5dzQ49o-RUPQQ"
+  },
+  {
+   "at": "2026-12-26T17:22+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 43456,
+   "dur": 8,
+   "file_id": "AwACAgIAAxkBAAIFvWsvsZPsDlK-3dfvqZh_e_VDroifAAIJtwACxh2BSbJ3j6DtAr5SPQQ"
+  },
+  {
+   "at": "2026-12-26T17:22+05:00",
+   "chat_ok": true,
    "kinds": [
     "text"
    ],
@@ -110,6 +161,602 @@
    "size": null,
    "dur": null,
    "file_id": null
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 139274,
+   "dur": 26,
+   "file_id": "AwACAgIAAxkBAAIFwGsvsbR4cDZJkyeuPwMgjy76S_xTAAIMtwACxh2BSSHJRDmlczDvPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 77023,
+   "dur": 14,
+   "file_id": "AwACAgIAAxkBAAIFwWsvsbSrkV-etBhj5_fKxG8T12d5AAIPtwACxh2BSWGsxa8TcwHPPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 171563,
+   "dur": 33,
+   "file_id": "AwACAgIAAxkBAAIFwmsvsbRbyMgMsicvp5URLwdOa-acAAIRtwACxh2BSZKGEMadW2OUPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 184242,
+   "dur": 35,
+   "file_id": "AwACAgIAAxkBAAIFw2svsbQWoM8cMOqB36BdpAfMmAqYAAITtwACxh2BSWsDLNfgXq4RPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 173841,
+   "dur": 33,
+   "file_id": "AwACAgIAAxkBAAIFxGsvsbScdBf4A2OiFkS43do6yQ3VAAIXtwACxh2BSQixLW16RvaPPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 194202,
+   "dur": 36,
+   "file_id": "AwACAgIAAxkBAAIFxWsvsbT7hCGd9zD6CJzP8_HQvDBYAAIZtwACxh2BSSupkWxkpNixPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 146002,
+   "dur": 27,
+   "file_id": "AwACAgIAAxkBAAIFxmsvsbRqaPB3ybxXifP1Xs3qTzBwAAIbtwACxh2BSa_0L35YzH2rPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 139003,
+   "dur": 26,
+   "file_id": "AwACAgIAAxkBAAIFx2svsbSxNMiS39PMGadg07JEoO3EAAIdtwACxh2BSewwrqQlxTyjPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 39382,
+   "dur": 7,
+   "file_id": "AwACAgIAAxkBAAIFyGsvsbTXvxWXUpG9pWlubG7zPer9AAIitwACxh2BSSu1UnioOnaoPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 227024,
+   "dur": 43,
+   "file_id": "AwACAgIAAxkBAAIFyWsvsbQr1JQ8W2IEC9fFtULMeLDxAAIjtwACxh2BSSmetDbCc1liPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 150784,
+   "dur": 28,
+   "file_id": "AwACAgIAAxkBAAIFymsvsbTxqhnuVCn-m6p-WNA2v4BcAAImtwACxh2BSbU-kYpePhLRPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 190211,
+   "dur": 36,
+   "file_id": "AwACAgIAAxkBAAIFy2svsbTPU9QWJztjXjEq0lqjCbkUAAIptwACxh2BSd6yyLH-EMJ1PQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 163312,
+   "dur": 31,
+   "file_id": "AwACAgIAAxkBAAIFzGsvsbS4birWk4Ffr8Wcah0Ujz9KAAIqtwACxh2BSSZAfX9353pAPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 167377,
+   "dur": 31,
+   "file_id": "AwACAgIAAxkBAAIFzWsvsbRYnLT9LRBLKJdEXL0zvKTsAAIstwACxh2BSZAlImHAysqgPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 219306,
+   "dur": 42,
+   "file_id": "AwACAgIAAxkBAAIFzmsvsbTfNCvVmvIYHTNOu_RjHCK0AAIttwACxh2BSfvRxbfgix0aPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 203059,
+   "dur": 39,
+   "file_id": "AwACAgIAAxkBAAIFz2svsbQWR9a9y7oz-dFU_tl-PVa8AAIvtwACxh2BSelxvYitK010PQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 49167,
+   "dur": 9,
+   "file_id": "AwACAgIAAxkBAAIF0GsvsbSYV6mMC94mNIVUglMcmn21AAIwtwACxh2BSbJ5qjojGrxJPQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 45134,
+   "dur": 8,
+   "file_id": "AwACAgIAAxkBAAIF0WsvsbR0vFLWcpmcpI8qbBW2hmRfAAIytwACxh2BSQamqI1TlCH1PQQ"
+  },
+  {
+   "at": "2026-12-26T17:23+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "voice"
+   ],
+   "mime": "audio/ogg",
+   "name": null,
+   "size": 40411,
+   "dur": 7,
+   "file_id": "AwACAgIAAxkBAAIF0msvsbTuyp8HH-WkAhdp6zMickulAAIztwACxh2BSbgQ19Nijt6FPQQ"
   }
- ]
+ ],
+ "inbox": {
+  "suvaysh": [
+   {
+    "mid": 1449,
+    "file_id": "AwACAgIAAxkBAAIFqWsvsZPuZWdVDRkckDMFybEQVTgfAAIvtgACxh2BSZnYzhlfwjjhPQQ",
+    "dur": 21,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 113635,
+    "cap": ""
+   },
+   {
+    "mid": 1450,
+    "file_id": "AwACAgIAAxkBAAIFqmsvsZMw6HENVYVO2MODc--d7JdkAAI5tgACxh2BSQxkcP-6EBYvPQQ",
+    "dur": 12,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 66673,
+    "cap": ""
+   },
+   {
+    "mid": 1451,
+    "file_id": "AwACAgIAAxkBAAIFq2svsZOzIegaFOcZem6iPR3UOI2wAAJCtgACxh2BSUfGCfsk6bpBPQQ",
+    "dur": 25,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 134437,
+    "cap": ""
+   },
+   {
+    "mid": 1452,
+    "file_id": "AwACAgIAAxkBAAIFrGsvsZMyYan74oOZgrXYjRIuH-jJAAJEtgACxh2BSd7fDb5pnvRZPQQ",
+    "dur": 22,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 117729,
+    "cap": ""
+   },
+   {
+    "mid": 1453,
+    "file_id": "AwACAgIAAxkBAAIFrWsvsZMAAdOdoYZKTdbOJmnsVoY3kwACSbYAAsYdgUmbaKpoiUn_VD0E",
+    "dur": 28,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 150928,
+    "cap": ""
+   },
+   {
+    "mid": 1454,
+    "file_id": "AwACAgIAAxkBAAIFrmsvsZM4KfQUTgVbEGlujNApgyjsAAJLtgACxh2BSamw6GeFCjIzPQQ",
+    "dur": 38,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 201720,
+    "cap": ""
+   },
+   {
+    "mid": 1455,
+    "file_id": "AwACAgIAAxkBAAIFr2svsZOjFAyTOq-LYE9J5x0HJ2Q7AALTtgACxh2BSdmYv_gJiToTPQQ",
+    "dur": 28,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 152063,
+    "cap": ""
+   },
+   {
+    "mid": 1456,
+    "file_id": "AwACAgIAAxkBAAIFsGsvsZNRKxlOctMr-yHtsm9Y39JhAALXtgACxh2BSZicshpK6-pXPQQ",
+    "dur": 8,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 43554,
+    "cap": ""
+   },
+   {
+    "mid": 1457,
+    "file_id": "AwACAgIAAxkBAAIFsWsvsZPLxxDfsWeV-AABn6mV6I3koQAC2bYAAsYdgUmioc_h55umBT0E",
+    "dur": 7,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 42551,
+    "cap": ""
+   },
+   {
+    "mid": 1458,
+    "file_id": "AwACAgIAAxkBAAIFsmsvsZORVoW_eoWB4NNh1mD2vIphAALctgACxh2BSRa1_3GQUyrAPQQ",
+    "dur": 38,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 202615,
+    "cap": ""
+   },
+   {
+    "mid": 1459,
+    "file_id": "AwACAgIAAxkBAAIFs2svsZPnYvC903F3LCeh_Ywb3T1cAALhtgACxh2BSU7ANYbG3IUXPQQ",
+    "dur": 37,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 190277,
+    "cap": ""
+   },
+   {
+    "mid": 1460,
+    "file_id": "AwACAgIAAxkBAAIFtGsvsZOe0G4ydFr90GVDO-_BumaiAALjtgACxh2BSWcrFJZWeFGgPQQ",
+    "dur": 39,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 203628,
+    "cap": ""
+   },
+   {
+    "mid": 1461,
+    "file_id": "AwACAgIAAxkBAAIFtWsvsZN_HQq_1gq5ObNt8-ZnteC6AALotgACxh2BSVNmh1sDuzyZPQQ",
+    "dur": 35,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 186906,
+    "cap": ""
+   },
+   {
+    "mid": 1462,
+    "file_id": "AwACAgIAAxkBAAIFtmsvsZMeWy_H9UDqls9H4tH2hLGWAALstgACxh2BSex4pVV3l0l3PQQ",
+    "dur": 23,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 121020,
+    "cap": ""
+   },
+   {
+    "mid": 1463,
+    "file_id": "AwACAgIAAxkBAAIFt2svsZOvUTMn7oyjVc-1oA3iC6VSAALytgACxh2BSeu17SY_Jxi6PQQ",
+    "dur": 37,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 195496,
+    "cap": ""
+   },
+   {
+    "mid": 1464,
+    "file_id": "AwACAgIAAxkBAAIFuGsvsZOwRs633eOyFqbJNBoPCsn_AAL7tgACxh2BSfo9FvEr93jxPQQ",
+    "dur": 53,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 283179,
+    "cap": ""
+   },
+   {
+    "mid": 1465,
+    "file_id": "AwACAgIAAxkBAAIFuWsvsZPZ9ZZD9uO-POaZeJvOyUKWAAL_tgACxh2BSdrgK4WItFf4PQQ",
+    "dur": 38,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 202227,
+    "cap": ""
+   },
+   {
+    "mid": 1466,
+    "file_id": "AwACAgIAAxkBAAIFumsvsZMW_5jCC3qB7jHhpqRr-gXyAAIFtwACxh2BSRNom39yrfMmPQQ",
+    "dur": 39,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 206684,
+    "cap": ""
+   },
+   {
+    "mid": 1467,
+    "file_id": "AwACAgIAAxkBAAIFu2svsZPkN5NkZjgWaqaOmNkl1MIKAAIGtwACxh2BSerY24r5tYcePQQ",
+    "dur": 9,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 49410,
+    "cap": ""
+   },
+   {
+    "mid": 1468,
+    "file_id": "AwACAgIAAxkBAAIFvGsvsZNiz3lgAyPlAl_SXKrL_Un7AAIItwACxh2BSe5dzQ49o-RUPQQ",
+    "dur": 8,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 46519,
+    "cap": ""
+   },
+   {
+    "mid": 1469,
+    "file_id": "AwACAgIAAxkBAAIFvWsvsZPsDlK-3dfvqZh_e_VDroifAAIJtwACxh2BSbJ3j6DtAr5SPQQ",
+    "dur": 8,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 43456,
+    "cap": ""
+   }
+  ],
+  "bob-al-mandab": [
+   {
+    "mid": 1472,
+    "file_id": "AwACAgIAAxkBAAIFwGsvsbR4cDZJkyeuPwMgjy76S_xTAAIMtwACxh2BSSHJRDmlczDvPQQ",
+    "dur": 26,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 139274,
+    "cap": ""
+   },
+   {
+    "mid": 1473,
+    "file_id": "AwACAgIAAxkBAAIFwWsvsbSrkV-etBhj5_fKxG8T12d5AAIPtwACxh2BSWGsxa8TcwHPPQQ",
+    "dur": 14,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 77023,
+    "cap": ""
+   },
+   {
+    "mid": 1474,
+    "file_id": "AwACAgIAAxkBAAIFwmsvsbRbyMgMsicvp5URLwdOa-acAAIRtwACxh2BSZKGEMadW2OUPQQ",
+    "dur": 33,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 171563,
+    "cap": ""
+   },
+   {
+    "mid": 1475,
+    "file_id": "AwACAgIAAxkBAAIFw2svsbQWoM8cMOqB36BdpAfMmAqYAAITtwACxh2BSWsDLNfgXq4RPQQ",
+    "dur": 35,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 184242,
+    "cap": ""
+   },
+   {
+    "mid": 1476,
+    "file_id": "AwACAgIAAxkBAAIFxGsvsbScdBf4A2OiFkS43do6yQ3VAAIXtwACxh2BSQixLW16RvaPPQQ",
+    "dur": 33,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 173841,
+    "cap": ""
+   },
+   {
+    "mid": 1477,
+    "file_id": "AwACAgIAAxkBAAIFxWsvsbT7hCGd9zD6CJzP8_HQvDBYAAIZtwACxh2BSSupkWxkpNixPQQ",
+    "dur": 36,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 194202,
+    "cap": ""
+   },
+   {
+    "mid": 1478,
+    "file_id": "AwACAgIAAxkBAAIFxmsvsbRqaPB3ybxXifP1Xs3qTzBwAAIbtwACxh2BSa_0L35YzH2rPQQ",
+    "dur": 27,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 146002,
+    "cap": ""
+   },
+   {
+    "mid": 1479,
+    "file_id": "AwACAgIAAxkBAAIFx2svsbSxNMiS39PMGadg07JEoO3EAAIdtwACxh2BSewwrqQlxTyjPQQ",
+    "dur": 26,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 139003,
+    "cap": ""
+   },
+   {
+    "mid": 1480,
+    "file_id": "AwACAgIAAxkBAAIFyGsvsbTXvxWXUpG9pWlubG7zPer9AAIitwACxh2BSSu1UnioOnaoPQQ",
+    "dur": 7,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 39382,
+    "cap": ""
+   },
+   {
+    "mid": 1481,
+    "file_id": "AwACAgIAAxkBAAIFyWsvsbQr1JQ8W2IEC9fFtULMeLDxAAIjtwACxh2BSSmetDbCc1liPQQ",
+    "dur": 43,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 227024,
+    "cap": ""
+   },
+   {
+    "mid": 1482,
+    "file_id": "AwACAgIAAxkBAAIFymsvsbTxqhnuVCn-m6p-WNA2v4BcAAImtwACxh2BSbU-kYpePhLRPQQ",
+    "dur": 28,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 150784,
+    "cap": ""
+   },
+   {
+    "mid": 1483,
+    "file_id": "AwACAgIAAxkBAAIFy2svsbTPU9QWJztjXjEq0lqjCbkUAAIptwACxh2BSd6yyLH-EMJ1PQQ",
+    "dur": 36,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 190211,
+    "cap": ""
+   },
+   {
+    "mid": 1484,
+    "file_id": "AwACAgIAAxkBAAIFzGsvsbS4birWk4Ffr8Wcah0Ujz9KAAIqtwACxh2BSSZAfX9353pAPQQ",
+    "dur": 31,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 163312,
+    "cap": ""
+   },
+   {
+    "mid": 1485,
+    "file_id": "AwACAgIAAxkBAAIFzWsvsbRYnLT9LRBLKJdEXL0zvKTsAAIstwACxh2BSZAlImHAysqgPQQ",
+    "dur": 31,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 167377,
+    "cap": ""
+   },
+   {
+    "mid": 1486,
+    "file_id": "AwACAgIAAxkBAAIFzmsvsbTfNCvVmvIYHTNOu_RjHCK0AAIttwACxh2BSfvRxbfgix0aPQQ",
+    "dur": 42,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 219306,
+    "cap": ""
+   },
+   {
+    "mid": 1487,
+    "file_id": "AwACAgIAAxkBAAIFz2svsbQWR9a9y7oz-dFU_tl-PVa8AAIvtwACxh2BSelxvYitK010PQQ",
+    "dur": 39,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 203059,
+    "cap": ""
+   },
+   {
+    "mid": 1488,
+    "file_id": "AwACAgIAAxkBAAIF0GsvsbSYV6mMC94mNIVUglMcmn21AAIwtwACxh2BSbJ5qjojGrxJPQQ",
+    "dur": 9,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 49167,
+    "cap": ""
+   },
+   {
+    "mid": 1489,
+    "file_id": "AwACAgIAAxkBAAIF0WsvsbR0vFLWcpmcpI8qbBW2hmRfAAIytwACxh2BSQamqI1TlCH1PQQ",
+    "dur": 8,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 45134,
+    "cap": ""
+   },
+   {
+    "mid": 1490,
+    "file_id": "AwACAgIAAxkBAAIF0msvsbTuyp8HH-WkAhdp6zMickulAAIztwACxh2BSbgQ19Nijt6FPQQ",
+    "dur": 7,
+    "name": null,
+    "mime": "audio/ogg",
+    "size": 40411,
+    "cap": ""
+   }
+  ]
+ },
+ "box": "bob-al-mandab",
+ "box_dirty": null
 }
