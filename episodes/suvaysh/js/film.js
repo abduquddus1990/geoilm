@@ -130,8 +130,8 @@ function landMask(land, b, w) {
 const globeU = {
   tDay: { value: null }, tNight: { value: null }, tSpec: { value: null },
   tP0: { value: null }, tP1: { value: null }, tP2: { value: null }, tL0: { value: null }, tL1: { value: null },
-  b0: { value: new THREE.Vector4(26, 42, 23, 34) }, b1: { value: new THREE.Vector4(31.8, 33.0, 29.6, 31.45) }, b2: { value: new THREE.Vector4(32.2, 32.62, 29.95, 30.48) },
-  po: { value: new THREE.Vector3() },
+  b0: { value: new THREE.Vector4(26, 42, 23, 34) }, b1: { value: new THREE.Vector4(31.8, 33.0, 29.45, 31.45) }, b2: { value: new THREE.Vector4(32.2, 32.62, 30.0, 30.65) },
+  po: { value: new THREE.Vector3() }, lowK: { value: 0 },
   tM0: { value: null }, tM1: { value: null }, tM2: { value: null }, tM3: { value: null },
   hc: { value: hlColor }, ha: { value: hlAmt },
   sunDir: { value: new THREE.Vector3(1, 0, 0) }, camPos: { value: new THREE.Vector3() },
@@ -146,9 +146,17 @@ const globeMat = new THREE.ShaderMaterial({
   fragmentShader: /* glsl */`
     uniform sampler2D tDay, tNight, tSpec, tP0, tP1, tP2, tM0, tM1, tM2, tM3;
     uniform vec4 b0, b1, b2; uniform vec3 po; uniform vec3 hc[12]; uniform float ha[12];
-    uniform vec3 sunDir, camPos, dimC; uniform float nightK, specK, hazeK, dayK, dimA, dimR;
+    uniform vec3 sunDir, camPos, dimC; uniform float lowK, nightK, specK, hazeK, dayK, dimA, dimR;
     varying vec2 vUv; varying vec3 vN; varying vec3 vW;
     uniform sampler2D tL0, tL1;
+    // cho'l: oq-sariq kuyib ketgan joylar iliq qum rangiga, suv chuqurroq ko'kka
+    vec3 toneP(vec3 c){
+      float l = dot(c, vec3(0.30, 0.59, 0.11));
+      vec3 sand = vec3(0.50, 0.33, 0.185) * (0.26 + 0.34 * l + 0.62 * c.b) + (c - l) * 0.05;   // ko'k kanal kuymagan — relyef shundan
+      c = mix(c * vec3(0.80, 0.78, 0.74), sand, smoothstep(0.22, 0.72, l));
+      float w = smoothstep(0.0, 0.03, c.b - c.r) * (1.0 - smoothstep(0.10, 0.25, l));
+      return mix(c, c * vec3(0.55, 0.88, 1.28), w);
+    }
     vec2 puv(vec4 b, float lo, float la){ return vec2((lo - b.x) / (b.y - b.x), (la - b.z) / (b.w - b.z)); }
     vec4 patchC(sampler2D t, vec4 b, float lo, float la){
       vec2 uv = vec2((lo - b.x) / (b.y - b.x), (la - b.z) / (b.w - b.z));
@@ -162,10 +170,12 @@ const globeMat = new THREE.ShaderMaterial({
       vec3 day = texture2D(tDay, vUv).rgb;
       float water = texture2D(tSpec, vUv).r;
       day *= mix(vec3(1.0), vec3(0.62, 0.70, 0.42), water);   // okean: chuqur to'q-moviy (Sentinel'ga mos)
+      { float l0 = dot(day, vec3(0.30, 0.59, 0.11)); float dz = (1.0 - water) * smoothstep(0.015, 0.07, day.r - day.b) * smoothstep(0.10, 0.34, l0);
+        day = mix(day, vec3(0.47, 0.315, 0.175) * (0.42 + 0.62 * l0) + (day - l0) * 0.25, dz * 0.85); }
       vec4 p;
-      p = patchC(tP0, b0, lo, la); p.a *= texture2D(tL0, clamp(puv(b0, lo, la), 0.0, 1.0)).r; day = mix(day, p.rgb * vec3(0.66, 0.66, 0.68), p.a * po.x);
-      p = patchC(tP1, b1, lo, la); p.a *= texture2D(tL1, clamp(puv(b1, lo, la), 0.0, 1.0)).r; day = mix(day, p.rgb * vec3(0.62, 0.62, 0.65), p.a * po.y);
-      p = patchC(tP2, b2, lo, la); day = mix(day, p.rgb * vec3(0.70, 0.70, 0.74), p.a * po.z);
+      p = patchC(tP0, b0, lo, la); p.a *= mix(texture2D(tL0, clamp(puv(b0, lo, la), 0.0, 1.0)).r, 1.0, lowK); day = mix(day, toneP(p.rgb), p.a * po.x);
+      p = patchC(tP1, b1, lo, la); p.a *= mix(texture2D(tL1, clamp(puv(b1, lo, la), 0.0, 1.0)).r, 1.0, lowK); day = mix(day, toneP(p.rgb), p.a * po.y);
+      p = patchC(tP2, b2, lo, la); day = mix(day, toneP(p.rgb), p.a * po.z);
       float d = dot(N, sunDir);
       float dm = smoothstep(-0.10, 0.22, d);
       vec3 col = day * (0.018 + 1.35 * max(d, 0.0) * vec3(1.0, 0.97, 0.92)) * dayK;
@@ -378,7 +388,7 @@ const credit = el('', '', 'right:64px;top:48px;font:400 14px Inter;color:rgba(25
 const A = s => `<span style="color:var(--amber)">${s}</span>`;
 
 // ───────── Suvaysh: yordamchilar ─────────
-let NOW = 0;
+let NOW = 0, CAMH = 1;
 const W_ = (a, b, fi = .5, fo = .5) => win(NOW, a, b, fi, fo);
 function up(e, a, b, base = '', fi = .5, fo = .5) { const o = W_(a, b, fi, fo); if (o > 0) show(e, o, `${base} translateY(${(1 - eo(prog(NOW, a, a + 0.8))) * 22}px)`); return o; }
 function pinA(e, ll, a, b, fi = .4, fo = .5) { const o = W_(a, b, fi, fo); if (o > 0) { pin(e, ll, o); ringPulse(e, NOW, a); } return o; }
@@ -417,6 +427,9 @@ const title = el(`<div class="k">GEOILM · HUJJATLI · 3-QISM</div><div class="m
 const pPS3 = mkPin('PORT SAID', 'shimoliy darvoza', 'left big', '#E9A23B'), pSZ3 = mkPin('SUVAYSH', 'janubiy darvoza', 'big', '#E9A23B'), pIsm = mkPin('ISMOILIYA', '', 'left', '#F3E2BE');
 const s3a = stat('193 <small>km</small>', 'uzunligi'), s3b = stat('24 <small>m</small>', 'chuqurligi'), s3c = stat('0', 'shlyuz · ikki dengiz sathi deyarli teng', '#4FD18B');
 const afr = tag('AFRIKA', '#F3E2BE'), asia = tag('OSIYO', '#F3E2BE');
+const fQan = full('assets/img/f_qantara.jpg'), fPS = full('assets/img/f_portsaid.jpg'), f67 = full('assets/img/f_1967.jpg'), fUSS = full('assets/img/f_uss.jpg'), fEG = full('assets/img/f_evergiven.jpg'), fKo = full('assets/img/f_koprik.jpg');
+const phCr = el('', 'shadow', 'right:64px;top:84px;font:400 16px Inter;color:rgba(255,255,255,.75);letter-spacing:.03em;text-align:right');
+function FULL(e, t, a, b, s0, s1, dx, cr) { const o = fullKB(e, t, a, b, s0, s1, dx); if (o > 0) { phCr.innerHTML = cr; show(phCr, o); } return o; }
 const s3d = stat('70<small>+</small>', 'kema · har kuni · 2023');
 const low3 = lower('ular bilan birga', `${A('milliardlab dollarlik')} yuk`);
 
@@ -483,8 +496,8 @@ const low11 = lower('', `Suvaysh — ${A('front chizigʻi')} · 8 yilga yopildi`
 const s11b = stat('15', 'kema kanalda qamalib qoldi'), s11c = stat('14', 'tasi Katta Achchiq koʻlda', '#FFD166', 'top:470px');
 const pBit = el('Katta Achchiq koʻl', 'ocean shadow');
 const q11 = el(`<div class="t shadow" style="font-size:66px">Ular qancha kutgan?</div>`, 'lower');
-const big11 = el(`<div class="m shadow" style="font-size:200px;color:#FFD166">8 YIL</div>`, 'title');
-const title11 = el(`<div class="k">1967 – 1975</div><div class="m shadow" style="color:#FFD166">«SARIQ FLOT»</div><div class="s shadow">kemalarni choʻl qumi qoplagan</div>`, 'title');
+const big11 = stat('8 <small>YIL</small>', '1967 – 1975', '#FFD166');
+const title11 = lower('1967 – 1975', `<span style="color:#FFD166">«Sariq flot»</span> — kemalarni choʻl qumi qopladi`);
 const SHIPS = [[32.355, 30.375], [32.37, 30.368], [32.385, 30.36], [32.40, 30.352], [32.36, 30.356], [32.375, 30.348], [32.39, 30.34], [32.405, 30.333],
   [32.415, 30.345], [32.42, 30.325], [32.43, 30.335], [32.395, 30.322], [32.41, 30.31], [32.44, 30.318]];
 const shipEls = SHIPS.map(() => el('<div class="dot"></div>', 'pin', '--c:#FFD166'));
@@ -647,25 +660,37 @@ const CAM = [
   K(0, 18, 8, 6.0, { ox: .12 }),
   K(T(1, 'Ikki yil', -0.6), 33, 27, 2.4, { ox: .12 }),
   K(T(1, 'Misr'), 32.45, 30.3, 0.30, { tilt: 12 }),
-  K(T(1, 'Kim yutdi'), 32.42, 30.45, 0.16, { tilt: 22, hd: -8 }),
-  K(T(1, 'Va nega', 0.6), 38, 36, 4.6),
+  K(T(1, 'Kim yutdi', -0.6), 32.36, 30.55, 0.16, { tilt: 24, hd: -4 }),
+  K(T(1, 'Kim yutdi', 0.9), 32.336, 30.70, 0.020, { tilt: 48, hd: -4 }),
+  K(T(1, 'Va nega', 0.1), 32.330, 30.775, 0.018, { tilt: 50, hd: -6 }),
+  K(T(1, 'Amerika', 0.5), 38, 36, 4.6),
   K(S1(1), 42, 34, 4.8),
   K(T(2, 'Hormuz', -0.6), 66, 18, 5.0),
   K(T(2, 'Dunyoning', -0.4), 33, 29, 1.7),
   K(S1(2) + 1.2, 32.6, 30.0, 1.1),
-  K(T(3, 'Shimolda', -0.4), 32.33, 30.95, 0.17, { tilt: 30 }),
-  K(T(3, 'Uzunligi'), 32.4, 30.55, 0.24, { tilt: 20, ox: .14 }),
-  K(T(3, 'Bir tomoni'), 32.4, 30.4, 0.55, { tilt: 8 }),
-  K(T(3, 'Har kuni'), 32.38, 30.36, 0.065, { tilt: 44, hd: -10 }),
-  K(S1(3), 32.4, 30.27, 0.05, { tilt: 48, hd: -14 }),
+  K(T(3, 'Shimolda', -0.2), 32.33, 31.20, 0.030, { tilt: 40, hd: 4 }),
+  K(T(3, 'janubda', -0.5), 32.33, 31.235, 0.022, { tilt: 44, hd: 6 }),
+  K(T(3, 'janubda', 0.15), 32.45, 30.55, 0.10, { tilt: 34, hd: 0 }),
+  K(T(3, 'janubda', 0.9), 32.56, 29.98, 0.030, { tilt: 40, hd: -4 }),
+  K(T(3, 'Uzunligi', -0.1), 32.57, 29.95, 0.026, { tilt: 42, hd: -6 }),
+  K(T(3, 'Uzunligi', 1.3), 32.4, 30.55, 0.115, { tilt: 14, ox: .14 }),
+  K(T(3, 'chuqurligi', 0.2), 32.4, 30.55, 0.11, { tilt: 14, ox: .14 }),
+  K(T(3, 'shlyuzi', 0.2), 32.33, 30.62, 0.024, { tilt: 48, hd: 8, ox: .1 }),
+  K(T(3, 'Bir tomoni', -0.5), 32.335, 30.72, 0.022, { tilt: 50, hd: 4, ox: .1 }),
+  K(T(3, 'Bir tomoni', 1.0), 32.5, 30.4, 0.40, { tilt: 8 }),
+  K(T(3, 'Har kuni'), 32.40, 30.31, 0.026, { tilt: 50, hd: -30 }),
+  K(T(3, 'Ular bilan', 0.4), 32.37, 30.37, 0.022, { tilt: 52, hd: -22 }),
   K(S0(4) - 0.6, 62, 16, 5.6, { ox: .12 }),
   K(T(4, 'Kanal yopilsa'), 52, -3, 6.2, { ox: .12 }),
   K(T(4, 'Yoqilgi'), 42, 2, 6.2, { ox: .12 }),
   K(S1(4), 38, 8, 5.8, { ox: .12 }),
   K(S0(5) - 0.6, 31, 27, 1.6, { ox: .15 }),
-  K(S1(5), 31.6, 27.6, 1.35, { ox: .15 }),
-  K(S0(6) - 0.6, 32.3, 31.0, 0.26, { tilt: 25, ox: -.14 }),
-  K(T(6, 'Bir ming sakkiz yuz oltmish'), 32.33, 30.85, 0.2, { tilt: 30, ox: -.1 }),
+  K(T(5, 'Ikki ming yigirma', -0.6), 31.4, 27.6, 1.3, { ox: .15 }),
+  K(T(5, 'Ikki ming yigirma', 1.8), 32.33, 31.17, 0.034, { tilt: 44, hd: 8, ox: .12 }),
+  K(T(5, 'Bu Misr', -0.4), 32.318, 30.93, 0.030, { tilt: 48, hd: 4, ox: .12 }),
+  K(S1(5), 31.6, 28.4, 0.95, { ox: .15 }),
+  K(S0(6) - 0.6, 32.33, 31.22, 0.034, { tilt: 42, hd: 4, ox: -.14 }),
+  K(T(6, 'Bir ming sakkiz yuz oltmish'), 32.32, 30.80, 0.030, { tilt: 48, hd: 2, ox: -.1 }),
   K(T(6, 'Qarzga', -0.3), 28, 34, 5.0, { ox: .1 }),
   K(S1(6), 32, 32, 5.2, { ox: .1 }),
   K(S0(7) - 0.6, 32.2, 25.5, 1.5, { ox: .12 }),
@@ -673,8 +698,8 @@ const CAM = [
   K(T(7, 'Lekin', 0.6), 30, 28, 1.8, { ox: .12 }),
   K(T(7, 'Chexoslovakiya', -0.5), 25, 43, 3.4, { ox: .1 }),
   K(T(7, 'Vashington'), 31.6, 30.5, 1.6, { ox: -.15 }),
-  K(T(7, 'Bir hafta'), 32.3, 30.6, 0.5, { ox: -.15 }),
-  K(S1(7), 32.3, 30.7, 0.45, { ox: -.15 }),
+  K(T(7, 'Bir hafta', 0.4), 32.35, 30.6, 0.16, { tilt: 20, ox: -.15 }),
+  K(S1(7), 32.34, 30.62, 0.10, { tilt: 26, ox: -.15 }),
   K(S0(8) - 0.4, 32.9, 31.6, 1.2, { tilt: 18, ox: .1 }),
   K(T(8, 'Lekin Amerika'), 28, 40, 4.2, { ox: .1 }),
   K(T(8, 'Oshanda'), 33, 31, 2.4, { ox: .1 }),
@@ -689,19 +714,22 @@ const CAM = [
   K(S1(10), 34.4, 28.6, 0.7, { tilt: 15, ox: .1 }),
   K(S0(11) - 0.4, 33.6, 30.3, 1.05, { tilt: 18, ox: .1 }),
   K(T(11, 'Suvaysh front'), 32.5, 30.5, 0.55, { tilt: 15, ox: .1 }),
-  K(T(11, 'Kanal ichida'), 32.39, 30.34, 0.075, { tilt: 40, hd: -8, ox: .1 }),
-  K(T(11, 'Sakkiz yil', 0, 2), 32.39, 30.345, 0.05, { tilt: 46, hd: -14 }),
-  K(S1(11), 32.392, 30.35, 0.046, { tilt: 48, hd: -16 }),
+  K(T(11, 'Kanal ichida'), 32.385, 30.335, 0.040, { tilt: 38, hd: -8, ox: .1 }),
+  K(T(11, 'Ular qancha'), 32.40, 30.332, 0.017, { tilt: 48, hd: -14, ox: .06 }),
+  K(T(11, 'Sakkiz yil', 0, 2), 32.40, 30.335, 0.0135, { tilt: 50, hd: -20, ox: .06 }),
+  K(S1(11), 32.40, 30.336, 0.0115, { tilt: 56, hd: -48, ox: .04 }),
   K(S0(12) - 0.4, 36, 42, 3.5, { ox: .15 }),
   K(S1(12), 34, 40, 3.3, { ox: .15 }),
   K(S0(13) - 0.4, 32.4, 30.5, 0.65, { tilt: 15, ox: -.15 }),
+  K(T(13, 'Bir ming toqqiz yuz yetmish uchinchi', 0.4), 32.40, 30.55, 0.20, { tilt: 22, ox: -.15 }),
   K(T(13, 'Bir ming toqqiz yuz yetmish sakkizinchi', -1.2), 32.5, 30.6, 0.75, { tilt: 12, ox: -.15 }),
   K(T(13, 'Amerika Misrga', -0.6), -24, 36, 5.6),
   K(S1(13), -18, 36, 5.6),
   K(S0(14) - 0.4, 32.5, 30.2, 0.45, { tilt: 15, ox: .12 }),
-  K(T(14, 'kuchli'), 32.58, 30.03, 0.09, { tilt: 35, ox: .12 }),
-  K(T(14, 'Olti kun'), 32.42, 30.6, 0.62, { ox: .12 }),
-  K(S1(14), 32.42, 30.6, 0.7, { ox: .12 }),
+  K(T(14, 'kuchli'), 32.5805, 30.0177, 0.0085, { tilt: 46, hd: -10, ox: .06 }),
+  K(T(14, 'Olti kun'), 32.45, 30.6, 0.066, { ox: .14 }),
+  K(T(14, 'Bitta kema'), 32.45, 30.6, 0.070, { ox: .14 }),
+  K(S1(14), 32.42, 30.4, 0.6, { ox: .12 }),
   K(S0(15) - 0.4, 40, 18, 1.9, { ox: .12 }),
   K(T(15, 'Yirik', -0.9), 41.5, 16, 1.8, { ox: .12 }),
   K(T(15, 'Yirik', 1.2), 30, -6, 6.0, { ox: .12 }),
@@ -709,24 +737,37 @@ const CAM = [
   K(T(15, 'Ikki ming yigirma beshinchi', -0.3), 32.4, 30.5, 0.7, { ox: .12 }),
   K(S1(15), 32.4, 30.5, 0.6, { ox: .12 }),
   K(S0(16) - 0.4, 76, 28, 5.3, { ox: .12 }),
-  K(T(16, 'Kanal boyidagi', -0.3), 32.4, 29.8, 0.36, { tilt: 20, ox: .12 }),
-  K(T(16, 'Xitoyning Kosko', -0.3), 32.4, 30.55, 0.65, { tilt: 10, ox: .12 }),
+  K(T(16, 'Kanal boyidagi', -0.3), 32.36, 29.62, 0.045, { tilt: 38, hd: 10, ox: .12 }),
+  K(T(16, 'Ikki ming', -0.4), 32.40, 29.68, 0.032, { tilt: 44, hd: 16, ox: .12 }),
+  K(T(16, 'Xitoyning Kosko', -1.0), 32.38, 29.66, 0.040, { tilt: 40, hd: 12, ox: .12 }),
+  K(T(16, 'Xitoyning Kosko', 1.0), 32.4, 30.45, 0.14, { tilt: 8, ox: .12 }),
+  K(T(16, 'Sharqiy', -0.2), 32.4, 30.5, 0.135, { tilt: 8, ox: .12 }),
+  K(T(16, 'Sharqiy', 1.4), 32.35, 31.19, 0.026, { tilt: 40, hd: 6, ox: .1 }),
+  K(T(16, 'Ayn', -0.5), 32.35, 31.20, 0.023, { tilt: 42, hd: 8, ox: .1 }),
+  K(T(16, 'Ayn', 0.3), 32.45, 30.4, 0.12, { tilt: 24, ox: .1 }),
+  K(T(16, 'Ayn', 1.3), 32.36, 29.61, 0.032, { tilt: 40, hd: 8, ox: .1 }),
+  K(T(16, 'Amerika kanaldan', -0.5), 32.365, 29.62, 0.030, { tilt: 42, hd: 10, ox: .1 }),
   K(T(16, 'Amerika kanaldan'), 32.4, 30.4, 1.1),
   K(S1(16), 32.4, 30.4, 1.2),
   K(S0(17) - 0.4, 56.3, 26.6, 0.85, { tilt: 15, ox: .12 }),
   K(T(17, 'Neft yangi', -0.8), 56.6, 26.0, 0.95, { tilt: 12, ox: .12 }),
   K(T(17, 'Neft yangi', 1.0), 45, 25, 2.7, { ox: .12 }),
-  K(T(17, 'Kanal jonlansa'), 38, 22, 2.3, { ox: .1 }),
+  K(T(17, 'Avgustda', -1.4), 40, 24, 2.3, { ox: .12 }),
+  K(T(17, 'Avgustda', 0.6), 32.45, 30.27, 0.030, { tilt: 48, hd: -30, ox: .1 }),
+  K(T(17, 'Kanal jonlansa', -0.5), 32.37, 30.385, 0.024, { tilt: 52, hd: -16, ox: .1 }),
+  K(T(17, 'Kanal jonlansa', 1.4), 38, 22, 2.3, { ox: .1 }),
   K(T(17, 'Yopilsa', -0.3), 25, -10, 5.7, { ox: .1 }),
   K(T(17, 'Yaman'), 44, 14, 1.5, { ox: .1 }),
   K(S1(17), 44, 14.5, 1.6, { ox: .1 }),
   K(S0(18) - 0.4, 33, 28, 3.6),
+  K(T(18, 'Sizningcha', -0.4), 32.6, 29.8, 1.3),
+  K(T(18, 'Fikringizni', 0), 32.4, 30.4, 0.5, { tilt: 10 }),
   K(T(18, 'Keyingi', -0.3), 43.3, 12.8, 1.1, { tilt: 15, ox: .15 }),
   K(T(18, 'Videoga'), 40, 20, 5.0),
   K(END, 25, 20, 6.6),
 ].sort((a, b) => a.t - b.t);
 
-CAM.forEach(k => { k.tilt ??= 0; k.hd ??= 0; k.ox ??= 0; k.oy ??= 0; });
+CAM.forEach(k => { if (k.alt < 0.05) k.alt *= 0.5; k.tilt ??= 0; k.hd ??= 0; k.ox ??= 0; k.oy ??= 0; });
 function camAt(t) {
   let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1].t) i++;
   const a = CAM[i], b = CAM[i + 1]; const p = ease(prog(t, a.t, b.t));
@@ -795,10 +836,13 @@ function drawR(key, a, b, op = 0.9, fop = 1, drawDur = 1.6) {
 const MOS = [37.62, 55.75], PRA = [14.42, 50.08], CAI = [31.24, 30.04], WAS = [-77.04, 38.9], LON = [-0.12, 51.5], BOM = [72.88, 19.07];
 const CYP = [32.98, 34.6], MAL = [14.5, 35.9], PS = [32.3, 31.27];
 function buildObjects() {
-  const lanePath = slerpPath(LANE, 1.00025, 0.01);
+  egShip = mkShip(5);
+  shipPath = slerpPath(LANE.slice(2, -4), 1.0, 0.004);
+  for (let i = 0; i < 34; i++) laneShips.push(mkShip(i + 1)); for (let i = 0; i < 14; i++) lakeShips.push(mkShip(i + 60));
+  const lanePath = slerpPath(LANE, 1.00005, 0.01);
   FL.lane = new Flow([lanePath], { n: 160, color: 0xFFE7C2, size: 5.5, speed: 0.006, trail: 7, trailGap: 0.0004, spread: 0.0016, seed: 3, bidir: true });
-  LN.canal = makeLine(CANAL, 0xE9A23B, 5, { r: 1.0003, step: 0.004 });
-  LN.front = makeLine(CANAL, 0xEF4B4B, 8, { r: 1.0003, step: 0.004 });
+  LN.canal = makeLine(CANAL, 0xE9A23B, 5, { r: 1.00004, step: 0.004 });
+  LN.front = makeLine(CANAL, 0xEF4B4B, 8, { r: 1.00004, step: 0.004 });
   route('suezR', ROUTES.suez_route, 0xE9A23B, 3, { n: 60, size: 7, speed: 0.02, trail: 10, trailGap: 0.004 }, { step: 0.2 });
   route('capeR', ROUTES.cape_route, 0xEF6B5B, 3, { n: 70, size: 7, speed: 0.016, trail: 10, trailGap: 0.004 }, { step: 0.2 });
   route('brit', [LON, [-9.5, 43], [-9.8, 37.5], [-5.6, 35.95], MAL, PS, [32.56, 29.9], [34.5, 26.5], [38, 21], [43.4, 12.6], [45.0, 12.7], [60, 15], BOM], 0xE9A23B, 3, { n: 40 }, { step: 0.2 });
@@ -822,7 +866,7 @@ function buildObjects() {
   [31.05, 30.85, 30.6, 30.02].forEach((la, i) => route('x73' + i, [[32.18, la], [32.52, la + 0.02]], 0x4FD18B, 9, { n: 10, size: 10, speed: 0.6 }, { step: 0.02 }));
   // 2026: Sharq–G'arb quvuri va Qizil dengiz orqali Suvayshga
   route('pipe', [[50.1, 26.3], [47, 25.2], [42, 24.6], [38.06, 24.09]], 0x4FD18B, 5, { n: 30, size: 9, speed: 0.05 });
-  route('yanSuez', [[38.06, 24.09], [36.2, 26.2], [34.2, 27.9], [32.6, 29.85], [32.35, 30.6], [32.3, 31.3], [30, 33]], 0x4FD18B, 4, { n: 40, size: 8, speed: 0.04 });
+  route('yanSuez', [[38.06, 24.09], [36.2, 26.2], [34.2, 27.9], [32.75, 29.25], [32.60, 29.5], [32.56, 29.85], ...[...CANAL].reverse(), [32.0, 31.8], [30, 33]], 0x4FD18B, 4, { n: 40, size: 8, speed: 0.04 });
   const meshFor = code => topojson.mesh(topo, topo.objects.countries, (a, b) => (+a.id === ISO[code]) !== (b && +b.id === ISO[code]) || (a === b && +a.id === ISO[code]));
   for (const code of HL) {
     const ml = meshFor(code); const pos = [];
@@ -837,7 +881,37 @@ function buildObjects() {
   scene.add(outlines.all);
 }
 
-function setHL(code, amt, color) { if (amt <= 0.001) return; const i = HL.indexOf(code); hlAmt[i] = Math.max(hlAmt[i], amt); if (color) hlColor[i].set(color); if (outlines[code]) outlines[code].material.opacity = Math.max(outlines[code].material.opacity, amt * 0.85); }
+// ───────── 3D konteyner kemalari (past parvozlarda) ─────────
+const SHIPM = [];
+function mkShip(seed) {
+  const g = new THREE.Group(); let s = seed * 7919 + 13; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const face = (c) => [0.78, 0.62, 1.0, 0.4, 0.9, 0.55].map(k => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) }));   // x: uzunlik, y: balandlik, z: en
+  const add = (w, hh, d, x, y, z, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), face(c)); m.position.set(x, y, z); g.add(m); };
+  const hull = [0x1d3557, 0x7a1f1f, 0x20443a, 0x23272e][Math.floor(rnd() * 4)];
+  add(0.90, 0.055, 0.15, -0.03, 0.028, 0, hull); add(0.09, 0.055, 0.085, 0.46, 0.028, 0, hull);
+  add(0.045, 0.17, 0.13, -0.33, 0.13, 0, 0xe9e6df);
+  const col = [0xb5402f, 0x2f6fa8, 0xd9a441, 0x3f7f5f, 0xc9c9c4, 0x8a4b2a];
+  for (let i = 0; i < 11; i++) { const x = -0.42 + i * 0.077; if (Math.abs(x + 0.33) < 0.05) continue; for (let k = 0; k < 3; k++) add(0.066, 0.05 + rnd() * 0.045, 0.042, x, 0.09, (k - 1) * 0.046, col[Math.floor(rnd() * 6)]); }
+  const wk = new THREE.BufferGeometry(); wk.setAttribute('position', new THREE.Float32BufferAttribute([-0.4, 0.003, 0.05, -0.4, 0.003, -0.05, -1.9, 0.003, 0.0, 0.42, 0.003, 0.06, -1.3, 0.003, 0.26, -0.4, 0.003, 0.07, 0.42, 0.003, -0.06, -0.4, 0.003, -0.07, -1.3, 0.003, -0.26], 3));
+  const wm = new THREE.Mesh(wk, new THREE.MeshBasicMaterial({ color: 0xcfe6ee, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })); g.add(wm);
+  g.userData.wake = wm; g.visible = false; g.traverse(o => { o.frustumCulled = false; }); scene.add(g); SHIPM.push(g); return g;
+}
+function putShip(g, p, q, len, wake = true) { // p — joy, q — oldinga nuqta (birlik sferada)
+  const up = p.clone().normalize(); const f = q.clone().sub(p); f.addScaledVector(up, -f.dot(up)).normalize(); const z = new THREE.Vector3().crossVectors(f, up);
+  g.matrixAutoUpdate = false; g.matrix.makeBasis(f.clone().multiplyScalar(len), up.clone().multiplyScalar(len), z.multiplyScalar(len)).setPosition(up.multiplyScalar(1.00003));
+  g.userData.wake.visible = wake; g.visible = true;
+}
+let egShip; const laneShips = [], lakeShips = []; let shipPath = null;
+function shipsOnLane(h, op) {
+  if (h > 0.16 || op < 0.05) return; const len = clamp(h * 0.042, 0.00016, 0.0011); const n = laneShips.length;
+  for (let i = 0; i < n; i++) {
+    // ikki karvon: janubga va shimolga
+    const dir = i % 2 ? 1 : -1; let s = ((i / n + NOW * 0.0011 * dir) % 1 + 1) % 1; const a = at(shipPath, s), b = at(shipPath, clamp(s + 0.0015 * dir));
+    if (a.distanceTo(b) < 1e-7) continue; putShip(laneShips[i], a, b, len);
+  }
+}
+
+function setHL(code, amt, color) { if (amt <= 0.001) return; const i = HL.indexOf(code); hlAmt[i] = Math.max(hlAmt[i], amt); if (color) hlColor[i].set(color); if (outlines[code]) outlines[code].material.opacity = Math.max(outlines[code].material.opacity, amt * 0.85 * prog(CAMH, 0.05, 0.18)); }
 
 // Rasm effektlari (Ken Burns)
 function kb(e, lt, a, b, x, y, fromS = 1.0, toS = 1.12, rot = -2) {
@@ -874,9 +948,10 @@ function render(tt) {
   const t = tt + T0; NOW = t; let flashO = 0;
   frameNo = Math.round(tt * 30);
   const c = camAt(t); const h = applyCam(c);
-  const sd = sunAt(t); globeU.sunDir.value.copy(sd); globeU.camPos.value.copy(camera.position);
+  const h_ = h; CAMH = h; const sd = sunAt(t); globeU.sunDir.value.copy(sd); globeU.camPos.value.copy(camera.position);
   sun.position.copy(sd).multiplyScalar(45);
   globeU.po.value.set(1 - prog(h, 0.75, 1.25), 1 - prog(h, 0.30, 0.5), 1 - prog(h, 0.05, 0.085));
+  globeU.lowK.value = 1 - prog(h, 0.14, 0.30);
   cloudU.k.value = 0.55 * prog(h, 0.6, 1.6);
   atmoU.k.value = prog(h, 0.25, 0.9);
   globeU.hazeK.value = 0.35 + 0.65 * prog(h, 0.05, 0.6);
@@ -885,6 +960,7 @@ function render(tt) {
   for (let i = 0; i < 12; i++) hlAmt[i] = 0;
   for (const k in outlines) if (k !== 'all') outlines[k].material.opacity = 0;
   outlines.all.material.opacity = 0.10 * prog(h, 0.04, 0.12);
+  SHIPM.forEach(g => { g.visible = false; });
   lines.forEach(l => { l.visible = false; l.material.opacity = 0; });
   for (const k in FL) { FL[k].obj.visible = false; FL[k].mat.uniforms.op.value = 0; }
   OV.querySelectorAll('.el').forEach(e => { e.style.opacity = 0; e.style.display = 'none'; });
@@ -917,7 +993,7 @@ function render(tt) {
     drawR('suezR', a1 + 0.6, a3 + 0.6, 0.5, 0.9, 3.0);
     setHL('EGY', 0.42 * W_(a2 - 0.2, a4 + 1, 1, 1), 0xE9A23B);
     pinA(ocF, [31.2, 32.4], a3 + 0.6, a5, .5, .5); pinA(ocH, [32.75, 29.55], a3 + 0.6, a5, .5, .5);
-    measure(LN.canal, m40, NOW, a3 + 0.8, a5, [32.48, 30.6], p => `≈ ${Math.round(p * 193)} km`); m40.style.marginLeft = '110px';
+    measure(LN.canal, m40, NOW, a3 + 0.8, a4 + 0.2, [32.48, 30.6], p => `≈ ${Math.round(p * 193)} km`); m40.style.marginLeft = '110px';
     pinA(pPS, P.portSaid, a3 + 1.2, a5); pinA(pSZ, P.suez, a3 + 1.4, a5);
     laneOp.push(0.7 * W_(a3, a5 + 1.5, 1.2, 1.0));
     up(t1a, a3, a4 - 0.1);
@@ -944,7 +1020,7 @@ function render(tt) {
     pin(afr, [31.4, 30.25], W_(f, g + 0.4)); pin(asia, [33.4, 30.4], W_(T(3, 'Osiyo'), g + 0.4));
     setHL('EGY', 0.25 * W_(f, g + 0.4), 0xF3E2BE);
     laneOp.push(0.9 * W_(g - 0.8, S1(3) + 2.2, 1.0, 1.0));
-    up(s3d, g, h); up(low3, h, S1(3) + 0.8);
+    up(s3d, g, h); FULL(fQan, t, h + 0.3, S1(3) + 1.5, 1.04, 1.16, 30, 'El-Qantara koʻprigi, Suvaysh kanali · 2008 · Wikimedia Commons (CC BY 2.0)'); up(low3, h, S1(3) + 1.0);
   }
   // ═════════ 4. IKKI YO'L ═════════
   if (t > S0(4) - 1.5 && t < S1(4) + 2) {
@@ -959,10 +1035,11 @@ function render(tt) {
   if (t > S0(5) - 1.5 && t < S1(5) + 2) {
     const a = T(5, 'Oddiy'), b = T(5, 'dengiz'), c = T(5, 'Ikki ming yigirma'), d = T(5, 'Ikki ming on'), e = T(5, 'Bu Misr');
     setHL('EGY', 0.5 * W_(S0(5) - 1, S1(5) + 1.5), 0xE9A23B);
+    FULL(fPS, t, b + 0.6, c - 0.5, 1.14, 1.03, -30, 'Kanaldagi konteyner kemasi · 2007 · Wikimedia Commons (CC BY 2.0)');
     up(s5a, a, c - 0.2); count(s5a, a, 12, 0, 1.2); up(s5b, b, c - 0.2); count(s5b, b, 9, 0, 1.2);
     up(s5c, c, e); count(s5c, c + 0.4, 10.3, 1, 1.6); up(s5d, d, e); count(s5d, d, 40, 0, 1.4);
     up(low5, e, S1(5) + 0.8);
-    laneOp.push(0.6 * W_(S0(5) - 1, S1(5) + 1));
+    laneOp.push(0.9 * W_(S0(5) - 1, S1(5) + 1));
   }
   // ═════════ 6. QURILISH VA BRITANIYA ═════════
   if (t > S0(6) - 2 && t < S1(6) + 2) {
@@ -1028,12 +1105,12 @@ function render(tt) {
     ['isr67a', 'isr67b', 'isr67c', 'isr67d'].forEach((k, i) => drawR(k, a + 0.4 + i * 0.3, c + 1, 1, 1, 1.6));
     setHL('ISR', 0.5 * W_(a - 1, c + 1), 0xEF4B4B); setHL('EGY', 0.3 * W_(a - 1, c + 1), 0xF3E2BE);
     up(s11a, b, c);
-    setLine(LN.front, W_(c - 0.3, d + 0.6, .5, .8), eo(prog(t, c - 0.3, c + 1.2))); up(low11, c, d - 0.1);
+    setLine(LN.front, W_(c - 0.3, d + 0.6, .5, .8), eo(prog(t, c - 0.3, c + 1.2))); FULL(f67, t, c + 0.5, d + 0.2, 1.04, 1.14, 25, 'Kanalning sharqiy qirgʻogʻi, Ismoiliya roʻparasi · 22-iyun, 1967 · Wikimedia Commons (CC BY-SA 4.0)'); up(low11, c, d - 0.1);
     up(s11b, d, f - 0.2); up(s11c, e, f - 0.2); pin(pBit, [32.4, 30.4], W_(e, f + 2));
-    const so = W_(e, S1(11) + 2.2, .6, .6); shipEls.forEach((s, i) => pin(s, SHIPS[i], so * clamp((t - e - i * 0.08) / 0.3)));
+    const so = W_(e, S1(11) + 2.2, .6, .6); shipEls.forEach((s, i) => pin(s, SHIPS[i], so * clamp((t - e - i * 0.08) / 0.3) * prog(h_, 0.024, 0.034)));
+    if (so > 0.02) lakeShips.forEach((s, i) => { const p = ll2v(...SHIPS[i]), q = ll2v(SHIPS[i][0] + 0.02 * Math.cos(i * 1.9), SHIPS[i][1] + 0.02 * Math.sin(i * 1.9)); putShip(s, p, q, clamp(h_ * 0.034, 0.0002, 0.0012) * eo(clamp((t - e - i * 0.08) / 0.5)) + 1e-6, false); });
     up(q11, f, g - 0.1);
-    const go = W_(g, h - 0.1, .2, .4); if (go > 0) show(big11, go, `translateY(-50%) scale(${lerp(1.25, 1, eo(prog(t, g, g + 0.5)))})`);
-    up(title11, h, S1(11) + 2.2, 'translateY(-50%)');
+    up(big11, g, h - 0.1); up(title11, h, S1(11) + 2.2);
     if (t > h - 0.5) { sepia = Math.max(sepia, 0.5 * W_(h - 0.5, S1(11) + 2.2, 1, 1)); tint = [1.06, 1.0, 0.82]; }
   }
   // ═════════ 12. SOVET QALQONI ═════════
@@ -1056,14 +1133,15 @@ function render(tt) {
     kbA(ph13b, d - 0.2, e + 0.4, 1150, 210, 1.0, 1.08, 1.5);
     drawR('wasCai', e - 0.4, S1(13) + 1, 1, 1, 1.8); pinA(pWas, WAS, e - 0.4, S1(13) + 1); pinA(pCai13, CAI, e, S1(13) + 1);
     setHL('USA', 0.55 * W_(e - 0.4, S1(13) + 1), 0x5CC8EC); setHL('EGY', 0.45 * W_(e - 0.4, S1(13) + 1), 0x5CC8EC);
-    up(s13, e + 0.2, f); up(low13, f, S1(13) + 0.9);
+    up(s13, e + 0.2, f); FULL(fUSS, t, T(13, 'kanal esa', -0.2), S1(13) + 1.2, 1.04, 1.13, 25, 'USS «Oscar Austin» Suvaysh kanalidan oʻtmoqda · AQSh harbiy-dengiz kuchlari (jamoat mulki)'); up(low13, f, S1(13) + 0.9);
   }
   // ═════════ 14. EVER GIVEN ═════════
   if (t > S0(14) - 2 && t < S1(14) + 2) {
     const a = T(14, 'Ikki ming'), b = T(14, 'Tort yuz'), c = T(14, 'kuchli'), d = T(14, 'Olti kun'), e = T(14, 'Bitta kema');
     if (up(yearEl14, a, b + 1) > 0) yearEl14.innerHTML = 'mart, 2021<small>Ever Given</small>';
-    setLine(LN.canal, 0.6 * W_(S0(14) - 1, S1(14) + 1), 1);
-    pinA(pEG, [32.58, 30.018], b, d); kbA(ph14, c + 0.6, d + 0.2, 1150, 210, 1.0, 1.12, -1.2);
+    setLine(LN.canal, 0.6 * W_(S0(14) - 1, S1(14) + 1) * prog(h_, 0.012, 0.03), 1);
+    if (t > a && t < e) { const p = ll2v(32.5803, 30.0177), q = ll2v(32.5803 + 0.02 * Math.cos(35 * DEG), 30.0177 + 0.017 * Math.sin(35 * DEG)); putShip(egShip, p, q, clamp(h_ * 0.075, 0.00010, 0.0009), false); }
+    pinA(pEG, [32.58, 30.018], b, d); FULL(fEG, t, T(14, 'kanalga', -0.2), d + 0.3, 1.02, 1.3, 0, '«Ever Given» · sunʼiy yoʻldosh surati, 24-mart 2021 · Wikimedia Commons (CC BY 2.0)');
     const qo = W_(d - 0.4, S1(14) + 1.2, .6, .6); qEls.forEach((q, i) => pin(q, [...QN, ...QS][i], qo * clamp((t - d + 0.4 - (i % 22) * 0.05) / 0.3)));
     up(s14a, d, e); up(s14b, T(14, 'har kuni'), e); up(low14, e, S1(14) + 0.9);
   }
@@ -1090,7 +1168,7 @@ function render(tt) {
   if (t > S0(17) - 2 && t < S1(17) + 2) {
     const a = T(17, 'Ikki ming'), b = T(17, 'Hormuz'), c = T(17, 'Neft yangi'), d = T(17, 'Avgustda'), e = T(17, 'Kanal jonlansa'), f = T(17, 'Yopilsa'), g = T(17, 'Yaman');
     pinA(pHor17, P.hormuz, b, c + 1); setHL('IRN', 0.5 * W_(b, c + 1), 0xEF4B4B); const so = W_(b + 1.2, c + 0.6, .3, .5); if (so > 0) stampAt(stamp17, [59.0, 23.4], so, t, b + 1.2);
-    drawR('pipe', c, e + 0.6, 1, 1, 1.6); drawR('yanSuez', c + 1, e + 0.6, 1, 1, 2.0);
+    drawR('pipe', c, e + 0.6, 1, 1, 1.6); drawR('yanSuez', c + 1, e + 0.6, prog(h_, 0.04, 0.2), prog(h_, 0.04, 0.2), 2.0); laneOp.push(W_(c + 1, e + 1));
     up(s17a, d, e - 0.1); up(s17b, T(17, 'oylik'), e - 0.1);
     setHL('EGY', 0.5 * W_(e, f), 0x4FD18B); setHL('SAU', 0.5 * W_(e, f), 0x4FD18B); pinA(pYan, [38.06, 24.09], e, f); pinA(pJed, [39.17, 21.5], e + 0.3, f); up(low17a, e, f - 0.1);
     drawR('capeR', f, g + 0.4, 0.8, 1, 1.6); pinA(pDur, [31.03, -29.87], f + 0.4, g); pinA(pCT, [18.42, -33.92], f + 0.6, g);
@@ -1099,13 +1177,13 @@ function render(tt) {
   // ═════════ 18. XULOSA ═════════
   if (t > S0(18) - 2) {
     const a = T(18, 'Bir bogoz'), b = T(18, 'Sizningcha'), c = T(18, 'Keyingi'), d = T(18, 'Nega'), e = T(18, 'Videoga');
-    up(low18a, a, b - 0.2); laneOp.push(0.5 * W_(a - 1, b));
+    FULL(fKo, t, T(18, 'Dunyo', 0), b - 0.3, 1.03, 1.14, 0, 'Suvaysh kanali · 2009 · Wikimedia Commons (jamoat mulki)'); up(low18a, a, T(18, 'Dunyo', -0.1)); laneOp.push(0.5 * W_(a - 1, b));
     const co = up(cta18, b, c - 0.1, 'translateY(-50%)'); if (co > 0) expo = Math.min(expo, 1 - 0.35 * co);
     pinA(pBab18, [43.4, 12.6], c, e); up(next18, c + 0.4, e - 0.1, 'translateY(-50%)');
     const eo2 = W_(e, END + 1, .8, .01); if (eo2 > 0) { show(endCard, eo2, 'translateY(-50%)'); expo = Math.min(expo, 1 - 0.55 * eo2); }
   }
 
-  FL.lane.update(ft, Math.max(0, ...laneOp));
+  const lo_ = Math.max(0, ...laneOp); FL.lane.update(ft, lo_ * (0.25 + 0.75 * prog(h, 0.05, 0.16))); shipsOnLane(h, lo_);
   show(flash, flashO);
 
   // Shorts: oxirgi karta va subtitrlar
@@ -1161,7 +1239,7 @@ function buildCues() {
   countries = topojson.feature(topo, topo.objects.countries).features;
   const [day, night, spec, cl, st, p0, p1, p2] = await Promise.all([
     tex('assets/tex/day.jpg'), tex('assets/tex/night.jpg'), tex('assets/tex/spec.jpg', false), tex('assets/tex/clouds.jpg', false), tex('assets/tex/stars.jpg'),
-    tex('assets/tex/region_z8.jpg'), tex('assets/tex/strait_z10.jpg'), tex('assets/tex/island_z13.jpg')]);
+    tex('assets/tex/region_z9.jpg'), tex('assets/tex/strait_z12.jpg'), tex('assets/tex/island_z14.jpg')]);
   globeU.tDay.value = day; globeU.tNight.value = night; globeU.tSpec.value = spec;
   globeU.tP0.value = p0; globeU.tP1.value = p1; globeU.tP2.value = p2; cloudU.tC.value = cl; starsMat.map = st; starsMat.needsUpdate = true;
   for (const t of [p0, p1, p2]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; }

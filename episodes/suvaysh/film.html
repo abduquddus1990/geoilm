@@ -57,7 +57,7 @@
   .pin .dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--c, var(--amber)); box-shadow: 0 0 14px var(--c, var(--amber)); }
   .pin .ring { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -8px; border-radius: 50%; border: 2px solid var(--c, var(--amber)); }
   .pin .lab { position: absolute; left: 22px; top: -14px; font: 600 22px var(--sans); letter-spacing: .08em; }
-  .pin .lab small { display: block; font: 400 16px var(--sans); color: var(--dim); letter-spacing: .04em; margin-top: 3px; }
+  .pin .lab small { display: block; font: 400 16px var(--sans); color: rgba(250,244,232,.85); letter-spacing: .04em; margin-top: 3px; }
   .pin.left .lab { left: auto; right: 22px; text-align: right; }
   .pin.big .lab { font: 600 30px var(--serif); letter-spacing: .02em; }
   .ocean { transform: translate(-50%, -50%); font: 400 italic 30px var(--serif); letter-spacing: .32em; color: rgba(190,225,255,.8); white-space: nowrap; text-transform: uppercase; }
@@ -66,7 +66,8 @@
   .stat { left: 110px; top: 210px; }
   .stat .v { font: 700 150px/1 var(--serif); letter-spacing: -.01em; }
   .stat .v small { font-size: .42em; color: var(--amber); margin-left: 10px; }
-  .stat .l { font: 600 22px var(--sans); letter-spacing: .2em; color: var(--dim); text-transform: uppercase; margin-top: 14px; }
+  .stat .l { text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.7); font: 600 22px var(--sans); letter-spacing: .2em; color: var(--dim); text-transform: uppercase; margin-top: 14px; color: rgba(250,244,232,.92); }
+  .stat::before, .year::before, .bars::before { content: ''; position: absolute; left: -420px; top: -300px; width: 1600px; height: calc(100% + 600px); background: radial-gradient(ellipse at 35% 50%, rgba(4,8,14,.40), rgba(4,8,14,0) 70%); z-index: -1; }
   .stat .src { font: 400 15px var(--sans); color: rgba(244,236,223,.45); margin-top: 12px; letter-spacing: .06em; }
   body.v .stat { left: 70px; top: 300px; }
   .note { font: 400 34px/1.35 var(--serif); max-width: 760px; }

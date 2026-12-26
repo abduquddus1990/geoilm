@@ -55,7 +55,7 @@ for f, ts, w, cmap in IMGS:
         rr = S.get(url, timeout=120)
         if rr.ok and rr.headers.get("content-type", "").startswith("image"): break
         print("  yuklab olish qayta:", rr.status_code); time.sleep(8 * (i + 1))
-    from PIL import Image; import io; Image.MAX_IMAGE_PIXELS = None
+    from PIL import Image, ImageFile; import io; ImageFile.LOAD_TRUNCATED_IMAGES = True; Image.MAX_IMAGE_PIXELS = None
     for i in range(6):   # uzilgan yuklash — qayta; oxirgi urinishlarda asl fayl
         try:
             im = Image.open(io.BytesIO(rr.content)); im.load(); break
