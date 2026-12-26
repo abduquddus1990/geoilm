@@ -14,13 +14,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:SuezCanalElGuisr.jpg"
  },
  {
-  "file": "ochilish.jpg",
-  "title": "L'inauguration du canal de Suez, 17 November 1869 Gal18 riou 001f.jpg",
-  "author": "Édouard Riou",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:L'inauguration_du_canal_de_Suez,_17_November_1869_Gal18_riou_001f.jpg"
- },
- {
   "file": "nosir.jpg",
   "title": "Stevan Kragujevic, Gamal Abdel Naser u Beogradu, 1962.jpg",
   "author": "Stevan Kragujević",
@@ -61,5 +54,54 @@
   "author": "Contains modified Copernicus Sentinel data [2021], processed",
   "license": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Container_Ship_'Ever_Given'_stuck_in_the_Suez_Canal,_Egypt_-_March_24th,_2021_cropped.jpg"
+ },
+ {
+  "file": "f_qantara.jpg",
+  "title": "CMA CGM Thalassa (ship, 2008) 001.jpg",
+  "author": "Oliver Clarke from Saltcoats, United Kingdom",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:CMA_CGM_Thalassa_(ship,_2008)_001.jpg"
+ },
+ {
+  "file": "f_portsaid.jpg",
+  "title": "Conti Singa (ship, 1996) 001.jpg",
+  "author": "Vyacheslav Argenberg from Seattle, WA, USA",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Conti_Singa_(ship,_1996)_001.jpg"
+ },
+ {
+  "file": "f_1967.jpg",
+  "title": "Six Day War. An Israeli troop carrier on the east bank of the Suez Canal opposite Ismailia. June 1967. D326-110.jpg",
+  "author": "Moshe Milner",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Six_Day_War._An_Israeli_troop_carrier_on_the_east_bank_of_the_Suez_Canal_opposite_Ismailia._June_1967._D326-110.jpg"
+ },
+ {
+  "file": "f_uss.jpg",
+  "title": "USS Oscar Austin transits the Suez Canal (10025629).jpg",
+  "author": "U.S. Navy USSOA-DDG79 by Petty Officer 2nd Class Jackson Wan",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:USS_Oscar_Austin_transits_the_Suez_Canal_(10025629).jpg"
+ },
+ {
+  "file": "f_evergiven.jpg",
+  "title": "Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021 cropped.jpg",
+  "author": "Contains modified Copernicus Sentinel data [2021], processed",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Container_Ship_'Ever_Given'_stuck_in_the_Suez_Canal,_Egypt_-_March_24th,_2021_cropped.jpg"
+ },
+ {
+  "file": "f_koprik.jpg",
+  "title": "Suez Canal Bridge.jpg",
+  "author": "Kristopher Wilson, U.S. Navy",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Suez_Canal_Bridge.jpg"
+ },
+ {
+  "file": "ochilish.jpg",
+  "title": "L'inauguration du canal de Suez, 17 November 1869 Gal18 riou 001f.jpg",
+  "author": "Édouard Riou",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:L'inauguration_du_canal_de_Suez,_17_November_1869_Gal18_riou_001f.jpg"
  }
 ]
