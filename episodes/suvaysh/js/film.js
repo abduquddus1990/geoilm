@@ -417,8 +417,8 @@ const title = el(`<div class="k">GEOILM · HUJJATLI · 3-QISM</div><div class="m
 const pPS3 = mkPin('PORT SAID', 'shimoliy darvoza', 'left big', '#E9A23B'), pSZ3 = mkPin('SUVAYSH', 'janubiy darvoza', 'big', '#E9A23B'), pIsm = mkPin('ISMOILIYA', '', 'left', '#F3E2BE');
 const s3a = stat('193 <small>km</small>', 'uzunligi'), s3b = stat('24 <small>m</small>', 'chuqurligi'), s3c = stat('0', 'shlyuz · ikki dengiz sathi deyarli teng', '#4FD18B');
 const afr = tag('AFRIKA', '#F3E2BE'), asia = tag('OSIYO', '#F3E2BE');
-const s3d = stat('50–60', 'kema · har kuni');
-const low3 = lower('har bir kema bilan', `${A('milliardlab dollarlik')} yuk`);
+const s3d = stat('70<small>+</small>', 'kema · har kuni · 2023');
+const low3 = lower('ular bilan birga', `${A('milliardlab dollarlik')} yuk`);
 
 // ───────── 4. Ikki yo'l ─────────
 const s4a = stat('<span class="n">0</span> <small>km</small>', 'Xitoy → Yevropa · Suvaysh orqali');
@@ -431,7 +431,7 @@ const pSha = mkPin('SHANXAY', '', '', '#E9A23B'), pRot = mkPin('ROTTERDAM', '', 
 const s5a = stat('<span class="n">0</span><small>%</small>', 'dunyo savdosining'), s5b = stat('<span class="n">0</span><small>%</small>', 'dengizdagi neftning', '#A6E6FF', 'top:470px');
 const s5c = stat('$<span class="n">0</span><small>mlrd</small>', 'Misrga daromad · 2023 · rekord', '#4FD18B');
 const s5d = stat('$<span class="n">0</span><small>mlrd</small>', 'jami · 2019–2024', '', 'top:470px');
-const low5 = lower('Misr uchun', `eng katta ${A('valyuta manbai')}`);
+const low5 = lower('Misr uchun', `eng katta ${A('valyuta manbalaridan')} biri`);
 
 // ───────── 6. Qurilish va Britaniya ─────────
 const yearEl6 = el('', 'year shadow');
@@ -440,14 +440,14 @@ const ph6b = photoR('assets/img/qurilish.jpg', 'Kanal qurilishi · El-Gisr, 1860
 const full6 = full('assets/img/ochilish.jpg');
 const cap6 = lower('17-noyabr, 1869', `Port Saidda ${A('kanalning ochilishi')} · E. Riu gravyurasi`);
 const s6a = stat('100 000<small>+</small>', 'misrlik dehqon · majburiy mehnat');
-const low6a = lower('', `koʻpi ${A('qaytib kelmadi')}`);
+const low6a = lower('', `minglab odam uyiga ${A('qaytib kelmadi')}`);
 const low6b = lower('1875', `qarzga botgan Misr ulushini ${A('Britaniyaga')} sotdi`);
 const card6 = card('80 yil', 'Britaniya imperiyasining<br>hayot tomiri', 'London → Suvaysh → Hindiston');
 const pLon = mkPin('LONDON', '', 'left', '#E9A23B'), pBom = mkPin('BOMBAY', 'Britaniya Hindistoni', '', '#E9A23B');
 
 // ───────── 7. Asvon ─────────
 const pAsw = mkPin('ASVON', 'Nil daryosi', 'big', '#5CC8EC'), pNile = el('Nil', 'ocean shadow');
-const s7a = stat('$270 <small>mln</small>', 'kredit vaʼdasi · AQSh va Britaniya', '#5CC8EC');
+const s7a = stat('$270 <small>mln</small>', 'vaʼda · AQSh, Britaniya, Jahon banki', '#5CC8EC');
 const s7b = stat('$83 <small>mln</small>', 'sovet quroli · 1955', '#EF6B5B');
 const pMos = mkPin('MOSKVA', '', '', '#EF4B4B'), pPra = mkPin('CHEXOSLOVAKIYA', '', 'left', '#EF4B4B'), pCai = mkPin('QOHIRA', '', 'left', '#F3E2BE');
 const stamp7 = stamp('VOZ KECHILDI'), yearEl7 = el('', 'year shadow');
@@ -666,7 +666,7 @@ const CAM = [
   K(S1(5), 31.6, 27.6, 1.35, { ox: .15 }),
   K(S0(6) - 0.6, 32.3, 31.0, 0.26, { tilt: 25, ox: -.14 }),
   K(T(6, 'Bir ming sakkiz yuz oltmish'), 32.33, 30.85, 0.2, { tilt: 30, ox: -.1 }),
-  K(T(6, 'Olti yil', -0.3), 28, 34, 5.0, { ox: .1 }),
+  K(T(6, 'Qarzga', -0.3), 28, 34, 5.0, { ox: .1 }),
   K(S1(6), 32, 32, 5.2, { ox: .1 }),
   K(S0(7) - 0.6, 32.2, 25.5, 1.5, { ox: .12 }),
   K(T(7, 'Lekin', -0.6), 32.4, 25.2, 1.45, { ox: .12 }),
@@ -677,7 +677,7 @@ const CAM = [
   K(S1(7), 32.3, 30.7, 0.45, { ox: -.15 }),
   K(S0(8) - 0.4, 32.9, 31.6, 1.2, { tilt: 18, ox: .1 }),
   K(T(8, 'Lekin Amerika'), 28, 40, 4.2, { ox: .1 }),
-  K(T(8, 'Osha kuni'), 33, 31, 2.4, { ox: .1 }),
+  K(T(8, 'Oshanda'), 33, 31, 2.4, { ox: .1 }),
   K(T(8, 'Togonni ham'), 32.6, 26, 2.0, { ox: -.15 }),
   K(S1(8), 32.8, 25, 2.0, { ox: -.15 }),
   K(S0(9), 40, 25, 4.6),
@@ -936,7 +936,7 @@ function render(tt) {
   }
   // ═════════ 3. GEOGRAFIYA ═════════
   if (t > S0(3) - 2 && t < S1(3) + 2) {
-    const a = T(3, 'Kanal'), b = T(3, 'Shimolda'), c = T(3, 'Uzunligi'), d = T(3, 'chuqurligi'), e = T(3, 'shlyuzi'), f = T(3, 'Bir tomoni'), g = T(3, 'Har kuni'), h = T(3, 'ularning');
+    const a = T(3, 'Kanal'), b = T(3, 'Shimolda'), c = T(3, 'Uzunligi'), d = T(3, 'chuqurligi'), e = T(3, 'shlyuzi'), f = T(3, 'Bir tomoni'), g = T(3, 'Har kuni'), h = T(3, 'Ular bilan');
     setLine(LN.canal, 0.85 * W_(a, f + 1, .6, .8), eo(prog(t, a, a + 2)));
     pinA(ocF, [32.0, 31.65], a + 0.3, c); pinA(ocH, [32.62, 29.75], a + 0.8, c);
     pinA(pPS3, P.portSaid, b, f); pinA(pSZ3, P.suez, T(3, 'janubda'), f); pinA(pIsm, P.ismailia, b + 1.2, f);
@@ -966,7 +966,7 @@ function render(tt) {
   }
   // ═════════ 6. QURILISH VA BRITANIYA ═════════
   if (t > S0(6) - 2 && t < S1(6) + 2) {
-    const a = T(6, 'Kanalni'), y = T(6, 'bir ming sakkiz yuz ellik'), b = T(6, 'On yil'), c = T(6, 'ularning'), d = T(6, 'Bir ming sakkiz yuz oltmish'), e = T(6, 'Olti yil'), f = T(6, 'Shundan');
+    const a = T(6, 'Kanalni'), y = T(6, 'bir ming sakkiz yuz ellik'), b = T(6, 'On yil'), c = T(6, 'Minglab odam'), d = T(6, 'Bir ming sakkiz yuz oltmish'), e = T(6, 'Qarzga'), f = T(6, 'Shundan');
     kbA(ph6a, a, b + 0.3, 1290, 190, 1.0, 1.08, 2);
     if (up(yearEl6, y, b) > 0) yearEl6.innerHTML = '1859<small>qazish boshlandi</small>';
     kbA(ph6b, b, d - 0.2, 1120, 220, 1.02, 1.12, -1.5); up(s6a, b + 0.4, c + 0.2); up(low6a, c, d - 0.3);
@@ -993,7 +993,7 @@ function render(tt) {
   }
   // ═════════ 8. 1956 ═════════
   if (t > S0(8) - 2 && t < S1(8) + 2) {
-    const a = T(8, 'Britaniya'), b = T(8, 'Lekin Amerika'), c = T(8, 'Sovet'), d = T(8, 'Bosqinchilar'), e = T(8, 'Osha kuni'), f = T(8, 'Togonni ham');
+    const a = T(8, 'Britaniya'), b = T(8, 'Lekin Amerika'), c = T(8, 'Sovet'), d = T(8, 'Ular orqaga'), e = T(8, 'Oshanda'), f = T(8, 'Togonni ham');
     setHL('EGY', 0.3 * W_(a - 1, e), 0xF3E2BE); setHL('ISR', 0.5 * W_(a - 1, b), 0xEF4B4B);
     drawR('isr56a', a, b, 1, 1, 1.4); drawR('isr56b', a + 0.3, b, 1, 1, 1.4); drawR('isr56c', a + 0.6, b, 1, 1, 1.4);
     drawR('cypPS', T(8, 'Frantsiya'), b, 1, 1, 1.2); pinA(pCyp, CYP, T(8, 'Frantsiya'), b); pinA(pIsr, [34.85, 31.9], T(8, 'Isroil'), b);
@@ -1010,7 +1010,7 @@ function render(tt) {
   }
   // ═════════ 10. 1967 ═════════
   if (t > S0(10) - 2 && t < S1(10) + 2) {
-    const a = T(10, 'Avval'), b = T(10, 'Bir ming'), c = T(10, 'Xabar yolgon'), d = T(10, 'Shunga'), e = T(10, 'Birlashgan'), f = T(10, 'Tiran'), g = T(10, 'Isroil neftining'), h = T(10, 'Bitta');
+    const a = T(10, 'Avval'), b = T(10, 'Bir ming'), c = T(10, 'Xabar yolgon'), d = T(10, 'Shunga'), e = T(10, 'BMT'), f = T(10, 'Tiran'), g = T(10, 'Isroil neftining'), h = T(10, 'Bitta');
     pinA(pJor, [35.6, 32.4], a, b); setHL('SYR', 0.5 * W_(a, b + 2), 0xE9A23B); setHL('ISR', 0.5 * W_(a, b + 2), 0x5CC8EC);
     if (up(yearEl10, b, c) > 0) yearEl10.innerHTML = '13-may, 1967<small>Moskva → Qohira</small>';
     drawR('mosCai', b + 0.5, d, 1, 1, 1.4); pinA(pMos, MOS, b + 0.4, d); pinA(pCai, CAI, b + 1, d);
@@ -1141,7 +1141,7 @@ function buildCues() {
   cue(T(5, 'Oddiy'), 'hit', -13); cue(T(5, 'on milliard', -0.4), 'hit', -10); ticks(T(5, 'on milliard', -0.4), T(5, 'on milliard', 1.0), 0.07, -26);
   cue(S0(6) - 1.0, 'projector', -22, 30); cue(T(6, 'Bir ming sakkiz yuz oltmish'), 'boom', -10);
   cue(T(7, 'Chexoslovakiya'), 'alarm', -22, 2.5); cue(T(7, 'Bir ming toqqiz yuz ellik oltinchi', 0.8), 'hit', -8); cue(T(7, 'Bir hafta', 1.4), 'boom', -7);
-  cue(T(8, 'Britaniya'), 'boom', -6); cue(T(8, 'Sovet'), 'alarm', -20, 2.5); cue(T(8, 'Osha kuni'), 'hit', -10);
+  cue(T(8, 'Britaniya'), 'boom', -6); cue(T(8, 'Sovet'), 'alarm', -20, 2.5); cue(T(8, 'Oshanda'), 'hit', -10);
   cue(S0(10) - 1.0, 'projector', -24, 20); cue(T(10, 'Xabar yolgon'), 'hit', -8); cue(T(10, 'Tiran', 0.6), 'hit', -10);
   cue(T(11, 'Beshinchi'), 'boom', -3); cue(T(11, 'Kanal ichida'), 'horn', -15); cue(T(11, 'Sakkiz yil', 0, 2), 'boom', -6);
   cue(T(12, 'ikki milliard', -0.3), 'hit', -11); ticks(T(12, 'Misrda'), T(12, 'Misrda', 1.4), 0.07, -26);

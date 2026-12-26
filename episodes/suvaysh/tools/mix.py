@@ -19,8 +19,8 @@ def load(path, filt=None):
     return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 
 
-VOICE_FX = ("highpass=f=75,equalizer=f=200:t=q:w=1.0:g=1.5,equalizer=f=3200:t=q:w=1.4:g=2.0,equalizer=f=7500:t=q:w=2:g=-1.5,"
-            "acompressor=threshold=-22dB:ratio=3:attack=6:release=150:makeup=2.5,alimiter=limit=0.9")
+# Egasining ovozi oldindan tozalangan (uzun/tools/ovoz_tozalash.py): bu yerda faqat iliqlik va himoya
+VOICE_FX = "equalizer=f=180:t=q:w=1.0:g=1.0,alimiter=limit=0.92:level=0"
 
 
 def db(x): return 10 ** (x / 20)
@@ -43,6 +43,31 @@ def env_follow(x, att=0.08, rel=0.45):
     for i, v in enumerate(on):
         a = a_up if v > s else a_dn; s = a * s + (1 - a) * v; out[i] = s
     return np.repeat(out, hop)
+
+
+def room(v):
+    """Qisqa, yumshoq xona aksi — quruq yozuv musiqa bilan bitta makonda eshitilsin."""
+    from scipy.signal import fftconvolve, butter, sosfilt
+    r = np.random.default_rng(7); n = int(0.42 * SR); t = np.arange(n) / SR
+    ir = r.standard_normal((n, 2)) * np.exp(-t / 0.085)[:, None]; ir[: int(0.012 * SR)] = 0
+    ir = sosfilt(butter(2, [250, 4200], "band", fs=SR, output="sos"), ir, axis=0); ir /= np.sqrt((ir ** 2).sum(0))
+    return np.stack([fftconvolve(v[:, c], ir[:, c])[: len(v)] for c in (0, 1)], 1).astype(np.float32)
+
+
+def carve(m, e):
+    """Nutq paytida musiqaning 900–4200 Hz qismini yana ~4 dB pasaytirish: so'z tiniq, musiqa esa to'la qoladi."""
+    from scipy.signal import butter, sosfiltfilt
+    b = sosfiltfilt(butter(2, [900, 4200], "band", fs=SR, output="sos"), m, axis=0).astype(np.float32)
+    return m - b * (e * 0.38)[:, None]
+
+
+def level(m, target=-22.0, amount=0.65):
+    """Musiqaning juda past va juda baland joylarini sekin (≈5 s) tekislash — butun video bo'yicha fon bir xil sezilsin."""
+    from scipy.ndimage import gaussian_filter1d
+    hop = SR // 10; n = len(m) // hop
+    p = gaussian_filter1d((m[: n * hop].reshape(n, -1) ** 2).mean(1), 25)
+    g = np.clip((target - 10 * np.log10(p + 1e-9)) * amount, -10, 12)
+    return m * (10 ** (np.interp(np.arange(len(m)) / hop, np.arange(n) + .5, gaussian_filter1d(g, 15)) / 20))[:, None].astype(np.float32)
 
 
 def sfx(name, d=0):
@@ -71,7 +96,7 @@ def main():
     for k in idx:
         v = load(os.path.join(ROOT, "voice", f"{k + 1:02d}.mp3"), VOICE_FX)
         place(voice, v, secs[k]["t0"] - T0)
-    M = load(LD); Dm = load(DC); xf = 2.5; F = int(xf * SR); fin = np.linspace(0, 1, F)[:, None]
+    M = level(load(LD)); Dm = level(load(DC)); xf = 2.5; F = int(xf * SR); fin = np.linspace(0, 1, F)[:, None]
     while len(M) < (D + 120) * SR:   # uzun video: musiqa yetmasa — silliq ulab takrorlaymiz
         G = int(4 * SR); r = np.linspace(0, 1, G)[:, None]; head = M[:G] * r; tail = M[-G:] * (1 - r)
         M = np.concatenate([M[:-G], tail + head, M[G:len(M) if len(M) < 400 * SR else int(380 * SR)]])
@@ -82,7 +107,7 @@ def main():
         d = Dm.copy(); d[:F] *= fin; d[-F:] *= 1 - fin
         tb = t5 + len(d) / SR - xf
         b = M[int(t5 * SR): int((t5 + D - tb + 1) * SR)].copy(); b[:F] *= fin
-        place(music, a, 0); place(music, d * db(1.5), t5); place(music, b, tb)
+        place(music, a, 0); place(music, d, t5); place(music, b, tb)
     else:
         src, start = {1: (M, 0.0), 2: (M, 40.0), 5: (Dm, 0.0), 7: (M, 200.0)}[int(sys.argv[4])]
         seg = src[int(start * SR): int((start + D + 1) * SR)].copy()
@@ -91,9 +116,10 @@ def main():
         place(music, seg, 0)
     # oxirida so'nish
     f = int(3.0 * SR); music[N - f - int(0.5 * SR): N - int(0.5 * SR)] *= np.linspace(1, 0, f)[:, None]; music[N - int(0.5 * SR):] = 0
+    voice += room(voice) * db(-19)
     e = env_follow(voice); e = np.pad(e, (0, max(0, N - len(e))))[:N]
-    gain = db(-7) * (1 - e) + db(-19) * e
-    music *= gain[:, None]
+    gain = db(-8) * (1 - e) + db(-15.5) * e
+    music = carve(music, e) * gain[:, None]
     cache = {}
     for ev in E["ev"]:
         key = (ev["s"], ev.get("d", 0))
