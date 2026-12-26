@@ -16,10 +16,10 @@ desc += ("\n\nMualliflik:\nSun'iy yo'ldosh: Sentinel-2 cloudless 2016 © EOX IT 
 def post(m, **kw):
     r = requests.post(f"{API}/{m}", timeout=600, **kw); print(m, r.status_code, r.text[:200]); return r
 with open(thumb, "rb") as f:
-    post("sendPhoto", data={"chat_id": chat, "caption": "🖼 Muqova (thumbnail) — Suvaysh kanali"}, files={"photo": f})
+    post("sendPhoto", data={"chat_id": chat, "caption": "🖼 Muqova (thumbnail) — Bob al-Mandab"}, files={"photo": f})
 if os.path.getsize(prev) < 49 * 1024 * 1024:
     with open(prev, "rb") as f:
         post("sendVideo", data={"chat_id": chat, "caption": "👀 Ko'rish uchun (siqilgan nusxa). YouTube uchun 1080p fayl — pastdagi havolada.", "supports_streaming": "true"}, files={"video": f})
 post("sendMessage", data={"chat_id": chat, "parse_mode": "HTML", "disable_web_page_preview": "true",
-     "text": f"🎬 <b>Suvaysh kanali — tayyor</b>\n\n⬇️ YouTube uchun 1080p fayl:\n{url}\n\n<b>Nomi:</b>\n<code>{M['title']}</code>\n\n<b>Qadab qo'yiladigan izoh:</b>\n<code>{M['pinned_comment']}</code>\n\n<b>Teglar:</b>\n<code>{', '.join(M['tags'])}</code>"})
+     "text": f"🎬 <b>Bob al-Mandab — tayyor</b>\n\n⬇️ YouTube uchun 1080p fayl:\n{url}\n\n<b>Nomi:</b>\n<code>{M['title']}</code>\n\n<b>Qadab qo'yiladigan izoh:</b>\n<code>{M['pinned_comment']}</code>\n\n<b>Teglar:</b>\n<code>{', '.join(M['tags'])}</code>"})
 post("sendMessage", data={"chat_id": chat, "text": "📝 Tavsif (nusxa olib qo'ying):\n\n" + desc[:4000]})

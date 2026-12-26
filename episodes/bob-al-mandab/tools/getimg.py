@@ -2,30 +2,20 @@
 import json, os, sys, time, requests
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 S = requests.Session(); S.headers["User-Agent"] = "geoilm-video-tool/1.0 (educational; github.com/abduquddus1990/geoilm)"
-IMGS = [  # fayl, [Commons nomlari — birinchi topilgani], kenglik, izoh (videodagi yozuv)
-    ("lesseps.jpg", ["Ferdinand de Lesseps by Nadar.jpg"], 900, None),
-    ("qurilish.jpg", ["SuezCanalElGuisr.jpg"], 1400, None),
-    ("nosir.jpg", ["Stevan Kragujevic, Gamal Abdel Naser u Beogradu, 1962.jpg"], 1000, None),
-    ("portsaid1956.jpg", ["The Suez Crisis (operation Musketeer) 1956 MH23509.jpg",
-                          "THE SUEZ CRISIS (OPERATION MUSKETEER) 1956 MH23509.jpg",
-                          "The Suez Crisis (operation Musketeer) 1956 MH23500.jpg"], 1400,
-     {"MH23500": "Port Said, noyabr 1956 · Britaniya desanti qirgʻoqqa tushmoqda"}),
-    ("asvon.jpg", ["High Dam Burg, Aswan, Egypt, Oct 2004.jpg"], 1400, None),
+IMGS = [  # fayl, [Commons nomlari — birinchi topilgani], kenglik, izoh
+    ("f_enterprise.jpg", ["Flickr - Official U.S. Navy Imagery - USS Enterprise and USS Vicksburg transit the Bab el-Mandeb Strait..jpg"], 2560, None),
+    ("f_perim.jpg", ["Perim and Shaikh Said Peninsula.jpg"], 2560, None),
+    ("perim1904.jpg", ["Zicht op baai met vissersboten in Perim, RP-F-F16253-A.jpg"], 1500, None),
+    ("f_adan1967.jpg", ["Aden- 1967 (8196340177).jpg"], 2560, None),
     ("kesib1973.jpg", ["Egyptians Crossing Suez Canal - Flickr - The Central Intelligence Agency.jpg",
-                       "Egyptians Crossing Suez Canal - Flickr - The Central Intelligence Agency (1).jpg",
-                       "Bridge Crossing.jpg"], 1400, None),
-    ("kempdevid.jpg", ["Close up of Menahem Begin, Jimmy Carter and Anwar Sadat at Camp David., 09-07-1978 - NARA - 181133.tif",
-                       "Begin, Carter and Sadat at Camp David 1978.jpg"], 1400, None),
-    ("evergiven.jpg", ["Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021 cropped.jpg",
-                       "Ever Given Suez Canal 24 March 2021.jpg"], 1400, None),
-    # to'liq ekran suratlar (26.12)
-    ("f_qantara.jpg", ["CMA CGM Thalassa (ship, 2008) 001.jpg"], 2560, None),
-    ("f_portsaid.jpg", ["Conti Singa (ship, 1996) 001.jpg"], 2560, None),
-    ("f_1967.jpg", ['Six Day War. An Israeli troop carrier on the east bank of the Suez Canal opposite Ismailia. June 1967. D326-110.jpg'], 2560, None),
-    ("f_uss.jpg", ["USS Oscar Austin transits the Suez Canal (10025629).jpg"], 2560, None),
-    ("f_evergiven.jpg", ["Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021 cropped.jpg"], 2560, None),
-    ("f_koprik.jpg", ["Suez Canal Bridge.jpg"], 2100, None),
-    ("ochilish.jpg", ["L'inauguration du canal de Suez, 17 November 1869 Gal18 riou 001f.jpg"], 2560, None),
+                       "Egyptians Crossing Suez Canal - Flickr - The Central Intelligence Agency (1).jpg", "Bridge Crossing.jpg"], 1400, None),
+    ("f_lemonnye.jpg", ["U.S. Airmen with the 303rd Expeditionary Rescue Squadron load a U.S. Air Force HH-60W Jolly Green II into a C-5M Super Galaxy prior to redeploying at Camp Lemonnier, Djibouti, Oct. 29, 2023.jpg"], 2560, None),
+    ("xitoy_aqsh.jpg", ["CJTF-HOA 161107-Z-BT533-029.jpg"], 1500, None),
+    ("f_jibuti_port.jpg", ["The container terminal at the Port of Djibouti.jpg"], 2560, None),
+    ("f_galaxy.jpg", ["Car carrier Galaxy Leader.jpg"], 2560, None),
+    ("f_ike.jpg", ["IKE Conducts Flight Operations in 5th Fleet Area of Operations (8223320).jpg"], 2560, None),
+    ("f_kabel.jpg", ["Cable Ship - Global Sentinel - Tyco Telecom.jpg"], 2560, None),
+    ("f_panama.jpg", ["Miraflores Locks, Panama - 11.jpg"], 2560, None),
 ]
 API = "https://commons.wikimedia.org/w/api.php"
 def info(title, w):
