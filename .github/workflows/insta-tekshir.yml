@@ -1,0 +1,17 @@
+name: Instagram tokenini tekshirish
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/insta-tekshiruv"]
+permissions:
+  contents: read
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_TOKEN: ${{ secrets.GEOILM_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.GEOILM_IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python tools/insta_tekshir.py
