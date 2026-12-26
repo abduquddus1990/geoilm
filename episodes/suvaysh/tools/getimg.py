@@ -55,9 +55,13 @@ for f, ts, w, cmap in IMGS:
         rr = S.get(url, timeout=120)
         if rr.ok and rr.headers.get("content-type", "").startswith("image"): break
         print("  yuklab olish qayta:", rr.status_code); time.sleep(8 * (i + 1))
-    if not rr.ok or not rr.headers.get("content-type", "").startswith("image"): rr = S.get(ii["url"], timeout=180)
     from PIL import Image; import io; Image.MAX_IMAGE_PIXELS = None
-    im = Image.open(io.BytesIO(rr.content)).convert("RGB"); im.thumbnail((w, w * 2)); im.save(os.path.join(ROOT, "assets", "img", f), quality=91)
+    for i in range(6):   # uzilgan yuklash — qayta; oxirgi urinishlarda asl fayl
+        try:
+            im = Image.open(io.BytesIO(rr.content)); im.load(); break
+        except Exception as e:
+            print("  qayta:", e); time.sleep(5 * (i + 1)); rr = S.get(url if i < 3 else ii["url"], timeout=180)
+    im = im.convert("RGB"); im.thumbnail((w, w * 2)); im.save(os.path.join(ROOT, "assets", "img", f), quality=91)
     strip = lambda s: __import__("re").sub("<[^>]+>", "", s or "").strip()
     cred.append({"file": f, "title": title, "author": strip(m.get("Artist", {}).get("value"))[:60] or "?", "license": m.get("LicenseShortName", {}).get("value", "?"),
                  "url": "https://commons.wikimedia.org/wiki/File:" + title.replace(" ", "_")})
