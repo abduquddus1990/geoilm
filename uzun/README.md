@@ -59,7 +59,7 @@ sudo systemctl enable --now geoilm-uzun-bot
 `shorts[]`: `sections` (uzun videodagi bo'limlar), `hook`, `title`. `next` — keyingi qism nomi (yakuniy kartochka).
 
 ## Egasi bilan kelishilgan qoidalar (2026-12-20)
-- Ovoz: ElevenLabs, alhimik1 (lULnr0IF02wXmcO71zJN) — Hormuz/Malakka ovozi, oylik chegara 120 000 belgi (`uzun/state/elevenlabs_usage.json` + obuna tekshiruvi).
+- Ovoz (2026-12-26): egasi studiyada O'ZI o'qiydi, bo'limma-bo'lim WAV. ElevenLabs geoilm uchun ishlatilmaydi. Matnlar: `episodes/*/diktor.txt` → PDF: `uzun/tools/diktor_pdf.py`.
 - Diktor matni botga yuborilmaydi (`GEOILM_VOICE_BY_USER=1` bo'lsagina qaytadi).
 - Har bir ssenariy ishlab chiqarishdan OLDIN Claude chatida egasi bilan maslahatlashib tasdiqlanadi.
 - Tayyor video avval @geoilmbot ga yuboriladi (1080p havola + ko'rik nusxa + nom, tavsif, izoh); egasi ko'rib, YouTube'ga qo'lda yuklaydi (2026-12-21).

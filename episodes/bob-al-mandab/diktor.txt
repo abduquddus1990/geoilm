@@ -1,0 +1,79 @@
+= Bob al-Mandab
+~ Diktor matni · «Dunyo savdo yo'llari», 4-qism · 16 bo'lim + 3 ta Shorts
+~ **Belgilar**
+~ **Qalin harf** — urg'u: shu so'zni kuchliroq va sal sekinroq ayt.
+~ / — qisqa pauza (yarim soniya).
+~ // — uzun pauza (1–1,5 soniya).
+~ {qavs ichidagi yozuv} — ohang ko'rsatmasi, o'qilmaydi.
+~ **Studiyada**
+~ • Har bo'limni alohida fayl qilib yozdir: 01.wav, 02.wav… Bo'lsa WAV, 48 kHz, 24 bit, mono.
+~ • Adashsang to'xtama: 2 soniya jim tur va gapni boshidan qayta o'qi.
+~ • Boshida 10 soniya jimlikni yozdir — shovqinni tozalashga kerak bo'ladi.
+~ • Musiqa va effekt qo'shilmasin. Toza yozuvni ham, xom yozuvni ham olib ket.
+~ • Mikrofondan bir qarich uzoqlikda, doim bir xil masofada tur.
+# 01 | Kirish | past, sirli. Raqamlarda sekin kuchay, oxirgi savolni deyarli shivirlab ber.
+Arablar bu bo'g'ozni **«ko'z yoshlar darvozasi»** deb atashgan. // Eni bor-yo'g'i **29 kilometr**. / Lekin shu tor yo'ldan / **neft** ham, / **konteynerlar** ham, / hatto sizning **internetingiz** ham o'tadi. //
+2026-yil sentabrida / bu darvozaning kaliti / **bitta qurolli guruh** qo'liga o'tdi. //
+{past} Endi dunyo savdosiga / **kim** ruxsat beradi? //
+# 02 | Salomlashish | iliq, jilmayib. Oxirgi gap salobatli.
+Salom, bu **Geoilm**. / «Dunyo savdo yo'llari» seriyasining **to'rtinchi** qismi. / Hormuz, / Malakka / va Suvayshdan keyin navbat — / **Bob al-Mandabga**. // Qizil dengizning **janubiy darvozasiga**. //
+# 03 | Nega «ko'z yoshlar»? | ertak aytgandek, sekin va sirli. Afsona qismida ovozni pasaytir.
+O'tgan safar savol qoldirgan edik: / **nega** «ko'z yoshlar darvozasi»? //
+Arabchada «bob» — **darvoza**, / «mandab» — **yig'i, qayg'u**. //
+Birinchi izoh oddiy: / bu yerda oqim **kuchli**, / kemalar ko'p **halok bo'lgan**. //
+{sirli} Ikkinchisi — **afsona**. / Go'yo qadimda **dahshatli zilzila** / Arabistonni Afrikadan **ajratib** yuborgan / va son-sanoqsiz odam **suvga g'arq** bo'lgan. // Darvoza o'shalarning **ko'z yoshi** bilan atalgan. //
+# 04 | Geografiya | tiniq, xaritada ko'rsatib turgandek.
+Bir tomonda **Yaman**, / qarshisida **Jibuti** va **Eritreya**. // Shimolda **Qizil dengiz**, / janubda **Adan ko'rfazi**, / undan narida — **Hind okeani**. //
+Bo'g'oz o'rtasida kichkina **Perim** oroli turadi, / mahalliy nomi — **Mayyun**. // U yo'lni **ikkiga** bo'ladi: / sharqiy yo'lak **tor**, / chuqurligi atigi **30 metr**. / G'arbiy yo'lak **keng**, / chuqurligi **300 metrdan** oshadi. //
+Katta kemalar uchun ajratilgan yo'lakning eni / har yo'nalishda taxminan **uch kilometr**. //
+# 05 | Raqamlar | ishonchli. Ikki raqam orasidagi farqni ovoz bilan ko'rsat: birini baland, birini past.
+**2023-yilda** bu yerdan har kuni / **9 million 300 ming barrel** neft o'tgan. // 2024-yilda esa — / **4 million 100 ming**. // **Ikki barobardan** ham ko'p yo'qotish. //
+Agar darvoza yopilsa, / Arab dengizidan Yevropaga ketayotgan tanker / **Afrikani aylanib** o'tadi / va yo'lda qariyb **15 kun** yo'qotadi. //
+{xulosa} Va eng muhimi: / Bob al-Mandab yopilsa, / Suvayshning janubiy eshigi ham **yopiladi**. / Bu — **bitta yo'lning** ikki darvozasi. //
+# 06 | Britaniya va ko'mir | hikoya ohangi, vazmin.
+Bu yerning qadrini birinchi bo'lib **imperiyalar** tushundi. // **1839-yilda** Britaniya **Adan** portini egalladi. / Hindistonga ketayotgan paroxodlarga **ko'mir** kerak edi. //
+**1857-yilda** inglizlar **Perim** orolini ham oldi. // O'n ikki yildan keyin **Suvaysh ochildi** — / va kichkina orol / dunyoning eng gavjum yo'llaridan birining **qorovuliga** aylandi. //
+**1967-yil** noyabrda so'nggi britan askari Adandan **chiqib ketdi**. / {past} Lekin bo'sh joy / uzoq **bo'sh turmadi**. //
+# 07 | Sovet Ittifoqi keladi | josuslik filmi ohangi, sovuqqon.
+Janubiy Yaman **Moskva** tomonga o'tdi. // 1970-yillarda sovet kemalari **Adan** portidan foydalana boshladi. / Qarshi qirg'oqda, / o'sha paytda **Efiopiyaga** qarashli **Dahlak** orollarida / sovet floti **baza** qurdi. //
+Shunday qilib, / Qizil dengizning **ikkala** qirg'og'ida / **sovet bayrog'i** paydo bo'ldi. // Vashington javoban / **Ummon** va Hind okeanidagi tayanchlarini kuchaytirdi. //
+# 08 | 1973-yil: birinchi qulf | tez, taranglik bilan. Oxirgi gapni sekin va aniq ayt.
+**1973-yil** oktabr. // Misr qo'shinlari **Suvayshni** kesib o'tayotgan paytda, / undan **ikki ming kilometrdan** ortiq janubda / Misr harbiy kemalari **Bob al-Mandabni** to'sdi. //
+Nishon — / Isroilning **Eylat** porti. / Eron nefti Isroilga / **aynan shu yo'ldan** kelardi. //
+{sekin} Dunyo o'shanda **bir narsani** tushundi: / Suvayshni yopish uchun / Suvayshning **o'zi shart emas**. //
+# 09 | Obuna | iliq, yengil. Iltimos qilma, taklif qil.
+Shunday hikoyalar sizga yoqsa, / kanalga **obuna bo'lib** qo'ying. / Seriyada hali **ko'p darvoza** bor. //
+# 10 | Jibuti: ijaraga berilgan davlat | hayrat va yengil kinoya. Raqamlarni narx aytgandek o'qi.
+Endi qarshi qirg'oqqa qaraymiz. // **Jibuti** — / aholisi bir milliondan sal ko'proq, / **nefti yo'q** davlat. / Lekin uning **manzili** bor. //
+Bu kichkina mamlakatda / **beshta** davlatning harbiy bazasi joylashgan: / **Amerika**, / **Xitoy**, / **Frantsiya**, / **Yaponiya** / va **Italiya**. //
+Amerika bazasi uchun yiliga **63 million dollar** to'laydi, / Xitoy — taxminan **20 million**. // {hayrat} Xitoy **2017-yilda** o'zining xorijdagi **birinchi** bazasini / aynan shu yerda ochdi — / Amerika bazasidan **o'n kilometrcha** narida. //
+Jibutida shunday deyishadi: / **«Bizning neftimiz — geografiyamiz»**. //
+# 11 | Efiopiya: qulflangan gigant | hamdardlik bilan, jiddiy.
+Qo'shnisi **Efiopiya** esa buning teskarisi. // Aholisi **yuz milliondan** ko'p, / lekin **dengizi yo'q**. // **1993-yilda** Eritreya mustaqil bo'lgach, / Efiopiya butun qirg'og'idan **ayrildi**. //
+Bugun uning tashqi savdosining qariyb **95 foizi** / **bitta** port — / **Jibuti** orqali o'tadi. / Buning uchun yiliga **bir yarim-ikki milliard dollar** to'laydi. //
+{o'ylantirib} Biz, o'zbeklar, / dengizsizlik **nima ekanini** yaxshi bilamiz. //
+# 12 | Husiylar | xavotirli, qisqa gaplar. Kema nomlarini aniq ayt.
+**2023-yil 19-noyabr**. // Yamandagi **husiylar** vertolyotdan tushib, / **«Galaxy Leader»** {«Gelaksi Lider»} kemasini **egallab oldi**. // Ular buni G'azodagi urushga **javob** deb e'lon qildi. //
+Keyingi yillarda **yuzdan ortiq** savdo kemasi nishonga olindi. / **To'rttasi** cho'kdi. / {past} Kamida **sakkiz** dengizchi halok bo'ldi. //
+Amerika va Britaniya **zarba berdi**. / 2025-yil may oyida **Ummon** vositachiligida / Vashington va husiylar **o't ochishni to'xtatdi**. // Lekin husiylar **joyida qoldi**. //
+# 13 | Suv ostidagi bo'g'oz | sirli, keyin hayrat bilan. «Internet» so'zida to'xta.
+Bu yerda **ko'rinmaydigan** yo'l ham bor. // Dengiz tubidan / **15 ta** xalqaro kabel o'tadi. / Yevropa va Osiyo o'rtasidagi aloqaning **90 foizga yaqini** — / shu yo'lda. //
+2024-yil fevralda / husiylar urgan **«Rubymar»** {«Rubimar»} kemasi / langarini sudrab **suzib yurdi**. / Amerika rasmiylariga ko'ra, / aynan shu langar **uchta kabelni** uzgan. //
+{hayrat} **Bitta langar** — / va uch qit'ada **internet** sekinlashdi. //
+# 14 | 2026: kalit qo'ldan qo'lga o'tdi | yangiliklar boshlovchisidek, shiddatli. «Perim oroli»dan keyin pauza.
+2026-yil hammasini **o'zgartirdi**. // Hormuz to'silgach, / Saudiya neftini quvur orqali **Qizil dengizga** burdi. / Bahorda Bob al-Mandabdan kuniga / **8 million 100 ming barrel** neft o'tdi — / bir yil avvalgidan **deyarli ikki barobar** ko'p. //
+Iyulda husiylar Saudiya portlariga **qamal** e'lon qildi. // **11-sentabrda** esa / **Perim oroli** ularning qo'liga o'tdi. // {sekin} Bir paytlar **Britaniya** qo'riqlagan orol / endi **husiylarniki**. //
+# 15 | Kimga ochiq, kimga yopiq? | tahlilchi ohangi, vazmin. Ro'yxatni teng sur'atda o'qi.
+G'alati, lekin noyabrda bo'g'ozdan **1 380 ta** kema o'tdi. / Bu 2023-yil dekabridan beri **eng yuqori** ko'rsatkich. // Husiylar yo'lni **yopmadi** — / ular yo'lni **saralayapti**: / hamma o'taversin, / **Saudiya** kemalaridan tashqari. //
+{sanab} Kim **yutadi**, / kim **yutqazadi?** // Saudiyaning neft yo'li **xavf ostida**. / Misr Suvaysh daromadining **bir qismidan** ayrilgan. / Amerika flotini **shu yerda** ushlab turishga majbur. / Rossiya nefti **janubga**, Osiyoga / shu yo'ldan ketadi. / Xitoy esa ham **bazasini**, / ham **savdosini** saqlab qolmoqchi. //
+# 16 | Xulosa | xulosa vazmin, savol samimiy, keyingi qism sirli, xayrlashuv iliq.
+Hormuz — **neftning** darvozasi. / Suvaysh — **pulning** darvozasi. / Bob al-Mandab esa — / **ikkalasining kaliti**. //
+{savol} Sizningcha, bunday bo'g'ozni **kim** qo'riqlashi kerak: / **qirg'oqdagi** davlatmi / yoki **butun dunyo** birgalikdami? / **Izohda** yozing. //
+Keyingi qismda **okeandan okeanga** o'tamiz. / U yerda ulkan kemalar / **tog'dan oshib** o'tadi. // {shivirlab} **Qanday qilib?** // Javobi — **Panama** kanalida. //
+{iliq} Videoga **layk** bosing, / kanalga **obuna** bo'ling. / **Geoilm** bilan dunyoni **birga** kashf etamiz. //
+# Shorts 1 | Ko'z yoshlar darvozasi | sirli
+Nega dunyoning eng muhim bo'g'ozlaridan biri / **«ko'z yoshlar darvozasi»** deb ataladi? // Javobi — **zilzila haqidagi** afsonada. //
+# Shorts 2 | Jibuti | hayrat bilan
+**Amerika** va **Xitoy** askarlari / **bitta** kichkina davlatda **qo'shni** bo'lib yashaydi. // Va ikkalasi ham **ijara** to'laydi. //
+# Shorts 3 | Langar va internet | jonli
+**Bitta kemaning langari** / uch qit'ada **internetni** sekinlashtirdi. // Bu qanday bo'lishi **mumkin?** //

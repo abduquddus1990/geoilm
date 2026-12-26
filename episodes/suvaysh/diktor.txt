@@ -1,0 +1,93 @@
+= Suvaysh kanali
+~ Diktor matni · «Dunyo savdo yo'llari», 3-qism · 18 bo'lim + 3 ta Shorts
+~ **Belgilar**
+~ **Qalin harf** — urg'u: shu so'zni kuchliroq va sal sekinroq ayt.
+~ / — qisqa pauza (yarim soniya).
+~ // — uzun pauza (1–1,5 soniya).
+~ {qavs ichidagi yozuv} — ohang ko'rsatmasi, o'qilmaydi.
+~ **Studiyada**
+~ • Har bo'limni alohida fayl qilib yozdir: 01.wav, 02.wav… Bo'lsa WAV, 48 kHz, 24 bit, mono.
+~ • Adashsang to'xtama: 2 soniya jim tur va gapni boshidan qayta o'qi.
+~ • Boshida 10 soniya jimlikni yozdir — shovqinni tozalashga kerak bo'ladi.
+~ • Musiqa va effekt qo'shilmasin. Toza yozuvni ham, xom yozuvni ham olib ket.
+~ • Mikrofondan bir qarich uzoqlikda, doim bir xil masofada tur.
+# 01 | Kirish | past va sirli boshla, raqamlarda kuchay. Oxirgi savollarni qiziqtirib so'ra.
+2023-yilda bu **193 kilometrlik** suv yo'lidan / **26 434 ta** kema o'tgan. // Ikki yil o'tib — / **ikki barobar kam!** //
+Misr bu farq uchun / **milliardlab dollar** to'ladi. //
+Kim **yutdi**, / kim **yutqazdi?** // Va nega bu kanal uchun **Amerika** ham, / **Xitoy** ham, / bir paytlar **Sovet Ittifoqi** ham kurashgan? //
+# 02 | Salomlashish | iliq, jilmayib, do'stingga gapirgandek. Oxirgi gap salobatli.
+Salom, bu **Geoilm**. / «Dunyo savdo yo'llari» seriyasining **uchinchi** qismi. / Hormuz va Malakkadan keyin navbat — / **Suvaysh kanaliga**. //
+Dunyoning **eng qimmat** / 193 kilometriga. //
+# 03 | Geografiya | tiniq va xotirjam, xaritada ko'rsatib turgandek. Shoshilma.
+Kanal **O'rta yer dengizini** / **Qizil dengiz** bilan bog'laydi. / Shimolda — **Port Said**, / janubda — **Suvaysh**. //
+Uzunligi **193 kilometr**, / chuqurligi **24 metr**, / shlyuzi **yo'q**: / ikki dengiz sathi deyarli teng. //
+Bir tomoni **Afrika**, / bir tomoni **Osiyo**. // 2023-yilda bu yerdan **har kuni yetmishdan ortiq** kema o'tgan. / Ular bilan birga — / **milliardlab dollarlik** yuk. //
+# 04 | Ikki yo'l | ishonchli. «Kanal yopilsa»dan keyin ogohlantirgandek jiddiylash.
+Xitoydan Yevropaga Suvaysh orqali taxminan **19 300 kilometr**. / Kanal **yopilsa**, / kema butun **Afrikani** aylanib o'tadi — / **25 900 kilometr**. //
+{jiddiy} Bu **6 500 kilometr** ortiqcha yo'l / va **bir-ikki hafta** kechikish. // Yoqilg'i, / sug'urta, / ish haqi — / hammasi oxirida **do'kondagi narxga** qo'shiladi. //
+# 05 | Raqamlar | raqamni zavq bilan ayt. Har raqamdan oldin bir lahza to'xta.
+Oddiy yillarda dunyo savdosining **12 foizi**, / dengiz orqali tashiladigan neftning **9 foizi** / shu kanaldan o'tadi. //
+2023-yilda kanal Misrga **rekord** daromad keltirdi — / **10 milliard 300 million** dollar. // 2019-yildan 2024-yilgacha jami — / **40 milliard**. //
+Bu Misrning **eng katta** valyuta manbalaridan biri. //
+# 06 | Qurilish va Britaniya | hikoya ohangi, vazmin. Dehqonlar haqida ovozni pasaytir, achinib ayt.
+Kanalni frantsuz diplomati **Ferdinand de Lesseps** / **1859-yilda** qaza boshladi. // O'n yil davomida **yuz minglab** misrlik dehqon / **majburiy** mehnatga haydaldi. / {past, g'amgin} **Minglab** odam uyiga **qaytib kelmadi**. //
+**1869-yil** noyabrda kanal **ochildi**. // Olti yil o'tib **qarzga botgan** Misr / o'z ulushini **Britaniyaga sotdi**. // Shundan boshlab kanal **sakson yil** davomida / Britaniya imperiyasining **hayot tomiri** bo'lib qoldi. //
+# 07 | Asvon to'g'oni | sekin taranglik: xotirjam boshla, «voz kechdi»da keskin. Abdunosirning gapini g'urur bilan.
+1950-yillarda Misr **Nil daryosiga** ulkan to'g'on qurmoqchi edi — / **Asvon to'g'onini**. // Amerika, Britaniya va Jahon banki **270 million dollar** va'da qildi. //
+Lekin **1955-yilda** Misr qurolni G'arbdan **emas**, / **Sovet Ittifoqidan** oldi: / Chexoslovakiya orqali **83 million dollarlik** sovet qurolini. //
+{keskin} Vashington **javob qaytardi**. // 1956-yil **19-iyulda** / to'g'on uchun pul berishdan **voz kechdi**. //
+**Bir hafta** o'tib / Jamol Abdunosir kanalni **milliylashtirdi**. // {g'ururli} «To'g'onni **kanal daromadi** bilan quramiz», / dedi u. //
+# 08 | 1956-yil urushi | tez va shiddatli. «Britaniya davri tugadi»da sekinlash — bu burilish nuqtasi.
+**Britaniya**, / **Frantsiya** / va **Isroil** / urush boshladi! // Lekin Amerika ittifoqchilarini **qo'llamadi**, / Sovet Ittifoqi esa ochiq **tahdid** qildi. / Bosqinchilar **orqaga qaytishga** majbur bo'ldi. //
+{sekin, salobatli} O'shanda Yaqin Sharqda **Britaniya davri tugadi** / va yangi kuch kirib keldi — / **Sovet Ittifoqi**. //
+To'g'onni ham oxir-oqibat **Sovet Ittifoqi** qurdi: / ikki bosqich uchun **316 million dollar** kredit / va **minglab** sovet muhandislari. //
+# 09 | Obuna | iliq, yengil. Iltimos qilma, taklif qil.
+Agar bu tarix qiziq bo'layotgan bo'lsa, / kanalga **obuna bo'lib** qo'ying — / seriyaning keyingi qismlari ham **shu yerda** chiqadi. //
+# 10 | Yolg'on xabar | detektiv ohangi. «Xabar yolg'on edi»ni deyarli shivirlab ayt.
+O'n bir yildan keyin mintaqa **yana portladi**. // Avval Suriya bilan Isroil o'rtasida / **Iordan daryosi suvi** uchun to'qnashuvlar boshlandi. //
+1967-yil **13-mayda** / Moskva Qohiraga xabar yubordi: / Isroil Suriya chegarasiga **qo'shin to'playapti**. // {shivirlab} Xabar **yolg'on** edi. //
+{jiddiy} Shunga qaramay Abdunosir qo'shinini **Sinayga** kiritdi, / BMT tinchlikparvarlarini **chiqarib yubordi** / va **Tiran bo'g'ozini yopdi**. // Isroil neftining **90 foizi** / aynan shu bo'g'oz orqali kelardi. //
+{savol, o'ylantirib} **Bitta yolg'on xabar** / urushni boshlab berdimi? //
+# 11 | Olti kunlik urush va Sariq flot | shiddatli boshla, savollarda sekinlash. «Yo'q»dan oldin va keyin to'liq jimlik.
+**Beshinchi iyun** tongida / Isroil **birinchi zarbani** berdi. // **Olti kun** ichida butun Sinay yarim oroli egallandi / va Isroil tanklari **kanal sohiliga** chiqdi. // Suvaysh **front chizig'iga** aylandi / va **sakkiz yilga** yopildi. //
+Kanal ichida **15 ta kema** qamalib qoldi, / ulardan 14 tasi **Katta Achchiq ko'lda**. //
+{qiziqtirib} Ular qancha kutgan deb o'ylaysiz? / Bir **hafta?** / Bir **oy?** // {past} **Yo'q.** // **Sakkiz yil.** //
+{hikoya} Kemalarni **cho'l qumi** qoplagani uchun / ularni **«Sariq flot»** deb atashdi. //
+# 12 | Sovet qalqoni | vazmin, hisobotdek. Raqamlar o'zi gapirsin, oxirgi gap xulosa ohangida.
+Urushdan keyin Sovet Ittifoqi Misrni **deyarli noldan** qayta qurollantirdi. // Faqat **1970-yilning** o'zida / **2 milliard 500 million dollarlik** harbiy yordam, / **150 ta** MiG samolyoti / va **200 nafar** uchuvchi yubordi. //
+Misrda **15 minggacha** sovet harbiysi xizmat qildi, / sovet uchuvchilari **jangovar** parvozlarga chiqdi. //
+1955-yilda Misr eksportining **20 foizi** Sharqiy blokka ketardi, / 1970-yilga kelib esa — / **60 foizi**. // Misr Moskvaning Yaqin Sharqdagi **eng katta tayanchiga** aylandi. //
+# 13 | Vashington tomon | «Lekin»da ohang keskin o'zgaradi. Keyin yil ketidan yil — ishonchli sur'at.
+**Lekin** // 1972-yilda prezident **Anvar Sadat** / **15 ming** sovet maslahatchisini mamlakatdan **chiqarib yubordi**. //
+**1973-yilda** Misr qo'shinlari kanalni **kesib o'tdi**, / **1975-yilda** kanal **qayta ochildi**. //
+1978-yildagi **Kemp-Devid** kelishuvidan keyin / Amerika Misrga har yili qariyb **1 milliard 300 million dollar** harbiy yordam bera boshladi. //
+Misr **Moskvadan Vashington** tomonga o'tdi, / kanal esa Amerika harbiy flotining **eng qisqa yo'liga** aylandi. //
+# 14 | Ever Given | yangiliklar boshlovchisidek, jonli. Oxirgi gap sekin.
+2021-yil, **mart**. // **400 metrlik** «Ever Given» konteyner kemasi / kuchli shamolda burilib, / kanalga **ko'ndalang tiqilib** qoldi. //
+**Olti kun** davomida / har kuni **9 milliard 600 million dollarlik** yuk / joyidan **qimirlamadi**. //
+{sekin} **Bitta kema** / dunyo savdosi **qanchalik nozikligini** ko'rsatib qo'ydi. //
+# 15 | Husiylar zarbasi | xavotirli, taranglik oshib boradi. «Rad etdi» — qisqa va qat'iy.
+Ammo **eng katta zarba** hali oldinda edi. // 2023-yil oxiridan Yamandagi **husiylar** / savdo kemalariga **hujum** qila boshladi. / Yirik kompaniyalar **Afrika atrofidan** yurishga o'tdi. //
+Natija: / 2024-yilda kanaldan **13 213 ta** kema o'tdi — / oldingi yildan **ikki barobar kam**. // Daromad **10 milliard 300 milliondan** / **4 milliard** dollarga tushdi. //
+2025-yilning aprelida esa **Donald Tramp** / Amerika kemalari kanaldan **bepul** o'tishi kerak, / deb e'lon qildi. // {qat'iy} Misr bu talabni **rad etdi**. //
+# 16 | Xitoy puli | sovuqqon tahlilchi ohangi. Birinchi ikki gapni qarama-qarshi qo'yib o'qi.
+Sovet Ittifoqi bu yerga **qurol** bilan kelgan edi. // **Xitoy** esa / **pul** bilan keldi. //
+Xitoyning Yevropaga eksportining qariyb **60 foizi** Suvaysh orqali o'tadi. // Kanal bo'yidagi Xitoy sanoat zonasi — **TEDAga** / **4 milliard 700 million dollardan** ortiq investitsiya kiritilgan. // U yerda **200 dan ortiq** kompaniya ishlaydi / va Misr byudjetiga **350 million dollar** soliq to'lagan. //
+2025-yil dekabrida yana **1 milliard 150 million dollarlik** / **uchta zavodga** shartnoma imzolandi. //
+Xitoyning **COSCO** {«Kosko»} kompaniyasi kanalning **ikkala darvozasidagi** portlarda ulushga ega: / Sharqiy Port Saidda **20 foiz**, / Ayn Soxnada **25 foiz**. //
+{xulosa} Amerika kanaldan **harbiy yo'l** sifatida foydalanadi, / Xitoy esa uning bo'yida / o'z **sanoat bazasini** qurmoqda. //
+# 17 | 2026: Hormuz yopildi | jonli, kutilmagan yangilikdek. Oxirgi gapda ovoz pasayadi va jiddiylashadi.
+2026-yilda **kutilmagan burilish** bo'ldi. // Seriyamizning birinchi qahramoni — / **Hormuz bo'g'ozi** / Eron mojarosi tufayli **deyarli yopildi**. // Neft **yangi yo'l** qidirdi / va Suvaysh **yana jonlandi**. //
+Avgustda kanaldan **1 358 ta** kema o'tdi, / oylik daromad qariyb **57 foizga** oshdi. //
+Kanal **jonlansa**, / Misr va Saudiya Arabistonining Qizil dengizdagi portlari **yutadi**. // **Yopilsa**, / Afrika atrofidagi portlar daromad ko'radi, / {past, jiddiy} **Yaman qirg'oqlari** esa / dunyo xaritasidagi **eng xavfli nuqtaga** aylanadi. //
+# 18 | Xulosa | xulosa vazmin, savol samimiy, «Nega?» sirli va past. Xayrlashuv iliq.
+**Bir** bo'g'oz yopilsa, / **boshqasi** boyiydi. // Dunyo savdosi mana shunday **tor yo'llarga** osilib turibdi. //
+{savol} Sizningcha, Suvayshni **kim** nazorat qilishi kerak: / **Misrmi** / yoki **xalqaro hamjamiyatmi?** / Fikringizni **izohda** yozing. //
+Keyingi qismda Qizil dengizning **janubiy darvozasi** — / **Bob al-Mandabga** boramiz. / Uning nomi / **«ko'z yoshlar darvozasi»** degani. // {shivirlab} **Nega?** // Buni **keyingi videoda** bilib olasiz. //
+{iliq} Videoga **layk** bosing, / kanalga **obuna** bo'ling. / **Geoilm** bilan dunyoni **birga** kashf etamiz. //
+# Shorts 1 | Sariq flot | sirli
+**Sakkiz yil** davomida / ko'l o'rtasida **qamalib qolgan** / **14 ta kema**. // Bu — **Sariq flotning** hikoyasi. //
+# Shorts 2 | Amerika va Xitoy | keskin
+Amerika kanaldan **bepul** o'tmoqchi, / Xitoy esa uning bo'yida **zavodlar** qurmoqda. // Suvaysh uchun **yangi kurash**. //
+# Shorts 3 | Hormuz va Suvaysh | jonli
+Hormuz **yopildi** — / Suvaysh **boyidi**. // Bir bo'g'oz yo'qotganini / boshqasi **qanday topdi?** //
