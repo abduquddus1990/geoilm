@@ -137,6 +137,8 @@ def handle(s, m):
     if doc and not audio and not (doc.get("mime_type", "").startswith(("image", "text")) or
                                   doc.get("file_name", "").lower().endswith((".pdf", ".txt", ".doc", ".docx", ".jpg", ".png"))):
         audio = doc
+    if COLLECT and collect(s, m, audio, text):
+        return
     up = upcoming(s)
     if audio:
         if audio.get("file_size", 0) > 20 * 1024 * 1024:
@@ -221,8 +223,66 @@ def handle(s, m):
             say("Qaysi biri? " + ", ".join(f"<code>{n}</code>" for n in names))
 
 
+# ------------------------------------------------------------------ studiya ovozlarini yig'ish (2026-12-26)
+# Egasi ovozlarni ketma-ket yuboradi; "suvaysh" / "bob" degan matn keyingilari qaysi videoga tegishli ekanini bildiradi.
+COLLECT = os.environ.get("GEOILM_COLLECT", "1") == "1"
+BOX = {"suvaysh": "Suvaysh", "bob-al-mandab": "Bob al-Mandab"}
+
+
+def box_of(text):
+    t = (text or "").lower()
+    return "bob-al-mandab" if "bob" in t or "mandab" in t else ("suvaysh" if "suv" in t else None)
+
+
+def mmss(x):
+    return f"{int(x) // 60}:{int(x) % 60:02d}"
+
+
+def collect(s, m, audio, text):
+    """True — xabar shu yerda ishlandi."""
+    inbox = s.setdefault("inbox", {k: [] for k in BOX}); hit = box_of(text)
+    if hit: s["box"] = hit
+    cur = s.setdefault("box", "suvaysh")
+    if audio:
+        if (audio.get("file_size") or 0) > 20 * 1024 * 1024:
+            say(f"⚠️ {len(inbox[cur]) + 1}-ovoz 20 MB dan katta, bot yuklab ololmaydi. mp3 yoki m4a qilib yubor, yoki Claude chatiga tashla.")
+            return True
+        inbox[cur].append({"mid": m["message_id"], "file_id": audio["file_id"], "dur": audio.get("duration") or 0,
+                           "name": audio.get("file_name"), "mime": audio.get("mime_type"), "size": audio.get("file_size"), "cap": text[:80]})
+        inbox[cur].sort(key=lambda x: x["mid"])
+        s["box_dirty"] = time.time()
+        return True
+    if text.lower().startswith("/bekor"):
+        if inbox[cur]: inbox[cur].pop(); s["box_dirty"] = time.time()
+        say(f"↩️ {BOX[cur]}: oxirgi ovoz olib tashlandi, {len(inbox[cur])} ta qoldi.")
+        return True
+    if hit and not text.startswith("/"):
+        say(f"🎙 Endi yuborgan ovozlaring <b>{BOX[cur]}</b> uchun yig'iladi (hozir {len(inbox[cur])} ta).")
+        return True
+    return False
+
+
+def box_flush(s):
+    """Ovozlar kelishi 60 soniya to'xtasa — hisobot va holatni repoga yozish."""
+    if not s.get("box_dirty") or time.time() - s["box_dirty"] < 60:
+        return
+    s["box_dirty"] = None
+    say("✅ <b>Qabul qilindi</b>\n" + "\n".join(
+        f"• {BOX[k]}: {len(v)} ta ovoz, jami {mmss(sum(x['dur'] for x in v))}" for k, v in s["inbox"].items())
+        + f"\n\nHozir <b>{BOX[s['box']]}</b> uchun yig'yapman. Boshqasiga o'tish uchun <code>suvaysh</code> yoki <code>bob</code> deb yoz. "
+          "Oxirgisini o'chirish: /bekor")
+    save(s)
+    if os.environ.get("GITHUB_ACTIONS"):
+        g = lambda *a: subprocess.run(["git", "-C", str(UZUN.parent), *a], capture_output=True)
+        g("config", "user.name", "geoilm-bot"); g("config", "user.email", "actions@users.noreply.github.com")
+        g("add", "uzun/state/bot.json"); g("commit", "-qm", "ovozlar qabul qilindi"); g("pull", "-q", "--rebase", "origin", "main"); g("push", "-q", "origin", "HEAD:main")
+
+
 # ------------------------------------------------------------------ jadval bo'yicha ishlar
 def tick(s):
+    if COLLECT:
+        box_flush(s)
+        return
     t = now()
     up = upcoming(s)
     for e in (up if VOICE_BY_USER else []):
@@ -304,7 +364,7 @@ def main():
         except Exception as ex:
             print("xato:", ex); time.sleep(10)
         save(s)
-        if a.once and time.time() >= end:
+        if a.once and time.time() >= end and not s.get("box_dirty"):
             break
 
 
