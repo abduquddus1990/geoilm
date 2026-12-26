@@ -988,7 +988,7 @@ function render(tt) {
   if (t > S0(2) - 1 && t < S1(2) + 4) {
     const a = T(2, 'Dunyo'), b = T(2, 'Hormuz'), c = T(2, 'Bob');
     up(series, a, c - 0.1); pinA(pHor, P.hormuz, b, c); pinA(pMal, P.malacca, T(2, 'Malakka'), c); pinA(pSue, P.suez, T(2, 'Suvayshdan'), c + 0.5);
-    const tp = prog(t, c, c + 1.2); const o = W_(c, S1(2) + 1.8, .5, .6);
+    const tp = prog(t, c, c + 1.2); const o = W_(c, S1(2) - 0.3, .5, .6);
     if (o > 0) { show(title, o, `translateY(-50%) scale(${lerp(1.08, 1.0, eo(tp)) + prog(t, c + 1.2, c + 4) * 0.02})`); title.querySelector('.m').style.letterSpacing = lerp(0.2, 0.05, eo(tp)) + 'em'; }
     drawR('redsea', c, S1(2) + 1.6, 0.7, 1, 1.6);
   }

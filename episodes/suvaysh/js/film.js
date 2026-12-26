@@ -1021,7 +1021,7 @@ function render(tt) {
     up(series, a - 0.3, c - 0.2);
     pinA(pHor, P.hormuz, b, c); pinA(pMal, P.malacca, b + 0.3, c); pinA(pSuez2, [32.4, 30.3], T(2, 'Suvaysh'), c + 0.4);
     const tp = prog(t, c, c + 1.2);
-    if (show(title, W_(c, S1(2) + 1.6, .5, .6), `translateY(-50%) scale(${lerp(1.08, 1.0, eo(tp)) + prog(t, c + 1.2, c + 4) * 0.02})`) !== false) title.querySelector('.m').style.letterSpacing = lerp(0.24, 0.06, eo(tp)) + 'em';
+    if (show(title, W_(c, S1(2) - 0.3, .5, .6), `translateY(-50%) scale(${lerp(1.08, 1.0, eo(tp)) + prog(t, c + 1.2, c + 4) * 0.02})`) !== false) title.querySelector('.m').style.letterSpacing = lerp(0.24, 0.06, eo(tp)) + 'em';
     setHL('EGY', 0.3 * W_(c, S1(2) + 1.5), 0xE9A23B);
   }
   // ═════════ 3. GEOGRAFIYA ═════════
