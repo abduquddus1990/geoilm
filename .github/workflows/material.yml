@@ -22,9 +22,9 @@ jobs:
       - if: ${{ inputs.ish == 'suratlar' }}
         run: cd "episodes/$EP" && python tools/getimg.py
       - if: ${{ inputs.ish == 'xarita' }}
-        run: cd "episodes/$EP" && mkdir -p assets/raw/tiles && bash xarita.sh && rm -rf assets/raw && ls -la assets/tex
+        run: cd "episodes/$EP" && mkdir -p assets/raw/tiles && bash xarita.sh && rm -rf assets/raw/tiles && ls -la assets/tex
       - if: ${{ inputs.ish != 'qidir' }}
         run: |
           git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
           git add -f "episodes/$EP/assets/tex" "episodes/$EP/assets/img" 2>/dev/null; git commit -qm "$EP: $ISH" || true
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
