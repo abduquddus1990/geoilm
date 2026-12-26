@@ -30,6 +30,11 @@ const FPS = +(process.env.FPS || 30);
     await page.goto(`http://127.0.0.1:${srv.address().port}/${PAGE}`, { timeout: 300000 });
   } else await page.goto("file://" + path.join(__dirname, PAGE), { timeout: 300000 });
   await page.waitForFunction('window.READY === true', null, { timeout: 300000 });
+  // Gamebozor reklamasi (oson bosqichdan keyin) — promo_ad.js
+  if (await page.evaluate('!!(window.QUIZ && window.QUIZ.ad && window.EVENTS)')) {
+    await page.addScriptTag({ path: path.join(__dirname, 'promo_ad.js') });
+    console.log('Reklama:', await page.evaluate('installAd()') ? 'qo‘shildi' : 'bu formatda o‘rni yo‘q');
+  }
   if (process.env.STILLS) {   // QA: STILLS="1.2,5,9" — faqat shu soniyalardagi kadrlar (jpg) chiqadi
     for (const t of process.env.STILLS.split(',').map(Number)) { await page.evaluate(`render(${t})`);
       const r = await (await page.context().newCDPSession(page)).send('Page.captureScreenshot', { format: 'jpeg', quality: 92 });
@@ -38,7 +43,7 @@ const FPS = +(process.env.FPS || 30);
   }
 
   const D = await page.evaluate('DURATION');
-  fs.writeFileSync(EVENTS, JSON.stringify({ D, ev: await page.evaluate('EVENTS') }));
+  fs.writeFileSync(EVENTS, JSON.stringify({ D, ev: await page.evaluate('EVENTS'), ad: await page.evaluate('window.AD || null') }));
   const N = Math.round(D * FPS);
 
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
