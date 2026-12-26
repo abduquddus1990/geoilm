@@ -1,0 +1,11 @@
+name: Studiya ovozlarini olish (yopiq draft release)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GEOILM_BOT_TOKEN: "${{ secrets.GEOILM_BOT_TOKEN }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python uzun/tools/fetch_inbox.py && cd out && zip -q ../ovoz.zip * && cd .. && gh release create ovoz-xom-${{ github.run_id }} ovoz.zip --draft --title "Xom ovoz (yopiq)" --notes ""
