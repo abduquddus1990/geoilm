@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="lib/style.css">
+<script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script></head><body>
+<div id="globe"></div><div id="stage"></div>
+<div id="ui"><div id="glab"><svg class="ov" id="ov" width="1080" height="1920"></svg></div>
+ <div id="hook"></div>
+ <div id="hud"><div id="km">0<small>km</small></div><div id="sub"><div class="chip" id="day">1-KUN</div><div class="chip">CHEGARA <span class="dot" id="d1"></span><span class="dot" id="d2"></span></div></div></div>
+ <div id="ban"></div><div id="cap"></div>
+ <div id="cta"><div class="q"></div><br><div class="sub"></div></div><div id="mark">GEOILM</div></div>
+<script type="module">
+// player.html?ep=okean  ->  episodes/okean.js
+const ep=new URLSearchParams(location.search).get('ep')||'okean';
+const m=await import(`./episodes/${ep}.js`);const e=await m.default();
+window.DUR=e.dur;window.render=e.render;window.render(0);window.ready=true;
+</script></body></html>

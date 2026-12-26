@@ -1,0 +1,94 @@
+name: Marshrut video (3D)
+
+on:
+  workflow_dispatch:
+    inputs:
+      epizod:
+        description: "episodes/ dagi nom"
+        default: okean
+        required: true
+      botga:
+        description: "Tayyor videoni botga (admin chatga) yuborish"
+        type: boolean
+        default: true
+  push:                       # sinov: faqat artifact, botga yuborilmaydi
+    branches: ["claude/marshrut*"]
+    paths: ["marshrut/**", ".github/workflows/marshrut.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marshrut-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EP: ${{ inputs.epizod || 'okean' }}
+  N: 8
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Bo'lakni chizish
+        run: |
+          [[ "$EP" =~ ^[a-z0-9_-]+$ ]] || { echo "Epizod nomi noto'g'ri"; exit 1; }
+          python marshrut/make.py "$EP" --part "${{ matrix.k }}/$N"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bolak-${{ matrix.k }}
+          path: marshrut/build/*.mp4
+          retention-days: 1
+
+  yigish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install numpy requests
+      - name: Render natijasini tekshirish
+        run: test "${{ needs.render.result }}" = "success"
+      - uses: actions/download-artifact@v4
+        with: { pattern: "bolak-*", path: marshrut/build, merge-multiple: true }
+      - name: Yig'ish
+        run: python marshrut/make.py "$EP" --join "$N" --out "$PWD/geoilm_$EP.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marshrut-${{ env.EP }}
+          path: geoilm_*.mp4
+          retention-days: 14
+      - name: Botga yuborish
+        if: github.event_name == 'workflow_dispatch' && inputs.botga
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os
+          from publishers import telegram as t
+          p = t.fit_for_bot(f"geoilm_{os.environ['EP']}.mp4")
+          t.send_video(p, "🌍 GeoIlm marshrut videosi tayyor. Ko'rib chiqib, YouTube'ga qo'lda yuklang.", os.environ["TG_ADMIN_CHAT_ID"])
+          PY
+      - name: Xato bo'lsa xabar
+        if: failure() && github.event_name == 'workflow_dispatch'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: |
+          curl -s "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TG_ADMIN_CHAT_ID" --data-urlencode text="⛔ Marshrut videoda xato: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
