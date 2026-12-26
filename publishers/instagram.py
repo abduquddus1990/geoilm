@@ -1,12 +1,24 @@
 """Instagram: Reels joylash (Graph API, resumable upload — videoni tashqi hostingga qo'yish shart emas)."""
 import os, time, requests
 
-HOST = os.getenv("IG_GRAPH_HOST", "graph.instagram.com")   # Facebook Login bo'lsa: graph.facebook.com
 VER = os.getenv("IG_API_VERSION", "v23.0")
 
 
+def _host():
+    # Instagram Login tokeni (IGAA...) -> graph.instagram.com, Facebook Login tokeni (EAA...) -> graph.facebook.com
+    if os.getenv("IG_GRAPH_HOST"):
+        return os.environ["IG_GRAPH_HOST"]
+    return "graph.facebook.com" if os.environ.get("IG_TOKEN", "").startswith("EAA") else "graph.instagram.com"
+
+
 def _api(path):
-    return f"https://{HOST}/{VER}/{path}"
+    return f"https://{_host()}/{VER}/{path}"
+
+
+def _check(r):
+    if not r.ok:   # Graph API xato matnini ko'rsatish (raise_for_status faqat "400" deydi)
+        raise RuntimeError(f"Instagram API {r.status_code}: {r.text[:500]}")
+    return r
 
 
 def upload_reel(path: str, caption: str) -> str:
@@ -16,7 +28,7 @@ def upload_reel(path: str, caption: str) -> str:
     r = requests.post(_api(f"{user}/media"), data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption,
         "share_to_feed": "true", "access_token": token}, timeout=60)
-    r.raise_for_status()
+    _check(r)
     cid = r.json()["id"]
     upload_uri = r.json().get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{cid}"
 
@@ -25,7 +37,7 @@ def upload_reel(path: str, caption: str) -> str:
     with open(path, "rb") as f:
         u = requests.post(upload_uri, data=f, timeout=600, headers={
             "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-    u.raise_for_status()
+    _check(u)
 
     # 3) Instagram videoni qayta ishlashini kutish
     for _ in range(60):  # ~10 daqiqagacha
@@ -41,7 +53,7 @@ def upload_reel(path: str, caption: str) -> str:
 
     # 4) e'lon qilish
     p = requests.post(_api(f"{user}/media_publish"), data={"creation_id": cid, "access_token": token}, timeout=60)
-    p.raise_for_status()
+    _check(p)
     media_id = p.json()["id"]
     link = requests.get(_api(media_id), params={"fields": "permalink", "access_token": token}, timeout=30).json()
     return link.get("permalink", media_id)

@@ -58,6 +58,9 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IG_AUTO: ${{ vars.IG_AUTO }}
+      IG_TOKEN: ${{ secrets.GEOILM_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.GEOILM_IG_USER_ID }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

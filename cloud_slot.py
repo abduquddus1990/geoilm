@@ -64,6 +64,19 @@ def main():
             for label, text in (("▶️ YouTube sarlavha", cap["yt_title"]), ("▶️ YouTube tavsif", cap["yt_desc"])):
                 telegram.send_copyable(chats, label, text)
 
+    ig_enabled = bool(os.getenv("IG_TOKEN") and os.getenv("IG_USER_ID") and os.getenv("IG_AUTO") != "0")
+    if ig_enabled:
+        try:
+            from publishers import instagram
+            link = instagram.upload_reel(str(video), cap["instagram"])
+            print("Instagram:", link, flush=True)
+            telegram.send_text(chats, f"📸 Instagram'ga joylandi: {link}")
+        except Exception as e:
+            traceback.print_exc()
+            err = f"❌ Instagram'ga joylashda xato: {type(e).__name__}: {e}"
+            print(err, flush=True)
+            telegram.send_text(chats, err[:3500])
+
     generate.mark_used(mode, items)
     sent_log.record(mode)
     print("Botga yuborildi:", dt.datetime.now(TZ).strftime("%H:%M"), flush=True)
