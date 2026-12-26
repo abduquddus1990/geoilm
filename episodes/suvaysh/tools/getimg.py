@@ -23,7 +23,7 @@ IMGS = [  # fayl, [Commons nomlari — birinchi topilgani], kenglik, izoh (video
     ("f_portsaid.jpg", ["Conti Singa (ship, 1996) 001.jpg"], 2560, None),
     ("f_1967.jpg", ['Six Day War. An Israeli troop carrier on the east bank of the Suez Canal opposite Ismailia. June 1967. D326-110.jpg'], 2560, None),
     ("f_uss.jpg", ["USS Oscar Austin transits the Suez Canal (10025629).jpg"], 2560, None),
-    ("f_evergiven.jpg", ["Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021.jpg"], 2560, None),
+    ("f_evergiven.jpg", ["Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021 cropped.jpg"], 2560, None),
     ("f_koprik.jpg", ["Suez Canal Bridge.jpg"], 2100, None),
     ("ochilish.jpg", ["L'inauguration du canal de Suez, 17 November 1869 Gal18 riou 001f.jpg"], 2560, None),
 ]
