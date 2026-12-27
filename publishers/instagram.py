@@ -21,8 +21,34 @@ def _check(r):
     return r
 
 
+def account() -> dict:
+    """Token qaysi akkauntga tegishli: {'user_id', 'username', 'host'}. ID tokenning o'zidan olinadi."""
+    token, host = os.environ["IG_TOKEN"], _host()
+    info = {"host": host, "user_id": os.getenv("IG_USER_ID", ""), "username": "?"}
+    if host == "graph.instagram.com":
+        r = _check(requests.get(_api("me"), params={"fields": "user_id,username,account_type",
+                                                     "access_token": token}, timeout=30))
+        j = r.json()
+        info.update(user_id=str(j.get("user_id") or j.get("id")), username=j.get("username", "?"),
+                    account_type=j.get("account_type", "?"))
+    else:
+        uid = info["user_id"]
+        r = _check(requests.get(_api(uid), params={"fields": "username", "access_token": token}, timeout=30))
+        info["username"] = r.json().get("username", "?")
+    secret_id = os.getenv("IG_USER_ID", "")
+    if secret_id and secret_id != info["user_id"]:
+        print(f"⚠️ IG_USER_ID secret ({secret_id}) tokendagi akkauntga ({info['user_id']}) mos emas — tokendagisi ishlatiladi", flush=True)
+    print(f"Instagram akkaunt: @{info['username']} ({info['user_id']}, {host})", flush=True)
+    return info
+
+
 def upload_reel(path: str, caption: str) -> str:
-    token, user = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
+    token = os.environ["IG_TOKEN"]
+    acc = account()
+    user = acc["user_id"]
+    expect = os.getenv("IG_EXPECT_USERNAME", "").lstrip("@").lower()
+    if expect and acc["username"].lower() != expect:
+        raise RuntimeError(f"Token @{acc['username']} akkauntiga tegishli, @{expect} emas — secretlar almashib qolgan")
 
     # 1) konteyner yaratish
     r = requests.post(_api(f"{user}/media"), data={
@@ -56,4 +82,4 @@ def upload_reel(path: str, caption: str) -> str:
     _check(p)
     media_id = p.json()["id"]
     link = requests.get(_api(media_id), params={"fields": "permalink", "access_token": token}, timeout=30).json()
-    return link.get("permalink", media_id)
+    return f"{link.get('permalink', media_id)} (@{acc['username']})"

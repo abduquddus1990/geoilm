@@ -1,0 +1,23 @@
+name: Instagram tekshiruv
+
+# Video joylamasdan: token qaysi Instagram akkauntga tegishli, ID mosmi, ruxsatlar bormi.
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Qaysi secretlar"
+        type: choice
+        default: GEOILM
+        options: [GEOILM, KOINOT]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Tekshirish
+        env:
+          IG_TOKEN: ${{ inputs.account == 'KOINOT' && secrets.KOINOT_ACCESS_TOKEN || secrets.GEOILM_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ inputs.account == 'KOINOT' && secrets.KOINOT_IG_USER_ID || secrets.GEOILM_IG_USER_ID }}
+        run: python tools/ig_check.py
