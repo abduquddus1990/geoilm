@@ -1,5 +1,5 @@
 """Instagram: Reels joylash (Graph API, resumable upload — videoni tashqi hostingga qo'yish shart emas)."""
-import os, time, requests
+import os, time, subprocess, requests
 
 VER = os.getenv("IG_API_VERSION", "v23.0")
 
@@ -42,7 +42,28 @@ def account() -> dict:
     return info
 
 
+def ig_ready(path: str) -> str:
+    """Instagram rupload bizning asl faylni (yuvj420p, mono 44.1 kHz) "ProcessingFailedError" bilan rad etadi.
+    Qat'iy Reels formatiga qayta kodlaymiz: H.264 High yuv420p (tv range), 30 fps, AAC 48 kHz stereo, faststart."""
+    out = path[:-4] + "_ig.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path,
+                    "-c:v", "libx264", "-preset", "veryfast", "-profile:v", "high", "-pix_fmt", "yuv420p",
+                    "-color_range", "tv", "-r", "30", "-g", "60", "-b:v", "4M", "-maxrate", "5M", "-bufsize", "10M",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "128k", "-movflags", "+faststart", out],
+                   check=True)
+    return out
+
+
 def upload_reel(path: str, caption: str) -> str:
+    ig_path = ig_ready(path)
+    try:
+        return _upload(ig_path, caption)
+    finally:
+        if ig_path != path:
+            os.remove(ig_path)
+
+
+def _upload(path: str, caption: str) -> str:
     token = os.environ["IG_TOKEN"]
     acc = account()
     user = acc["user_id"]
