@@ -226,11 +226,12 @@ def handle(s, m):
 # ------------------------------------------------------------------ studiya ovozlarini yig'ish (2026-12-26)
 # Egasi ovozlarni ketma-ket yuboradi; "suvaysh" / "bob" degan matn keyingilari qaysi videoga tegishli ekanini bildiradi.
 COLLECT = os.environ.get("GEOILM_COLLECT", "1") == "1"
-BOX = {"suvaysh": "Suvaysh", "bob-al-mandab": "Bob al-Mandab"}
+BOX = {"suvaysh": "Suvaysh", "bob-al-mandab": "Bob al-Mandab", "panama": "Panama kanali"}
 
 
 def box_of(text):
     t = (text or "").lower()
+    if "panama" in t: return "panama"
     return "bob-al-mandab" if "bob" in t or "mandab" in t else ("suvaysh" if "suv" in t else None)
 
 
@@ -240,7 +241,9 @@ def mmss(x):
 
 def collect(s, m, audio, text):
     """True — xabar shu yerda ishlandi."""
-    inbox = s.setdefault("inbox", {k: [] for k in BOX}); hit = box_of(text)
+    inbox = s.setdefault("inbox", {})
+    for k in BOX: inbox.setdefault(k, [])
+    hit = box_of(text)
     if hit: s["box"] = hit
     cur = s.setdefault("box", "suvaysh")
     if audio:
@@ -269,7 +272,7 @@ def box_flush(s):
     s["box_dirty"] = None
     say("✅ <b>Qabul qilindi</b>\n" + "\n".join(
         f"• {BOX[k]}: {len(v)} ta ovoz, jami {mmss(sum(x['dur'] for x in v))}" for k, v in s["inbox"].items())
-        + f"\n\nHozir <b>{BOX[s['box']]}</b> uchun yig'yapman. Boshqasiga o'tish uchun <code>suvaysh</code> yoki <code>bob</code> deb yoz. "
+        + f"\n\nHozir <b>{BOX[s['box']]}</b> uchun yig'yapman. Boshqasiga o'tish uchun <code>suvaysh</code>, <code>bob</code> yoki <code>panama</code> deb yoz. "
           "Oxirgisini o'chirish: /bekor")
     save(s)
     if os.environ.get("GITHUB_ACTIONS"):

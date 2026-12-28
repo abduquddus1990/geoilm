@@ -1,0 +1,128 @@
+= Panama kanali: bitta ovoz
+~ Diktor matni, 3-variant · «Dunyo savdo yo'llari», 5-qism · 17 bo'lim + 3 ta Shorts
+~ **Belgilar**
+~ **Qalin harf** — urg'u: shu so'zni kuchliroq va sal sekinroq ayt.
+~ / — qisqa pauza (yarim soniya).
+~ // — uzun pauza (1–1,5 soniya).
+~ {qavs ichidagi yozuv} — ohang yoki talaffuz, o'qilmaydi.
+~ **3D** bilan boshlangan qator — kadr g'oyasi, o'qilmaydi.
+~ • Har bo'limni alohida fayl qil: 01.wav, 02.wav… Boshida 10 soniya jimlik qoldir.
+~ • Adashsang to'xtama: 2 soniya jim tur va gapni boshidan qayta o'qi.
+# 01 | Kirish | pichirlashga yaqin, taranglik bilan. «Nega?»dan keyin to'xta.
+~ **3D:** tungi globus, Vashington chiroqlari → Panama o'rmoni → to'g'on ustida qizil nuqtalar yonadi.
+**1978-yil**. / Panamada portlatuvchilar bitta **signalni** kutyapti. // Signal **kelmadi**. / **Nega?** //
+O'sha kuni Vashingtonda senatorlar **ovoz** berayotgan edi. / «Yo'q» deyishsa, / Panama kanali **ishdan chiqarilardi**. //
+{past} Shartnomaga **67 ovoz** kerak edi. / Nechta chiqqanini **oxiriroqda** aytaman. //
+# 02 | Salomlashish | iliq, lekin sirli.
+~ **3D:** globus aylanadi, uch poytaxtdan kanalga nur tortiladi: Vashington, Moskva, Pekin.
+Salom, bu **Geoilm**. / «Dunyo savdo yo'llari»ning **beshinchi** qismi. //
+Bugun maxfiy hujjatlarni ochamiz: / **yapon** suvosti kemalari, / **atom** bombalari, / **KGB** zobiti / va **Tramp** stolidagi harbiy reja. // Hammasi **bitta kanal** uchun. //
+Bu hikoyada **yovuz** ham, **qahramon** ham yo'q. / Har kimning o'z **manfaati** bor. //
+# 03 | Zaif nuqta | tiniq, keyin xavfli ohang.
+~ **3D:** kema uch pog'ona ko'tariladi, Gatun ko'li ustida uchish, so'ng to'g'on yorilib suv okeanga quyiladi (faraz).
+Kemalar bu yerda **tog'dan oshadi**. / Ularni **shlyuz** ko'taradi: / ya'ni, sodda qilib aytganda, / kemalar uchun **suv lifti**. // Lift kemani **26 metr** balanddagi ko'lga chiqaradi / va narigi okeanga tushiradi. / **Nasos yo'q**. / Suv o'zi oqadi. //
+Kanalning **siri** ham, **o'limi** ham shu ko'lda. // To'g'on buzilsa, / **Gatun ko'li** okeanga oqib ketadi. / Panama rahbari **Omar Torrixos** shunday degan ekan: / to'g'onni bir necha kunda tuzatasan, / lekin ko'lni **uch yil yomg'ir** to'ldiradi. //
+{past} Buni **Tokio** ham bilardi, / **Moskva** ham, / **Vashington** ham. //
+# 04 | Marka va yangi davlat | siyosiy detektiv. Yengil kinoya bilan.
+~ **3D:** Nikaragua vulqoni otiladi, marka 90 ta bo'lib Senatga uchadi; keyin Kolumbiya xaritasidan Panama ajraladi.
+Aslida kanal **Nikaraguada** qazilishi kerak edi. // **1902-yilda** fransuz **Byuno-Varilya** / har bir amerikalik senatorga bittadan **pochta markasi** yubordi. / Markada Nikaragua **vulqoni** tutab turibdi. // Senat **Panamani** tanladi. //
+Bitta muammo bor edi: / Panama — **Kolumbiyaniki**, / Kolumbiya esa **ko'nmadi**. // **1903-yil** noyabrda qirg'oqqa Amerika harbiy kemasi keldi, / ertasiga Panama **mustaqil** bo'ldi. / Yana ikki haftadan keyin kanal hududi **abadiy** Amerikaga o'tdi. //
+{sekin} Shartnomaga Panama nomidan / o'sha **markali fransuz** qo'l qo'ydi. //
+# 05 | Yaponiyaning suvosti samolyot tashuvchisi | harbiy arxiv ohangi, sekin kuchay.
+~ **3D:** okean tubidan 122 metrlik I-400 ko'tariladi, angar ochiladi, samolyotlar shlyuz tomon uchadi.
+**1945-yil**. // Amerika kemalari va yuki Tinch okeanga **shu kanaldan** o'tardi. / Yaponiya bu yo'lni uzmoqchi bo'ldi / va hech kimda yo'q kema yasadi: / **ichida samolyot** tashiydigan suvosti kemasi. / Uzunligi — **122 metr**. //
+Reja shunday: / **to'rtta** kema, **o'nta** samolyot, / nishon — **Gatun shlyuzi**. // Yaponlar shlyuzning **asl o'lchamdagi** yog'och nusxasini qurib, mashq qilishdi. // {past} Keyin reja **kamikadze** hujumiga aylantirildi: / ya'ni uchuvchi **qaytmaydi**. / Uchuvchilarga esa bu **aytilmadi**. //
+Iyunda hammasi **tayyor** edi. / Lekin Okinava qo'ldan ketdi / va hujum **bekor qilindi**. //
+# 06 | 294 ta atom bombasi | hayrat, ishonmaslik. Raqamlarni bittalab ayt.
+~ **3D:** Daryen o'rmoni bo'ylab yadro portlashlari zanjiri, ortidan okean suvi kirib keladi.
+Yigirma yil o'tib, Amerika muhandislari g'alati savol berdi: / yangi kanalni **atom kuchi** bilan qazisa-chi? // Arzon tushardi, / kemalar ham **shlyuzsiz** o'tardi. //
+Hisob shunday chiqdi: / Panama o'rmoniga **294 ta** yadro zaryadi ko'miladi / va **14 marta** portlatiladi. / Umumiy kuchi — / tarixdagi eng katta bomba, «Sar-bomba»dan **uch barobar** ortiq. // **30 ming** odam ko'chirilishi kerak edi. //
+Bu fantastika **emas**. / Davlat komissiyasi buni **1970-yilgacha** o'rgandi. // Rejani tuproq, pul / va Moskva bilan tuzilgan **sinovlarni taqiqlash shartnomasi** to'xtatdi. //
+# 07 | «RODOM» | josuslik filmi. Sovuqqon, past.
+~ **3D:** Moskva → Bogota → Panama marshruti, kichik samolyot, sobiq Amerika bazasiga qo'nish.
+**1977-yil 28-iyun**. // Torrixos shaxsiy samolyotini **Bogotaga** yubordi. / Samolyot bitta yo'lovchini olib qaytdi: / KGB zobiti **Nikolay Leonov**. // Ular **to'rt kun** gaplashdi. / Qayerda deng? / **Sobiq Amerika** harbiy bazasida. //
+KGB arxivida Torrixosning maxfiy nomi bor: / **«RODOM»**. // Unga qalbaki hujjat ham **yetkazildi**: / go'yo Amerika Davlat departamenti / Torrixosni **ag'darmoqchi**. / Hujjatni **KGBning o'zi** yasagan edi. //
+{xulosa} Moskvaning manfaati aniq: / Panama Vashingtondan **uzoqroq** tursin. / U esa o'sha yozda / aynan **Karter** bilan kanal ustida savdolashayotgan edi. //
+# 08 | Sotilgan serjant | yengil kinoya, tez sur'at.
+~ **3D:** Panama ustida radioto'lqinlar, antennalar, kesishgan aloqa chiziqlari.
+Amerikaning ham o'z o'yini bor edi. / Razvedkasi Torrixosning **telefonini** tinglardi. //
+Lekin Panama razvedkasi boshlig'i **Manuel Noryega** / tinglayotgan amerikalik serjantni **sotib oldi**. / Yozuvlar Vashingtonga ham borardi, / **Noryegaga** ham. // Panama muzokaraga / raqibi nimani bilishini **bilib** kirardi. //
+Shunday voqealar yoqsa, / kanalga **obuna bo'ling**. / Eng qizig'i hali **oldinda**. //
+# 09 | Bush stolidagi hujjat | hujjat o'qiyotgandek, quruq. Oxirgi gap og'ir.
+~ **3D:** tungi kanal hududi, ketma-ket uchta portlash, so'ng «SECRET» muhrli varaq.
+**1976-yil** kuzi. / Kanal hududida **uchta bomba** portladi. //
+**4-noyabrda** MRB, / ya'ni Amerika Markaziy razvedkasi direktorining stoliga / maxfiy hisobot tushdi: / portlashlarni **Noryega** buyurgan. / Portlatganlardan biri esa / to'rt oy oldin **MRBning o'z kursida** o'qigan. //
+O'sha paytda Noryega Amerikadan / yiliga **110 ming dollar** olardi. // MRB direktorining ismi — / **Jorj Bush**. // {sekin} Bu ismni **eslab qoling**. //
+# 10 | «Kuyuk hidi kelyapti» | kirishdagi taranglik qaytadi. «68»dan oldin uzun pauza.
+~ **3D:** 1-bo'lim sahnasi qaytadi: to'g'on, g'avvoslar, temiryo'l; ovozlar hisoblagichi 65… 66… 67… 68.
+Endi o'sha kechaga **qaytamiz**. // Karterga shunday hisob berilgan edi: / kanalni kuch bilan ushlab turish uchun **100 ming askar** kerak. / Kelishuv **arzonroq** edi. / So'nggi so'z **Senatda** edi. //
+Panamada reja tayyor turardi. / Nomi — **«Kuyuk hidi kelyapti»**. / Portlatuvchilar va g'avvoslar o'z joyida. / Nishon — **kanal** va **temiryo'l**. / Buni keyin **Noryeganing o'zi** kitobida yozgan. //
+Kerak edi — **67 ovoz**. // Chiqdi — // **68**. // Signal **berilmadi**. //
+Ertasiga Torrixos ochiq aytdi: / shartnoma o'tmaganida, / kanal **ertalabgacha** ishdan chiqqan bo'lardi. //
+# 11 | Tog'dagi samolyot | motam ohangi, sirli. Fakt bilan taxminni ovozda ajrat.
+~ **3D:** bulutli tog', kichik samolyot signali o'chadi; ekranda «VERSIYA · ISBOTLANMAGAN» yozuvi.
+**1981-yil 31-iyul**. / Torrixosning samolyoti **toqqa urildi**. / Hech kim tirik qolmadi. //
+Ikki oy oldin Ekvador prezidenti **Roldos** ham / **aviahalokatda** o'lgan edi. //
+Endi mana bu hujjatga qarang. / **1969-yil** dekabr, Oq uy arxivi: / Torrixos Amerika elchisiga / MRB uning **samolyotini buzmoqchi** degan mish-mishni aytadi. / Elchi buni **qat'iy rad etadi**. // {past} **O'n ikki yildan** keyin u aynan samolyotda halok bo'ldi. //
+Shundan **uchta versiya** tug'ildi. // Birinchisi: / izi **MRBga** boradi. Buni o'z birodari aytgan. / Ikkinchisi: / **pul izi**. / Panama matbuotida yozilishicha, u Yaponiya bilan **yangi kanal** haqida gaplashayotgan edi. / Uchinchisi — eng oddiysi: / **yomon ob-havo**. //
+{xolis} Tergov portlovchi modda izini **topmadi**. / Demak, dastlabki ikkisi — **isbotlanmagan gipoteza**. / Hujjat bor, / vaqt mosligi bor, / **dalil** esa yo'q. //
+# 12 | Bush qaytadi | shiddatli, keyin «3-yanvar»da sekin va sovuq.
+~ **3D:** desant samolyotlari Panama ustida, Vatikan elchixonasi atrofida qurshov; keyin Karakas ustida o'sha sana.
+Hokimiyat **Noryegaga** o'tdi. / Bir vaqtlar Amerikadan **maosh** olgan odamga. // **1989-yil** dekabrda Amerika Panamaga **qo'shin kiritdi**. / Rasmiy sababi: / o'z fuqarolarini himoya qilish va Noryegani **sudga** berish. / Ko'p davlatlar buni **qoraladi**. / Buyruqni bergan prezident — / o'sha **Jorj Bush**. //
+Noryega **Vatikan elchixonasiga** yashirindi. / Amerikaliklar binoni o'rab, / kunlab baland ovozda **rok-musiqa** qo'ydi. // U **1990-yil 3-yanvarda** taslim bo'ldi. //
+{sekin} Roppa-rosa **36 yil** o'tib, / **2026-yil 3-yanvarda**, / Amerika Venesuela rahbari **Maduroni** qo'lga oldi. // Matbuot buni **darhol** payqadi. / Sana ataylab tanlanganmi? / Bu — **arxiv savoli**. / Dalil **yo'q**. //
+# 13 | Xitoy bayrog'i kanal og'zida | sovuqqon tahlilchi.
+~ **3D:** kanalning Tinch okean og'zi, Amador yarim oroli; 4 gektarlik joy qizil yonadi va o'chadi.
+Amerika **1999-yil** oxirida ketdi. / Ta'sir zonasi **bo'shab** qoldi. / Xitoy uchun bu kanal — / Amerikaning **sharqiy bozoriga** eng qisqa yo'l. //
+**2018-yil** fevralda Panama hukumati Pekinga elchixona uchun yer ajratdi. / Qayerda? / **Kanalning og'zida**. / Har bir kema **shu bayroq yonidan** o'tardi. //
+Oktabrda Amerika davlat kotibi **Pompeo** uchib keldi. / Bir oydan keyin reja **bekor bo'ldi**. //
+Lekin kanalning ikki chetidagi portlar / **1997-yildan** beri Gonkongning **«Hutchison»** {«Xatchison»} kompaniyasi qo'lida **qoldi**. //
+# 14 | Bitta qo'ng'iroq: 23 milliard | tez, birja yangiligidek. Oxirgi gap past.
+~ **3D:** Nyu-York → Oq uy qo'ng'iroq chizig'i, dunyo bo'ylab 43 port yonadi; keyin Pentagon.
+**2025-yil** yanvar. / Tramp qasamyod kunida: / **«Biz uni qaytarib olamiz»**. //
+Bir necha hafta ichida **«BlackRock»** {«Blekrok»} rahbari **Larri Fink** Oq uyga chiqdi. / Taklifi: / kanalni kuch bilan **olmang**, / portlarni biz **sotib olamiz**. // Narxi — qariyb **23 milliard dollar**. / Ikkita port emas, / dunyo bo'ylab **43 ta** port. //
+Shu mart oyida Pentagonga boshqa topshiriq ham tushdi: / Panama bo'yicha **harbiy variantlar**. / NBC yozishicha, ulardan biri — / kanalni **kuch bilan egallash**. //
+# 15 | Pekin zarbasi | keskin, zarbama-zarba.
+~ **3D:** Xitoy portlarida Panama bayroqli kemalar birin-ketin qizarib to'xtaydi, hisoblagich 21 → 140 → 500.
+Pekin bitimni **tekshiruvga** oldi / va u **cho'zilib** ketdi. // **2026-yil** yanvar oxirida Panama Oliy sudi / Gonkong kompaniyasining shartnomasini **bekor qildi**. / Fevralda davlat ikkala portni **qaytarib oldi**. //
+Xitoy sud qarorini **bema'ni** dedi / va Panama buning uchun **qimmat to'laydi**, deb ogohlantirdi. // Javob dengizda ko'rindi. / Xitoy portlarida Panama bayrog'i ostidagi kemalar **ushlana boshladi**: / avval oyiga **21 ta**, / may oyida — **140 ta**. / Jami — **500 ga yaqin**. //
+Pekin buni oddiy **xavfsizlik tekshiruvi** dedi. / Kema egalari esa Panama bayrog'ini **tashlab keta** boshladi. //
+# 16 | Trampga kanal nega kerak? | asosiy tahlil. Shtab xaritasi oldidagi generaldek.
+~ **3D:** ikki okeandagi Amerika floti, kanal yopilsa Janubiy Amerikani aylanadigan yo'l; Tayvan tomonga o'qlar.
+Sababi **o'tish haqi** emas. / Amerika floti **chorak asrda** kanalga / bor-yo'g'i **25 million dollarcha** to'lagan. //
+Birinchi sabab — **flot**. / Xitoy bilan keskinlashuv bo'lsa, / Atlantikadagi kemalar Tinch okeanga **shu yerdan** o'tadi. / Yo'l yopilsa, ular **butun qit'ani** aylanadi. / Matbuotga gapirgan amerikalik rasmiylar shuni aytgan: / yirik to'qnashuvda qo'shin kanalni **nazoratga** olib, / uni **Xitoyga yopishi** mumkin. //
+Ikkinchi sabab — **savdo**. / Kanaldagi yukning qariyb **70 foizi** Amerikaga bog'liq. // Uchinchisi — **betaraflik**. / Betaraflik protokoli bor: / ya'ni, sodda qilib aytganda, / «kanal **hammaga** ochiq» degan va'da. / Unga **40 dan ortiq** davlat qo'shilgan. / Moskva ham **1988-yilda** qo'shilgan. / **Xitoy** — hali **yo'q**: / ro'yxatda Tayvan turgani uchun. //
+**2026-yil 5-dekabrda** Amerika harbiy vaziri **Xegset** / nazorat **qaytarilganini** e'lon qildi. / Panama ikki kundan keyin **rad etdi**. // Kanal **Panamaniki**. / Uning atrofidagi **nazorat kurashi** esa / hali **tugamagan**. //
+# 17 | Xulosa | xulosa vazmin, savol samimiy, keyingi qism sirli, xayrlashuv iliq.
+~ **3D:** kamera kanaldan koinotga ko'tariladi, oxirida Istanbul chiroqlari yonadi.
+Yaponiya uni **suvsiz qoldirmoqchi** bo'ldi. / Amerika — yoniga **atom bilan** yangisini qazimoqchi. / Panama — kerak bo'lsa **portlatmoqchi**. / Kanal esa **hammasidan omon** chiqdi. //
+{savol} Sizningcha, Torrixosning samolyoti **tasodifan** quladimi / yoki arxivda biz ko'rmagan **varaq** bormi? / **Izohda** yozing. //
+Keyingi qismda **ikki qit'ada** turgan shaharga boramiz. / Uning o'rtasidan **harbiy kemalar** o'tadi, / kaliti esa **bitta davlat** qo'lida. // {shivirlab} **Istanbul**. / **Bosfor** va **Dardanel**. //
+{iliq} Videoga **layk** bosing, / kanalga **obuna** bo'ling. / **Geoilm** bilan dunyoni **birga** kashf etamiz. //
+# Shorts 1 | Bir ovoz | pichirlab
+Amerika Senati «yo'q» desa, / Panama kanalni **portlatmoqchi** edi. // Buni Panama rahbarining **o'zi** aytgan. //
+# Shorts 2 | 294 atom bombasi | hayrat bilan
+Amerika Panamada **294 ta** yadro zaryadini portlatish rejasini tuzgan edi. // Hujum uchun **emas**. / **Kanal qazish** uchun. //
+# Shorts 3 | Samolyot siri | sirli
+U elchiga mish-mishni aytdi: / samolyotini **buzishmoqchi** ekan. // O'n ikki yildan keyin u **samolyotda halok bo'ldi**. // Tasodifmi? / **Isbot yo'q**, / savol bor. //
+# Hook | Kirish variantlari | A/B sinov uchun. Bittasini tanla, 01-bo'lim boshiga o'qiladi.
+**Mystery:** Panamada portlatuvchilar bitta signalni kutyapti. Signal kelmadi. Nega?
+**Factual:** Panama kanalini portlatish rejasi bo'lgan. Uni Senatdagi ovoz to'xtatdi.
+**Contrast:** Amerika bu kanalni qurdi. Panama uni portlatishga tayyor turdi.
+# | Fakt varag'i | O'QILMAYDI. Izohda «isboting bormi?» deyishsa, shu yerdan javob berasan.
+~ **Rasmiy hujjat bor**
+~ • Uchta bomba va Noryega: MRB hisoboti, 04.11.1976. AQSh Davlat departamenti nashri, FRUS XXII jild, 140-hujjat.
+~ • Samolyotni buzish mish-mishi: Vaki → Kissinjer, 1969-yil dekabr. FRUS E–10, 526-hujjat.
+~ • Yapon rejasi: AQSh Harbiy-dengiz tarixi qo'mondonligi, H-057-2.
+~ • 294 zaryad, 14 portlatish, 166,4 megatonna: Scientific American. «Sar-bomba» 50 megatonna. 30 ming odam: Fast Company.
+~ • 68–32 ovoz: AQSh Senati sayti. 18-aprel — ikkinchi, asosiy shartnoma ovozi.
+~ • Kema ushlashlar: AQSh Kongressining Xitoy komissiyasi, 18.11.2026. Xitoy maqsadli bosimni rad etadi.
+~ **Guvohlik yoki arxiv nusxasi**
+~ • «RODOM», Leonov, qalbaki hujjat: Mitroxin arxivi. Bu qo'lda ko'chirilgan yozuvlar, asl hujjat e'lon qilinmagan.
+~ • «Kuyuk hidi kelyapti»: Torrixosning 1978-yilgi bayonoti, Karter xotirasi (Time) va Noryega kitobi (1997).
+~ • «Uch yil yomg'ir» iqtibosi: ikkilamchi manba. Shuning uchun «degan ekan» deb berildi.
+~ • Finkning qo'ng'irog'i: Bloomberg, nomi aytilmagan manbalar. Harbiy variantlar: NBC, CNN, Reuters, 13.03.2025.
+~ • Bush davridagi 110 ming dollar: History.com. Sudda AQSh jami 322 ming dollarni tan olgan.
+~ **Versiya, isbot yo'q**
+~ • Torrixosni MRB o'ldirgani. Tergov portlovchi izini topmagan. Yaponiya versiyasi: La Estrella gazetasidagi mualliflik maqolasi, 19.08.2019.
+~ • 3-yanvar sanasining ataylab tanlangani. Sana mosligi rost, niyat noma'lum.

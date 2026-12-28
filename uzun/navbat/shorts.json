@@ -1,0 +1,12 @@
+{
+ "suvaysh": [
+  {"id": "s1", "bolim": 11, "kadr": 21.0, "matn": "14 kema.<br><span style=\"color:#FFD166\">8 yil</span><br>qamalda"},
+  {"id": "s2", "bolim": 16, "kadr": 9.0, "matn": "Suvayshda<br><span style=\"color:#FFD166\">Xitoy puli</span>"},
+  {"id": "s3", "bolim": 17, "kadr": 5.0, "matn": "Hormuz yopildi.<br><span style=\"color:#FFD166\">Kim yutdi?</span>"}
+ ],
+ "bob-al-mandab": [
+  {"id": "s1", "bolim": 3, "kadr": 18.5, "matn": "Koʻz yoshlar<br><span style=\"color:#FFD166\">darvozasi</span>"},
+  {"id": "s2", "bolim": 10, "kadr": 14.0, "matn": "1 davlat,<br><span style=\"color:#FFD166\">5 harbiy baza</span>"},
+  {"id": "s3", "bolim": 13, "kadr": 6.0, "matn": "1 langar,<br><span style=\"color:#FFD166\">3 qitʼa</span><br>sekin internet"}
+ ]
+}

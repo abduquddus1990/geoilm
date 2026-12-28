@@ -1,0 +1,45 @@
+name: YouTube navbati (yuklash, vaqtida chiqarish, izoh)
+# Video YouTube'ga oldindan yuklanadi, belgilangan daqiqada YouTube'ning o'zi ochadi. Cron kechiksa ham chiqish vaqti buzilmaydi.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      buyruq: { description: "Nima qilinsin", type: choice, options: [royxat, tekshir, yukla, bekor], default: royxat }
+      id: { description: "bekor uchun id (masalan bob-s2)", required: false, default: "" }
+permissions:
+  contents: write
+concurrency: { group: yt-navbat, cancel-in-progress: false }
+jobs:
+  navbat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+      GEOILM_BOT_TOKEN: ${{ secrets.GEOILM_BOT_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      PYTHONUNBUFFERED: "1"
+      GH_TOKEN: ${{ github.token }}
+      BUYRUQ: ${{ inputs.buyruq || 'yukla' }}
+      ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests
+      - run: python uzun/navbat/navbat.py "$BUYRUQ" $ID
+      - name: Holatni saqlash
+        if: always()
+        run: |
+          [ -f uzun/navbat/holat.json ] || exit 0
+          git config user.name geoilm-bot; git config user.email actions@users.noreply.github.com
+          git add uzun/navbat/holat.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "YouTube navbati holati"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
