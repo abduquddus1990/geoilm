@@ -1,5 +1,5 @@
 {
- "offset": 565517274,
+ "offset": 565517275,
  "ep": {
   "2026-12-19-suvaysh": {
    "text_sent": "2026-12-18T12:26+05:00",
@@ -30,18 +30,6 @@
  "warned_token": true,
  "last_voice_series": "2026-12-19-suvaysh",
  "log": [
-  {
-   "at": "2026-12-26T17:23+05:00",
-   "chat_ok": true,
-   "kinds": [
-    "voice"
-   ],
-   "mime": "audio/ogg",
-   "name": null,
-   "size": 219306,
-   "dur": 42,
-   "file_id": "AwACAgIAAxkBAAIFzmsvsbTfNCvVmvIYHTNOu_RjHCK0AAIttwACxh2BSfvRxbfgix0aPQQ"
-  },
   {
    "at": "2026-12-26T17:23+05:00",
    "chat_ok": true,
@@ -380,6 +368,18 @@
   },
   {
    "at": "2026-12-28T17:37+05:00",
+   "chat_ok": true,
+   "kinds": [
+    "text"
+   ],
+   "mime": null,
+   "name": null,
+   "size": null,
+   "dur": null,
+   "file_id": null
+  },
+  {
+   "at": "2026-12-28T18:29+05:00",
    "chat_ok": true,
    "kinds": [
     "text"
