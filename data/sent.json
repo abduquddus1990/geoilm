@@ -1,9 +1,4 @@
 {
- "2026-12-14": [
-  "globus",
-  "globus_poytaxt",
-  "raqam"
- ],
  "2026-12-15": [
   "globus_poytaxt",
   "uzbek"
@@ -67,5 +62,8 @@
   "globus",
   "globus_poytaxt",
   "terma"
+ ],
+ "2026-12-28": [
+  "futbolchi"
  ]
 }
