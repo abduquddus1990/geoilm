@@ -167,3 +167,4 @@ function shoot(t,k,sunAt=[0,0,0],jolts=[]){let sx=0,sy=0;for(const [q,a] of jolt
 const proj=(x,y,z)=>{const q=V(x,y,z).project(cam);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H,vis:q.z<1};};
 return {scene,cam,group,beam,bx,wheel,flush,boxes,ours,ground,rails,wagon,loco,hoist,crane,gantry,reachStacker,ridge,trees,building,containerShip,ocean,island,isl,puff,gulls,shoot,proj};
 }
+export const getRen=()=>ren;
