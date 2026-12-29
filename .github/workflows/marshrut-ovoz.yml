@@ -1,0 +1,25 @@
+name: Marshrut video ovozi (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs: { epizod: { description: "episodes/ dagi nom", default: okean, required: true } }
+  push:
+    branches: ["claude/marshrut*"]
+    paths: ["marshrut/episodes/*.matn.json"]
+permissions:
+  contents: write
+concurrency: { group: marshrut-ovoz }
+jobs:
+  ovoz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      EP: ${{ inputs.epizod || 'okean' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [[ "$EP" =~ ^[a-z0-9_-]+$ ]] || exit 1
+          pip install -q requests && python marshrut/audio/voice.py "$EP"
+      - run: |
+          git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
+          git add marshrut/audio/voice && (git diff --cached --quiet || (git commit -qm "Marshrut ovozi: $EP [skip ci]" && git pull -q --rebase && git push -q))

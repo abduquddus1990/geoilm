@@ -13,7 +13,7 @@ on:
         default: true
   push:                       # sinov: faqat artifact, botga yuborilmaydi
     branches: ["claude/marshrut*"]
-    paths: ["marshrut/**", ".github/workflows/marshrut.yml"]
+    paths: ["marshrut/RENDER"]   # shu faylni o'zgartirsangiz bulutda sinov renderi boshlanadi
 
 permissions:
   contents: read
