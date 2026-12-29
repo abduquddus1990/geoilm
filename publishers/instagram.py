@@ -54,16 +54,61 @@ def ig_ready(path: str) -> str:
     return out
 
 
+REL = os.getenv("IG_TMP_RELEASE", "ig-tmp")
+
+
+def _gh(*a):
+    return subprocess.run(["gh", *a, "-R", os.environ["GITHUB_REPOSITORY"]], capture_output=True, text=True)
+
+
+def _public_url(path: str):
+    """Videoni ochiq repo relizi (ig-tmp) ga qo'yadi: Meta uni video_url orqali o'zi yuklab oladi.
+    rupload (to'g'ridan-to'g'ri yuklash) bu akkauntda tasodifiy ProcessingFailedError beradi, video_url esa barqaror.
+    GitHub Actions'dan tashqarida (gh/GH_TOKEN yo'q) None qaytaradi."""
+    repo = os.getenv("GITHUB_REPOSITORY")
+    if not (repo and os.getenv("GH_TOKEN")):
+        return None
+    if _gh("release", "view", REL).returncode != 0:
+        _gh("release", "create", REL, "--title", "Instagram vaqtinchalik", "--notes",
+            "Instagram'ga joylash uchun vaqtinchalik videolar. Joylangach o'chiriladi.")
+    up = _gh("release", "upload", REL, path, "--clobber")
+    if up.returncode != 0:
+        print("ig-tmp relizga yuklanmadi:", up.stderr[-300:], flush=True)
+        return None
+    return f"https://github.com/{repo}/releases/download/{REL}/{os.path.basename(path)}"
+
+
 def upload_reel(path: str, caption: str) -> str:
     ig_path = ig_ready(path)
+    url = None
     try:
+        url = _public_url(ig_path)
+        if url:
+            try:
+                return _upload(ig_path, caption, video_url=url)
+            except Exception as e:   # zaxira: to'g'ridan-to'g'ri yuklash
+                print("video_url usuli o'tmadi, rupload sinaladi:", e, flush=True)
         return _upload(ig_path, caption)
     finally:
+        if url:
+            _gh("release", "delete-asset", REL, os.path.basename(ig_path), "-y")
         if ig_path != path:
             os.remove(ig_path)
 
 
-def _upload(path: str, caption: str) -> str:
+def _wait(cid, token):
+    for _ in range(60):  # ~10 daqiqagacha
+        s = requests.get(_api(cid), params={"fields": "status_code,status", "access_token": token}, timeout=30).json()
+        code = s.get("status_code")
+        if code == "FINISHED":
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram qayta ishlash xatosi: {s}")
+        time.sleep(10)
+    raise TimeoutError("Instagram videoni 10 daqiqada tayyorlamadi")
+
+
+def _upload(path: str, caption: str, video_url: str | None = None) -> str:
     token = os.environ["IG_TOKEN"]
     acc = account()
     user = acc["user_id"]
@@ -72,35 +117,23 @@ def _upload(path: str, caption: str) -> str:
         raise RuntimeError(f"Token @{acc['username']} akkauntiga tegishli, @{expect} emas — secretlar almashib qolgan")
 
     # 1) konteyner yaratish
-    r = requests.post(_api(f"{user}/media"), data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
-        "share_to_feed": "true", "access_token": token}, timeout=60)
-    _check(r)
+    data = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "access_token": token}
+    data.update({"video_url": video_url} if video_url else {"upload_type": "resumable"})
+    r = _check(requests.post(_api(f"{user}/media"), data=data, timeout=60))
     cid = r.json()["id"]
-    upload_uri = r.json().get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{cid}"
 
-    # 2) faylni to'g'ridan-to'g'ri yuklash
-    size = os.path.getsize(path)
-    with open(path, "rb") as f:
-        u = requests.post(upload_uri, data=f, timeout=600, headers={
-            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-    _check(u)
+    # 2) rupload bo'lsa — faylni to'g'ridan-to'g'ri yuklash
+    if not video_url:
+        upload_uri = r.json().get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{cid}"
+        with open(path, "rb") as f:
+            _check(requests.post(upload_uri, data=f.read(), timeout=600, headers={
+                "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(os.path.getsize(path))}))
 
     # 3) Instagram videoni qayta ishlashini kutish
-    for _ in range(60):  # ~10 daqiqagacha
-        s = requests.get(_api(cid), params={"fields": "status_code,status", "access_token": token}, timeout=30).json()
-        code = s.get("status_code")
-        if code == "FINISHED":
-            break
-        if code in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram qayta ishlash xatosi: {s}")
-        time.sleep(10)
-    else:
-        raise TimeoutError("Instagram videoni 10 daqiqada tayyorlamadi")
+    _wait(cid, token)
 
     # 4) e'lon qilish
-    p = requests.post(_api(f"{user}/media_publish"), data={"creation_id": cid, "access_token": token}, timeout=60)
-    _check(p)
+    p = _check(requests.post(_api(f"{user}/media_publish"), data={"creation_id": cid, "access_token": token}, timeout=60))
     media_id = p.json()["id"]
     link = requests.get(_api(media_id), params={"fields": "permalink", "access_token": token}, timeout=30).json()
     return f"{link.get('permalink', media_id)} (@{acc['username']})"
