@@ -33,7 +33,8 @@ with sync_playwright() as p:
         out = sys.argv[3]; fps = int(sys.argv[4]) if len(sys.argv) > 4 else 30
         n = round(pg.evaluate("window.DUR") * fps); i0, i1 = 0, n
         if len(sys.argv) > 5:
-            k, m = map(int, sys.argv[5].split("/")); i0, i1 = n * k // m, n * (k + 1) // m
+            if "-" in sys.argv[5]: i0, i1 = map(int, sys.argv[5].split("-"))   # faqat shu kadrlar: 100-200
+            else: k, m = map(int, sys.argv[5].split("/")); i0, i1 = n * k // m, n * (k + 1) // m
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
         for i in range(i0, i1):

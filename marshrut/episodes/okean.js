@@ -5,14 +5,14 @@ import {initStage} from '../lib/kit3d.js';
 import {makeHud} from '../lib/hud.js';
 export const DUR=64,TOTAL_KM=2673,VO=.25;   // VO: ovoz shu soniyadan boshlanadi (okean.audio.json bilan bir xil)
 // ---- subtitr: ovoz qatorlari bilan bir xil tartibda, "bo'lak|bo'lak"; #n = ovozda nechta so'z (raqam yozilganda)
-export const TEXT=["Toshkentdan okeangacha —|20 kunlik yo‘l.#3|Nega shuncha uzoq?",
+export const TEXT=["Toshkentdan okeangacha#3|20 kunlik yo‘l.#3|Nega shuncha uzoq?",
 "Dunyoda faqat ikkita davlat|okeanga chiqish uchun|kamida ikkita chegara|kesib o‘tadi.|Biri — O‘zbekiston.",
 "Beshta qo‘shnisi bor.|Birortasida ham|okean yo‘q.","Kaspiy-chi?|U dengiz deb atalsa ham,|okeanga ulanmagan|yopiq ko‘l.",
 "Unda Toshkentdagi konteyner|okeanga qanday yetadi?|Kuzatamiz.","Ertalab.|Sergeli stansiyasi.|Poyezd Samarqand va Buxoro|orqali janubga|yo‘l oladi.",
 "Xo‘jadavlat.|Birinchi chegara —|Turkmaniston.","Mari, Tajan, Saraxs.|Ikkinchi chegara — Eron.",
 "Shu yerda poyezd to‘xtaydi.|Chunki Eronda|relslar torroq.|Kran konteynerni|boshqa poyezdga oladi.","Keyin Mashhad|va uzun cho‘l.",
 "Va nihoyat, tunda —|Bandar Abbos porti.|Ortda|2 673 kilometr.#7","Konteyner kemaga chiqadi.|Hurmuz bo‘g‘ozi.|Oldinda — ochiq okean!",
-"Ikkinchi shunday davlat esa —|Lixtenshteyn.","Sizning shahringizdan|okeangacha necha kilometr?|Izohda yozing!"];
+"Ikkinchi shunday|davlat esa#3|Lixtenshteyn.","Sizning shahringizdan|okeangacha necha kilometr?|Izohda yozing!"];
 const KEY=/(\d[\d ]*|O‘zbekiston|ikkita chegara|okeangacha|okeanga|okean|Eron(?!da)|Turkmaniston|Lixtenshteyn|kilometr|torroq|ko‘l)/g;
 const BANNERS=[[14.1,18.6,'KASPIY — KO‘L, OKEAN EMAS',''],[29.2,31.3,'1-CHEGARA · TURKMANISTON','red'],[33.55,35.2,'2-CHEGARA · ERON','red'],[45.3,49.6,'BANDAR ABBOS · PORT',''],[53.7,55,'OKEAN ✓','green'],[56.9,58.4,'LIXTENSHTEYN',''],];
 // ---- 3D sahnalar: [nomi, boshi, oxiri, [[video vaqti, sahna vaqti],...]]
@@ -34,7 +34,7 @@ export default async function(){
  const shots=[{t:0,f:t=>({lat:41.5,lon:lerp(44,63,eio((t-2.4)/5)),alt:lerp(4.2,2.2,eio((t-2.4)/6)),tilt:0,head:0})},
   {t:10.4,b:2,f:t=>({lat:40.2,lon:63.5,alt:lerp(.85,.72,ss((t-12)/3)),tilt:22,head:0})},{t:13.9,b:1.5,f:t=>({lat:41.3,lon:lerp(53.5,52.5,ss((t-15)/4)),alt:lerp(.56,.5,ss((t-15)/4)),tilt:30,head:lerp(-14,-4,ss((t-14)/5))})},
   {t:18.8,b:2.8,f:t=>t<26.4?{...cfTrain(26.4),alt:lerp(.055,.045,ss((t-21)/2.5))}:cfTrain(t)},
-  {t:55,b:.01,f:t=>({lat:47,lon:9.9,alt:lerp(.7,.34,eio((t-54.6)/2.4)),tilt:12,head:0})},{t:58.3,b:2.2,f:t=>({lat:lerp(37.2,36.8,ss((t-60)/4)),lon:lerp(62,63,ss((t-60)/4)),alt:lerp(1.2,1.12,ss((t-60)/4)),tilt:18,head:lerp(-3,4,ss((t-59)/5))})}];
+  {t:54.55,b:.01,f:t=>({lat:47,lon:9.9,alt:lerp(.7,.34,eio((t-54.6)/2.4)),tilt:12,head:0})},{t:58.3,b:2.2,f:t=>({lat:lerp(37.2,36.8,ss((t-60)/4)),lon:lerp(62,63,ss((t-60)/4)),alt:lerp(1.2,1.12,ss((t-60)/4)),tilt:18,head:lerp(-3,4,ss((t-59)/5))})}];
  const HL=[10.5,10.85,11.2,11.55,11.9],HLT={2:HL[0],3:HL[1],4:HL[2],5:HL[3],6:HL[4]};
  hud.labels([[41.8,63.6,'O‘zbekiston',4.6,13.8,'big'],[47.3,67,'Qozog‘iston',HL[0],13.8,'cty'],[41.6,74.8,'Qirg‘iziston',HL[1],13.8,'cty'],[38.6,71.3,'Tojikiston',HL[2],13.8,'cty'],[34.2,66,'Afg‘oniston',HL[3],13.8,'cty'],[39.2,58.6,'Turkmaniston',HL[4],13.8,'cty'],[42.5,50.6,'Kaspiy',14.1,18.7,'sea'],
   [41.31,69.28,'Toshkent',19.4,28.2,'city'],[39.65,66.96,'Samarqand',22,28.9,'city'],[39.77,64.42,'Buxoro',26.4,30,'city'],[39.07,63.57,'Turkmanobod',28.4,31.8,'city'],[37.60,61.83,'Mari',30.5,33.6,'city'],[37.38,60.51,'Tajan',31.5,34.2,'city'],[36.54,61.16,'Saraxs',32.3,43,'city'],[36.30,59.60,'Mashhad',41.8,44.2,'city'],[33.6,56.92,'Tabas',42.8,45,'city'],[27.19,56.28,'Bandar Abbos',43.6,46,'city'],
