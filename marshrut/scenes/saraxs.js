@@ -1,9 +1,10 @@
 // Saraxs: 1520 mm relsdagi vagondan 1435 mm dagisiga o'tkazish. Davomiyligi ~6.9 s.
 import {ss,seg,lerp,win,cl,track} from '../lib/util.js';
+import {lamps,cone} from '../lib/fx.js';
 import {V,CH,makeWorld,rnd,seed} from '../lib/kit3d.js';
 import * as THREE from 'three';
 export const SET=5.95,C1=1.72,C2=3.25;const ZA=5,ZB=-5,GA=4.2,GB=4.2*1435/1520;
-export default function(){seed(77);const w=makeWorld({haze:'#f0e3cb',fog:.0004,shadow:95});const g=w.group(),ta=w.group(),tb=w.group(),ar=w.group();
+export default function(){seed(77);const w=makeWorld({tod:'dusk',fog:.0005,shadow:95});const g=w.group(),ta=w.group(),tb=w.group(),ar=w.group();
  w.ground(g,{y:-.35,w:9000,d:9000,col:'#dcb981',spots:['150,105,60','250,225,170'],tiles:false,rep:[26,26]});w.ground(g,{w:520,d:84,z:6,col:'#c9bba2',rep:[3,.5]});
  w.rails(g,ZA,-420,420,{gauge:GA});w.rails(g,ZB,-420,420,{gauge:GB,sleeper:'#b9b4aa'});
  w.gantry(g,0,-13,15,27,'#2468b2');w.gantry(g,-92,-13,15,27,'#2468b2');
@@ -15,7 +16,9 @@ export default function(){seed(77);const w=makeWorld({haze:'#f0e3cb',fog:.0004,s
  {const L=[];for(const i of [-8,-7,-6,-5,-4,-3,-2,-1])L.push([i*14.2,2.2+CH/2,ZA]);w.boxes(ta,L);w.boxes(tb,[-5,-6,-7,-8].map(i=>[i*14.2,2.2+CH/2,ZB]));}
  // rels orasidagi o'lchov strelkalari
  const X=52;for(const [z,G,c] of [[ZA,GA,'#ffffff'],[ZB,GB,'#FFC83D']]){const m=new THREE.MeshBasicMaterial({color:c}),b=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,G-1.2),m);b.position.set(X,1.05,z);ar.add(b);for(const s of [-1,1]){const k=new THREE.Mesh(new THREE.ConeGeometry(.55,.75,4),m);k.rotation.x=s*Math.PI/2;k.position.set(X,1.05,z+s*(G/2-.4));ar.add(k);}}
- const set=w.hoist(g,26.4,{w:8.6});w.flush();const our=w.ours(),pf=w.puff();const DY=2.2+CH/2;
+ const set=w.hoist(g,26.4,{w:8.6});const our=w.ours(),pf=w.puff();const DY=2.2+CH/2;
+ {const L=lamps(w.scene);for(const x of [0,-92]){for(let z=-14;z<=16;z+=5)for(const q of [-6.1,6.1])L.add(x+q,28.4,z,'#ffe2b0',.4,.4,2.4,4);for(const q of [-13.6,13.6])for(const z of [-13,15])L.add(x+q,26,z-1,'#ffd08a',1.2,.8,.5,6);}
+  for(let x=-150;x<=160;x+=52){w.beam(w.scene,V(x,0,21),V(x,19,21),.45,'#4b4a50');L.add(x,19,21,'#ffc27a',2.6,.6,1.2,6);cone(w.scene,x,18.6,21,7,18.6,'#ffb765',.3);}L.done();const l=new THREE.PointLight('#ffd9a0',120,90,1.4);l.position.set(-6,16,-24);w.scene.add(l);w.flush();}
  const A=[[0,-30,25,-58,-1,7,2],[C1,-21,18,-47,0,6.5,2]],B=[[C1,92,9.5,-.6,54,1.6,-.1],[C2,87,8.4,-.6,52,1.5,-.1]],C=[[C2,-24,20,-44,0,9.5,1],[4.6,-18,18,-40,0,11,0],[SET,-14,14,-36,0,5.5,-4],[7,-16,13,-37,3.5,4,-4]];
  return {w,dims:u=>{const o=win(u,C1+.12,C2+.1,.22);return o<=0?null:[[w.proj(X-1,3.4,ZA),o,'1520 mm','TURKMANISTON','#fff'],[w.proj(X-1,3.4,ZB),o,'1435 mm','ERON','#FFC83D']];},
   render(u){ta.position.x=lerp(-34,0,1-Math.pow(1-cl(u/1.45),2.1));ar.visible=u>C1&&u<C2;

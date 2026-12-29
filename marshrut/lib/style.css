@@ -45,3 +45,4 @@ svg.ov{position:absolute;left:0;top:0}
 .dim{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:50px;color:#111;background:#fff;padding:8px 24px;border-radius:16px;white-space:nowrap;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.45);line-height:1.05}
 .dim small{display:block;font-size:26px;font-weight:800;opacity:.75}
 .pill{text-align:center;line-height:1.1}
+#wipe{position:absolute;top:0;width:10px;height:1920px;margin-left:-5px;display:none;background:#fff;box-shadow:0 0 18px 6px #fff,0 0 60px 22px rgba(255,200,61,.85),0 0 150px 60px rgba(255,150,30,.45)}

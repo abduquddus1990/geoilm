@@ -21,3 +21,9 @@ GitHub Actions: **Marshrut video** workflow'i (epizod nomi bilan qo'lda ishga tu
 Qoidalar: ssenariy ishlab chiqarishdan oldin egasi bilan kelishiladi · faktlar ikki manbada tekshiriladi · taqqoslanayotgan masofalar bir xil narsani o'lchashi yoki farqi ekranda yozilishi shart.
 
 Manbalar: three.js (MIT), NASA Blue Marble va Natural Earth (public domain), Montserrat (OFL).
+
+## v4: ovoz va kino effektlari
+- Ovoz: `episodes/<nom>.matn.json` (ovoz ID va matn) push qilinsa, `marshrut-ovoz.yml` ElevenLabs'da o'qitib `audio/voice/` ga saqlaydi. Matn o'zgarmasa kredit ketmaydi.
+- `python audio/tez.py <nom>` uzun pauzalarni qisqartiradi va so'z vaqtlarini beradi (subtitr shunga bog'langan).
+- `lib/fx.js`: kun vaqti (`day`, `morning`, `dusk`, `night`), bloom, kino rang, nur konusi, yomg'ir, ho'l yer aksi, tezlik xiraligi. Sahnada: `makeWorld({tod:'night'})`.
+- Bulutda sinov renderi: `marshrut/RENDER` faylini o'zgartirib push qiling yoki Actions'dan qo'lda ishga tushiring.

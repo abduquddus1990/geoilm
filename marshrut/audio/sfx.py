@@ -32,12 +32,19 @@ def brake(d):
 def sea(d):
     t = T(d); return lp(noise(t), 18) * 3 * (.7 + .3 * np.sin(2 * np.pi * .45 * t)) * edge(t, .4, .5)
 
+def rain(d):
+    t = T(d); x = noise(t); return (x - lp(x, 9)) * .8 * (.9 + .1 * np.sin(2 * np.pi * .3 * t)) * edge(t, .15, .5)
+
 
 def mix(cfg, music, out):
     w = wave.open(music); n = w.getnframes(); x = np.frombuffer(w.readframes(n), "<i2").reshape(-1, 2) / 32768 * cfg["music_gain"]
     fx = np.zeros(n)
     for name, at, *a in cfg["sfx"]:
         s = globals()[name](*a[:-1]) * a[-1]; i = int(at * SR); m = min(len(s), n - i); fx[i:i + m] += s[:m]
+    if "voice" in cfg:   # ovoz ustun: u gapirganda musiqa va tovushlar pasayadi
+        v = np.zeros(n); q = wave.open(cfg["voice"]["file"]); z = np.frombuffer(q.readframes(q.getnframes()), "<i2") / 32768; i = int(cfg["voice"]["at"] * SR); z = z[:n - i]; v[i:i + len(z)] = z
+        e = np.sqrt(np.convolve(v ** 2, np.ones(4410) / 4410, "same")); g = np.clip(e / .03, 0, 1); g = np.convolve(g, np.ones(13230) / 13230, "same")
+        x = x * (1 - .62 * g)[:, None]; fx = fx * (1 - .45 * g) + v * 1.15
     y = x + fx[:, None]; y = np.tanh(y * 1.05) * .92
     o = wave.open(out, "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y * 32767).astype("<i2").tobytes()); o.close()
 

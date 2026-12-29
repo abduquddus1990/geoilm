@@ -10,7 +10,7 @@ if a.part:
     k, n = a.part.split("/")
     sys.exit(subprocess.run([sys.executable, "render.py", "video", a.ep, f"build/{a.ep}_{int(k)}.mp4", str(a.fps), a.part]).returncode)
 cfg = json.load(open(f"episodes/{a.ep}.audio.json"))
-subprocess.run([sys.executable, os.path.join(D, cfg["music"])], cwd="build", check=True)
+subprocess.run([sys.executable, os.path.join(D, cfg["music"]), os.path.join(D, f"episodes/{a.ep}.audio.json")], cwd="build", check=True)
 subprocess.run([sys.executable, "audio/sfx.py", f"episodes/{a.ep}.audio.json", "build/music.wav", "build/mix.wav"], check=True)
 parts = [f"build/{a.ep}_{k}.mp4" for k in range(a.join or a.jobs)]
 ps = [] if a.join else [subprocess.Popen([sys.executable, "render.py", "video", a.ep, p, str(a.fps), f"{k}/{a.jobs}"]) for k, p in enumerate(parts)]

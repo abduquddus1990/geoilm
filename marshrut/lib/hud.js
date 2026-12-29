@@ -1,6 +1,8 @@
 // Ekrandagi matn: subtitr, km/kun/chegara hisoblagichi, bannerlar, xarita yorliqlari, taqqoslash belgilari.
 import {W,H,ss,win,$} from './util.js';
-export const chunks=lines=>{const C=[];for(const [a,b,s] of lines){const p=s.split('|'),n=p.reduce((x,q)=>x+q.length+6,0);let t=a;for(const q of p){const d=(b-a)*(q.length+6)/n;C.push([t,t+d,q]);t+=d;}}return C;};
+/** lines: [[so'zlar [[so'z,boshi,oxiri]..], "bo'lak|bo'lak#3"], ..] -> [boshi, oxiri, matn] */
+export const chunks=lines=>{const C=[];for(const [w,s] of lines){let i=0;for(const q of s.split('|')){const [x,k]=q.split('#'),n=k?+k:x.trim().split(/\s+/).length;if(!w[i+n-1])throw Error('subtitr va ovoz mos emas: '+s);C.push([w[i][1]-.04,w[i+n-1][2]+.35,x]);i+=n;}if(i!==w.length)throw Error('subtitr va ovoz mos emas: '+s);}
+ C.forEach((c,i)=>{if(C[i+1])c[1]=Math.min(c[1],C[i+1][0]);});return C;};
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 export function makeHud({lines,key,banners,proj,cta}){
  const CH=chunks(lines),L=[],P=[];const add=(cls,to='ui')=>{const d=document.createElement('div');d.className=cls;$(to).append(d);return d;};

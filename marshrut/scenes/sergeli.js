@@ -2,7 +2,7 @@
 import {ss,seg,lerp,cl,track} from '../lib/util.js';
 import {V,CH,makeWorld,rnd,seed} from '../lib/kit3d.js';
 export const SET=2.55,GO=3.15,CUT=3.45;
-export default function(){seed(21);const w=makeWorld({haze:'#dbe7ea',fog:.00016,shadow:95});const g=w.group(),tr=w.group();
+export default function(){seed(21);const w=makeWorld({tod:'morning',fog:.0002,shadow:95});const g=w.group(),tr=w.group();
  w.ground(g,{w:1400,d:420,z:120,rep:[7,2.2],col:'#b7b3a8'});w.ground(g,{y:-.4,w:9000,d:9000,col:'#9fae78',spots:['80,100,50','190,190,120'],tiles:false,rep:[24,24]});
  w.rails(g,0,-420,420);w.rails(g,-13,-420,420);
  for(let x=-3;x<=3;x++)w.bx(g,x*70,.06,34,50,.06,.5,'#f1c83a');
@@ -21,5 +21,6 @@ export default function(){seed(21);const w=makeWorld({haze:'#dbe7ea',fog:.00016,
    rs.set(vz,y);if(u<SET)our.position.set(0,y-CH/2-.3,vz+rs.reach);else our.position.set(tx,DY,0);
    pf(our.position,(u-SET)/.7);
    if(u<CUT)w.shoot(u,track(A,u),[0,0,8],[[SET,.35]]);
-   else{const v=u-CUT;w.shoot(u,[lerp(42,45,cl(v/2.4)),lerp(3.6,6.5,cl(v/2.4)),lerp(-16,-36,cl(v/2.4)),lerp(17,tx-1,ss(v/1.5)),lerp(6,5.6,ss(v/1.5)),0],[tx,0,10]);}
+   else{const v=u-CUT,k=ss(v/1.7),nx=tx+10.2;  // past uchish: kamera lokomotiv yonida, yerdan 2-3 birlik balandda
+    w.shoot(u,[nx+lerp(26,9,k)+Math.sin(u*7)*.12,lerp(2.1,3.4,k)+Math.sin(u*11)*.07,lerp(-9.5,-17,k),nx-lerp(4,9,k),5.2,0],[tx,0,10],[],{blur:.065*ss(v/.5),cx:.35,cy:.55});}
   }};}
