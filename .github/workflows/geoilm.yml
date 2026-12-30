@@ -1,6 +1,6 @@
 ﻿name: GeoIlm quiz
 
-# Kuniga 3 ta video, Toshkent vaqti (UTC+5) bilan ANIQ 06:00, 12:00, 19:00 da botga keladi.
+# Kuniga 1 ta viktorina, Toshkent vaqti (UTC+5) bilan ANIQ 06:00 da (2026-12-30 dan; 19:00 — ElevenLabs ovozli video).
 #
 # ZANJIR: GitHub jadvali (cron) bu repoda soatlab kechikadi, shuning uchun asosiy mexanizm — zanjir:
 # har bir ish videoni yuborgach, keyingi slot ishini o'zi ishga tushiradi (workflow_dispatch). U ish
@@ -11,17 +11,13 @@ on:
   schedule:
     - cron: "27 23 * * *"    # 06:00 sloti (zaxira, UTC oldingi kun)
     - cron: "7 0 * * *"
-    - cron: "27 5 * * *"     # 12:00 sloti (zaxira)
-    - cron: "7 6 * * *"
-    - cron: "27 12 * * *"    # 19:00 sloti (zaxira)
-    - cron: "7 13 * * *"
   workflow_dispatch:          # qo'lda yoki zanjir: Actions -> GeoIlm quiz -> Run workflow
     inputs:
       slot:
-        description: "Slot: 0 = 06:00, 1 = 12:00, 2 = 19:00"
+        description: "Slot: 0 = 06:00"
         type: choice
         default: "0"
-        options: ["0", "1", "2"]
+        options: ["0"]
       date:
         description: "Sana (YYYY-MM-DD, Toshkent). Bo'sh = bugun"
         required: false

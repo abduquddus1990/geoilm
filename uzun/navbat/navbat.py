@@ -19,7 +19,7 @@ import youtube as yt  # noqa: E402
 REPO = os.environ.get("GITHUB_REPOSITORY", "abduquddus1990/geoilm")
 TZ = dt.timezone(dt.timedelta(hours=5))
 REJA, HOLAT = HERE / "navbat.json", HERE / "holat.json"
-SLOTLAR = (15, 21)                       # o'tib ketgan video shu soatlardan birinchi bo'shiga suriladi
+SLOTLAR = (13,)                          # o'tib ketgan video shu soatlardan birinchi bo'shiga suriladi
 UZUN_NOM = {"suvaysh": "suvaysh", "bob-al-mandab": "bob al-mandab"}   # to'liq videoni kanaldan nomi bo'yicha topish
 
 
