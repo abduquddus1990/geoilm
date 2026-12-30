@@ -19,7 +19,7 @@ export const TEXT=[
 "Keyin Mashhad…|va tugamaydigan cho‘l.",
 "Tun.|Yomg‘ir.|Va nihoyat,|Bandar Abbos porti!|Ortda|2 673 kilometr!#7",
 "Konteyner kemaga chiqadi.|Hurmuz bo‘g‘ozi…|Va oldinda…|ochiq okean!",
-"Ikkinchi shunday davlat-chi?|Kichkina Lixtenshteyn.",
+"Ikkinchi shunday|davlat-chi?|Kichkina Lixtenshteyn.",
 "Sizning shahringizdan|okeangacha-chi?|Necha kilometr?|Izohda yozing!"
 ];
 const KEY=/(\d[\d ]*|O‘zbekiston|ikkita chegara|okeangacha|okeanga|okean|Eron(?!da)|Turkmaniston|Lixtenshteyn|kilometr|torroq|ko‘l)/g;

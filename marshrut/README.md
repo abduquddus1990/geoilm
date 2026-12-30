@@ -24,6 +24,6 @@ Manbalar: three.js (MIT), NASA Blue Marble va Natural Earth (public domain), Mon
 
 ## v4: ovoz va kino effektlari
 - Ovoz: `episodes/<nom>.matn.json` (ovoz ID va matn) push qilinsa, `marshrut-ovoz.yml` ElevenLabs'da o'qitib `audio/voice/` ga saqlaydi. Matn o'zgarmasa kredit ketmaydi.
-- `python audio/tez.py <nom>` uzun pauzalarni qisqartiradi va so'z vaqtlarini beradi (subtitr shunga bog'langan).
+- `python audio/tez.py <nom> --saqla`: ovozni tayyorlaydi (--saqla: tabiiy pauzalar kesilmaydi). Keyin `python audio/warp.py <nom>`: tasvir vaqtini ovozga bog'laydi (`audio.json` dagi `anchors`).
 - `lib/fx.js`: kun vaqti (`day`, `morning`, `dusk`, `night`), bloom, kino rang, nur konusi, yomg'ir, ho'l yer aksi, tezlik xiraligi. Sahnada: `makeWorld({tod:'night'})`.
 - Bulutda sinov renderi: `marshrut/RENDER` faylini o'zgartirib push qiling yoki Actions'dan qo'lda ishga tushiring.

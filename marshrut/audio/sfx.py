@@ -49,7 +49,7 @@ def mix(cfg, music, out):
         e = np.sqrt(np.convolve(v ** 2, np.ones(4410) / 4410, "same")); g = np.clip(e / .03, 0, 1); g = np.convolve(g, np.ones(13230) / 13230, "same")
         for h in cfg.get("hush_at", []):   # savoldan keyin musiqa bir nafas jim turadi
             k = np.arange(n) / SR - h; g = np.maximum(g, np.clip(1 - np.abs(k - .1) / .7, 0, 1) * 1.35)
-        x = x * (1 - .62 * g)[:, None]; fx = fx * (1 - .45 * g) + v * 1.15
+        x = x * (1 - .62 * g)[:, None]; fx = fx * (1 - .6 * np.minimum(g, 1)) + v * 1.15
     y = x + fx[:, None]; y = np.tanh(y * 1.05) * .92
     o = wave.open(out, "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y * 32767).astype("<i2").tobytes()); o.close()
 
