@@ -1,12 +1,27 @@
 {
- "suvaysh-s1": {},
- "suvaysh-s2": {},
- "suvaysh-s3": {},
+ "suvaysh-s1": {
+  "yt": "jtm5wJBzyOE",
+  "chiqish": "2027-01-01T13:00"
+ },
+ "suvaysh-s2": {
+  "yt": "9RZFM6oQj6E",
+  "chiqish": "2027-01-03T13:00"
+ },
+ "suvaysh-s3": {
+  "yt": "fynS7hJqG9E",
+  "chiqish": "2027-01-05T13:00"
+ },
  "bob-long": {
   "yt": "GHGezzL0KsM",
   "chiqish": "2026-12-30T21:00"
  },
  "bob-s1": {},
- "bob-s2": {},
- "bob-s3": {}
+ "bob-s2": {
+  "yt": "hVSEdZGWBy0",
+  "chiqish": "2027-01-02T13:00"
+ },
+ "bob-s3": {
+  "yt": "8Ola1mnyB8U",
+  "chiqish": "2027-01-04T13:00"
+ }
 }
