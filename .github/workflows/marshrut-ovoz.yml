@@ -26,7 +26,7 @@ jobs:
       - name: Tekshiruv (bepul Whisper nimani eshitdi)
         continue-on-error: true
         run: |
-          pip install -q faster-whisper
+          pip install -q faster-whisper "av<15"
           python - <<'PY'
           import os
           from faster_whisper import WhisperModel
