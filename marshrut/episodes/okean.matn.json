@@ -1,17 +1,23 @@
-{"voice_id": "xYNr7ASOv9x4zO9QtMy8", "voice_name": "Akmal", "model": "eleven_v3", "stability": 0.5,
+{
+ "voice_id": "xYNr7ASOv9x4zO9QtMy8",
+ "voice_name": "Akmal",
+ "model": "eleven_v4",
+ "stability": 0.0,
+ "language": "uz",
  "lines": [
-  "Toshkentdan okeangacha — yigirma kunlik yo‘l. Nega shuncha uzoq?",
-  "Dunyoda faqat ikkita davlat okeanga chiqish uchun kamida ikkita chegara kesib o‘tadi. Biri — O‘zbekiston.",
-  "Beshta qo‘shnisi bor. Birortasida ham okean yo‘q.",
-  "Kaspiy-chi? U dengiz deb atalsa ham, okeanga ulanmagan yopiq ko‘l.",
-  "Unda Toshkentdagi konteyner okeanga qanday yetadi? Kuzatamiz.",
-  "Ertalab. Sergeli stansiyasi. Poyezd Samarqand va Buxoro orqali janubga yo‘l oladi.",
-  "Xo‘jadavlat. Birinchi chegara — Turkmaniston.",
-  "Mari, Tajan, Saraxs. Ikkinchi chegara — Eron.",
-  "Shu yerda poyezd to‘xtaydi. Chunki Eronda relslar torroq. Kran konteynerni boshqa poyezdga oladi.",
-  "Keyin Mashhad va uzun cho‘l.",
-  "Va nihoyat, tunda — Bandar Abbos porti. Ortda ikki ming olti yuz yetmish uch kilometr.",
-  "Konteyner kemaga chiqadi. Hurmuz bo‘g‘ozi. Oldinda — ochiq okean!",
-  "Ikkinchi shunday davlat esa — Lixtenshteyn.",
-  "Sizning shahringizdan okeangacha necha kilometr? Izohda yozing!"
- ]}
+  "[curious] Bu konteyner Toshkentdan okeangacha... yigirma kun yo‘l yurdi. [serious] Nega shuncha UZOQ?",
+  "[dramatic tone] Dunyoda faqat IKKITA davlat okeanga chiqish uchun kamida ikkita chegara kesib o‘tadi. [pause] Va ulardan biri... O‘zbekiston!",
+  "[sighs] Beshta qo‘shnimiz bor. Birortasida ham okean YO‘Q.",
+  "[curious] Kaspiy-chi? [pause] Afsus... nomi dengiz, aslida esa okeanga ulanmagan yopiq KO‘L.",
+  "[mysterious] Unda bu konteyner okeanga qanday yetadi? [excited] Qani, kuzatamiz!",
+  "[cheerful] Ertalab. Sergeli stansiyasi. Poyezd jo‘nadi! Samarqand... Buxoro... va janubga!",
+  "[serious] Xo‘jadavlat. Birinchi chegara: Turkmaniston.",
+  "Mari, Tajan, Saraxs... [intense] Ikkinchi chegara: Eron!",
+  "[surprised] Va shu yerda... poyezd to‘xtab qoladi! [curious] Sababi? Eronda relslar TORROQ. [serious] Kran konteynerni ko‘tarib, boshqa poyezdga oladi.",
+  "[tired] Keyin Mashhad... va tugamaydigan cho‘l.",
+  "[whispers] Tun. Yomg‘ir. [excited] Va nihoyat, Bandar Abbos porti! Ortda ikki ming olti yuz yetmish uch kilometr!",
+  "[dramatic tone] Konteyner kemaga chiqadi. Hurmuz bo‘g‘ozi... [awe] Va oldinda... OCHIQ OKEAN!",
+  "[curious] Ikkinchi shunday davlat-chi? [pause] Kichkina Lixtenshteyn.",
+  "[warm] Sizning shahringizdan okeangacha-chi? Necha kilometr? [excited] Izohda yozing!"
+ ]
+}

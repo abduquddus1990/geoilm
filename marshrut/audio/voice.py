@@ -17,11 +17,13 @@ if s.ok:
 v = requests.get(f"{A}/voices/{m['voice_id']}", headers=H, timeout=60)
 print("Ovoz:", v.json().get("name") if v.ok else f"{v.status_code} {v.text[:200]}")
 r = requests.post(f"{A}/text-to-speech/{m['voice_id']}/with-timestamps?output_format=mp3_44100_192", headers=H, timeout=300,
-                  json={"text": text, "model_id": m["model"], "voice_settings": {"stability": m["stability"], "similarity_boost": .8, "style": 0, "use_speaker_boost": True}})
+                  json={"text": text, "model_id": m["model"], **({"language_code": m["language"]} if m.get("language") else {}), "voice_settings": {"stability": m["stability"], "similarity_boost": .8}})
 if not r.ok: sys.exit(f"ElevenLabs xatosi {r.status_code}: {r.text[:400]}")
 j = r.json(); al = j["alignment"]; ch, a, b = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
-lines, words, cur = [], [], None
+lines, words, cur, tag = [], [], None, False   # [teglar] subtitrga kirmaydi
 for c, x, y in list(zip(ch, a, b)) + [("\n", 0, 0)]:
+    if c in "[]": tag = c == "["; continue
+    if tag: continue
     if c.isspace():
         if cur: words.append(cur); cur = None
         if c == "\n" and words: lines.append({"a": words[0][1], "b": words[-1][2], "words": words}); words = []

@@ -23,3 +23,12 @@ jobs:
       - run: |
           git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
           git add marshrut/audio/voice && (git diff --cached --quiet || (git commit -qm "Marshrut ovozi: $EP [skip ci]" && git pull -q --rebase && git push -q))
+      - name: Tekshiruv (bepul Whisper nimani eshitdi)
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper
+          python - <<'PY'
+          import os
+          from faster_whisper import WhisperModel
+          for s in WhisperModel("large-v3-turbo", compute_type="int8").transcribe(f"marshrut/audio/voice/{os.environ['EP']}.mp3", language="uz")[0]: print(f"WH {s.start:6.2f}-{s.end:6.2f} {s.text}")
+          PY
