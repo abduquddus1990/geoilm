@@ -5,11 +5,11 @@
 import os, sys, json, time, datetime as dt, urllib.request
 
 TZ = dt.timezone(dt.timedelta(hours=5))
-HOURS = [6, 12, 19]                 # generate.SLOT_HOURS_TASHKENT bilan bir xil
+HOURS = [6]                         # generate.SLOT_HOURS_TASHKENT bilan bir xil
 LEAD = dt.timedelta(minutes=120)    # video shuncha oldin yasala boshlaydi (bulutda GPU yo'q)
 RELAY = 5.5 * 3600                  # bitta ish ko'pi bilan shuncha kutadi (GitHub chegarasi 6 soat)
 SHORT = 20 * 60                     # bundan uzoq kutilsa, video yangi ishda yasaladi: kutish + yasash chegaradan oshmasin
-CRON_SLOT = {"27 23 * * *": 0, "7 0 * * *": 0, "27 5 * * *": 1, "7 6 * * *": 1, "27 12 * * *": 2, "7 13 * * *": 2}
+CRON_SLOT = {"27 23 * * *": 0, "7 0 * * *": 0}
 
 
 def out(**kw):
@@ -57,9 +57,9 @@ def plan():
 
 def nxt(slot, date):
     d = dt.date.fromisoformat(date)
-    if slot == 2:
+    if slot >= len(HOURS) - 1:
         d += dt.timedelta(days=1)
-    dispatch((slot + 1) % 3, d.isoformat())
+    dispatch((slot + 1) % len(HOURS), d.isoformat())
 
 
 if __name__ == "__main__":

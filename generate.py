@@ -31,8 +31,9 @@ MODES = {
 }
 # Avtomatik jadval: kuniga 3 ta slot, TOSHKENT vaqti bilan (06:00, 12:00, 19:00). Formatlar navbat bilan
 # almashadi, shuning uchun har kuni boshqacha kombinatsiya chiqadi.
-SLOT_HOURS_TASHKENT = [6, 12, 19]   # 06:00 / 12:00 / 19:00 Toshkent; cloud_chain.HOURS bilan bir xil
-ROTATION = ["globus", "futbolchi", "globus_poytaxt"]  # har kuni: davlat + futbol + poytaxt (viloyat/tuman olib tashlandi, 2026-12-06)
+SLOT_HOURS_TASHKENT = [6]   # 2026-12-30 dan faqat 06:00 (19:00 — ElevenLabs ovozli video); cloud_chain.HOURS bilan bir xil. Avval: [6, 12, 19]
+ROTATION = ["globus", "globus_poytaxt"]   # futbol 2026-12-30 da to'xtatildi (ko'rish kam). Tiklash: "futbolchi" ni qaytar
+#  # har kuni: davlat + futbol + poytaxt (viloyat/tuman olib tashlandi, 2026-12-06)
 
 # Futbol sloti har kuni navbatdagi formatda chiqadi (2026-12-06 dan boshlab, 6 kunlik aylana)
 FOOTBALL_SEQ = ["terma", "futbolchi"]   # terma = "Qaysi klub?" (bayroqlar); olib tashlangan: stadion (2026-12-06), kimkop, raqam, uzbek (2026-12-17)

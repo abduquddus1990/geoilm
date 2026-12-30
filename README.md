@@ -120,7 +120,9 @@ Har biri ishlasa, tayyor.
 
 | Slot (Toshkent vaqti) | Format |
 |---|---|
-| 06:00 · 12:00 · 19:00 | Har kuni navbat bilan: globus → futbolchi → globus_poytaxt (globusda poytaxt) → davlat (daftar xaritasi) → viloyat → poytaxt (daftar xaritasi) → tuman (tumanlar fayli bo'lsa) |
+| 06:00 | Har kuni navbat bilan: globus (davlat) → globus_poytaxt (poytaxt). Futbol 2026-12-30 da to‘xtatilgan (`generate.py` → `ROTATION`) |
+| 13:00 | Uzun videolarning Shorts’lari (`uzun/navbat/navbat.json`, YouTube) |
+| 19:00 | ElevenLabs ovozli 3D video |
 
 Kuniga 3 ta video chiqadi, navbat har kuni siljiydi, shuning uchun formatlar har kuni boshqacha tartibda tushadi. Barcha vaqtlar Toshkent bo'yicha (GitHub cron UTC da). Slotlarni zanjir (`cloud_chain.py`) ishga tushiradi, cron faqat zaxira; data/sent.json takror yuborishdan saqlaydi.
 
