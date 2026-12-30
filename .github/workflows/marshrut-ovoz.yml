@@ -17,6 +17,8 @@ jobs:
       EP: ${{ inputs.epizod || 'okean' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
       - run: |
           [[ "$EP" =~ ^[a-z0-9_-]+$ ]] || exit 1
           pip install -q requests && python marshrut/audio/voice.py "$EP"
@@ -26,7 +28,7 @@ jobs:
       - name: Tekshiruv (bepul Whisper nimani eshitdi)
         continue-on-error: true
         run: |
-          pip install -q faster-whisper "av<15"
+          pip install -q faster-whisper "av==14.4.0"
           python - <<'PY'
           import os
           from faster_whisper import WhisperModel

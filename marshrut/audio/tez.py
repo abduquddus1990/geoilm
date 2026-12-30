@@ -1,14 +1,15 @@
 """Ovozdagi uzun pauzalarni qisqartiradi va so'z vaqtlarini qayta hisoblaydi (kredit sarflamaydi).
-  python audio/tez.py okean   ->  audio/voice/okean.tez.wav + okean.tez.json"""
+  python audio/tez.py okean [--saqla]   (--saqla: pauzalar kesilmaydi)  ->  audio/voice/okean.tez.wav + okean.tez.json"""
 import json, os, subprocess, sys
 import numpy as np
 
 SR = 44100; D = os.path.dirname(os.path.abspath(__file__)); p = f"{D}/voice/{sys.argv[1]}"
-x = np.frombuffer(subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", p + ".mp3", "-af", "highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=7", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]), "<i2").astype(float) / 32768
+x = np.frombuffer(subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", p + ".mp3", "-af", "highpass=f=70", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]), "<i2").astype(float) / 32768
 j = json.load(open(p + ".json")); ends = [l["b"] for l in j["lines"]]
 hop = 441; rms = np.sqrt(np.convolve(x ** 2, np.ones(hop * 2) / (hop * 2), "same"))[::hop]; q = rms < 10 ** (-41 / 20)
+v = np.sqrt(np.mean(x[np.repeat(~q, hop)[:len(x)]] ** 2)) if q.any() else x.std(); x = np.tanh(x * .16 / v)   # faqat umumiy balandlik; past-baland ohang saqlanadi
 cuts, i = [], 0
-while i < len(q):
+while i < len(q) and "--saqla" not in sys.argv:
     if q[i]:
         k = i
         while k < len(q) and q[k]: k += 1

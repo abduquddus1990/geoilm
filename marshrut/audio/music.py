@@ -1,7 +1,11 @@
 import json, sys, wave
 import numpy as np
 S=json.load(open(sys.argv[1]))['score']   # dur, start (yo'l boshlanishi), end, sweeps, impacts
-sr=44100;D=S['dur'];A0,A1=S['start'],S['end'];t=np.arange(sr*D)/sr;rng=np.random.default_rng(3)
+import os
+wf=sys.argv[1].replace('.audio.','.warp.')
+if os.path.exists(wf):   # reja vaqti -> ovoz vaqti
+    Wp=np.array(json.load(open(wf)));q=lambda v:float(np.interp(v,Wp[:,0],Wp[:,1]));S={k:[q(i) for i in v] if isinstance(v,list) else q(v) for k,v in S.items()}
+sr=44100;D=S['dur'];A0,A1=S['start'],S['end'];t=np.arange(int(sr*D))/sr;rng=np.random.default_rng(3)
 out=np.zeros((len(t),2))
 def add(sig,st,pan=0):
     i=int(st*sr);n=min(len(sig),len(t)-i)

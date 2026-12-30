@@ -1,5 +1,5 @@
 """Kod bilan yasalgan tovushlar. Har epizodning <nom>.audio.json fayli ularni vaqtga joylaydi."""
-import json, sys, wave
+import json, os, sys, wave
 import numpy as np
 
 SR = 44100
@@ -39,15 +39,24 @@ def rain(d):
 def mix(cfg, music, out):
     w = wave.open(music); n = w.getnframes(); x = np.frombuffer(w.readframes(n), "<i2").reshape(-1, 2) / 32768 * cfg["music_gain"]
     fx = np.zeros(n)
+    W = np.array(cfg["warp"]) if "warp" in cfg else None; wp = (lambda q: float(np.interp(q, W[:, 0], W[:, 1]))) if W is not None else (lambda q: q)
     for name, at, *a in cfg["sfx"]:
+        if name in ("rain", "sea", "train", "diesel") and len(a) == 2: a[0] = wp(at + a[0]) - wp(at)
+        at = wp(at)
         s = globals()[name](*a[:-1]) * a[-1]; i = int(at * SR); m = min(len(s), n - i); fx[i:i + m] += s[:m]
     if "voice" in cfg:   # ovoz ustun: u gapirganda musiqa va tovushlar pasayadi
         v = np.zeros(n); q = wave.open(cfg["voice"]["file"]); z = np.frombuffer(q.readframes(q.getnframes()), "<i2") / 32768; i = int(cfg["voice"]["at"] * SR); z = z[:n - i]; v[i:i + len(z)] = z
         e = np.sqrt(np.convolve(v ** 2, np.ones(4410) / 4410, "same")); g = np.clip(e / .03, 0, 1); g = np.convolve(g, np.ones(13230) / 13230, "same")
+        for h in cfg.get("hush_at", []):   # savoldan keyin musiqa bir nafas jim turadi
+            k = np.arange(n) / SR - h; g = np.maximum(g, np.clip(1 - np.abs(k - .1) / .7, 0, 1) * 1.35)
         x = x * (1 - .62 * g)[:, None]; fx = fx * (1 - .45 * g) + v * 1.15
     y = x + fx[:, None]; y = np.tanh(y * 1.05) * .92
     o = wave.open(out, "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y * 32767).astype("<i2").tobytes()); o.close()
 
 
 if __name__ == "__main__":
-    mix(json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3])
+    c = json.load(open(sys.argv[1])); w = sys.argv[1].replace(".audio.", ".warp.")
+    if os.path.exists(w): c["warp"] = json.load(open(w))
+    if "hush" in c:
+        L = json.load(open(c["voice"]["file"].replace(".wav", ".json")))["lines"]; c["hush_at"] = [(L[i]["b"] if k == "end" else L[i]["words"][k][2]) + c["voice"]["at"] for i, k in c["hush"]]
+    mix(c, sys.argv[2], sys.argv[3])
