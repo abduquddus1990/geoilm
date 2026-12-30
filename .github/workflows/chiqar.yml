@@ -1,0 +1,44 @@
+name: Bitta videoni vaqtida chiqarish (Instagram + YouTube)
+# chiqar/<id>.json push qilinsa (claude/nashr): YouTube'ga darhol yopiq yuklanadi va vaqtida o'zi ochiladi,
+# Instagram'ga shu ish vaqtida joylaydi. To'xtatish: Actions'da shu ishni "Cancel", YouTube'da Studio orqali.
+on:
+  push:
+    branches: ["claude/nashr"]
+    paths: ["chiqar/*.json"]
+permissions: { contents: read }
+concurrency: { group: chiqar, cancel-in-progress: false }
+env:
+  ID: okean
+  PYTHONUNBUFFERED: "1"
+  TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+  TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+  IG_TOKEN: ${{ secrets.GEOILM_ACCESS_TOKEN }}
+  IG_USER_ID: ${{ secrets.GEOILM_IG_USER_ID }}
+jobs:
+  tayyorlash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python chiqar/chiqar.py sina "$ID"
+      - run: python chiqar/chiqar.py youtube "$ID"
+  kutish:
+    needs: tayyorlash
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 90
+  nashr:
+    needs: kutish
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 25
+      - run: python chiqar/chiqar.py chiqar "$ID"
