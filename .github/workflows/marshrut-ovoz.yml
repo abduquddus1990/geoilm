@@ -28,9 +28,10 @@ jobs:
       - name: Tekshiruv (bepul Whisper nimani eshitdi)
         continue-on-error: true
         run: |
-          pip install -q faster-whisper "av==14.4.0"
+          pip install -q faster-whisper numpy
           python - <<'PY'
-          import os
+          import os, wave, numpy as np
           from faster_whisper import WhisperModel
-          for s in WhisperModel("large-v3-turbo", compute_type="int8").transcribe(f"marshrut/audio/voice/{os.environ['EP']}.mp3", language="uz")[0]: print(f"WH {s.start:6.2f}-{s.end:6.2f} {s.text}")
+          w = wave.open(f"marshrut/audio/voice/{os.environ['EP']}.tez.wav"); x = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768; x = np.convolve(x, np.ones(3) / 3, 'same'); x = np.interp(np.arange(0, len(x) / 44100, 1 / 16000) * 44100, np.arange(len(x)), x).astype('f4')
+          for s in WhisperModel("large-v3-turbo", compute_type="int8").transcribe(x, language="uz")[0]: print(f"WH {s.start:6.2f}-{s.end:6.2f} {s.text}")
           PY
