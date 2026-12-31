@@ -35,13 +35,26 @@ def sea(d):
 def rain(d):
     t = T(d); x = noise(t); return (x - lp(x, 9)) * .8 * (.9 + .1 * np.sin(2 * np.pi * .3 * t)) * edge(t, .15, .5)
 
+def boom():   # mushak: gumburlash va chirsillash
+    t = T(2.4); f = 48 + 70 * np.exp(-t * 18); b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 4.2) + lp(noise(t), 25) * 3 * np.exp(-t * 7)
+    c = noise(t) * (R.random(len(t)) > .9965) * np.exp(-np.abs(t - .7) * 2.2) * (t > .25); return b * .8 + np.convolve(c, np.exp(-np.arange(300) / 60), "same") * .5
+def wind(d):
+    t = T(d); x = lp(lp(noise(t), 60), 60) * 14; return x * (.6 + .4 * np.sin(2 * np.pi * .23 * t + 1)) * edge(t, .5, .6)
+def gull():
+    t = T(.9); o = np.zeros_like(t)
+    for k, a in ((0, 1), (.27, .8), (.5, .55)):
+        u = t - k; g = (u > 0) & (u < .2); f = 1500 - 2600 * (u - .06) ** 2 * 20; ph = 2 * np.pi * np.cumsum(np.where(g, f, 0)) / SR; o += g * a * np.sin(np.pi * np.clip(u / .2, 0, 1)) * (np.sin(ph) + .5 * np.sin(2 * ph) + .25 * np.sin(3 * ph))
+    return o * .5
+def tick():
+    t = T(.08); return (np.sin(2 * np.pi * 2100 * t) + .4 * noise(t)) * np.exp(-t * 90)
+
 
 def mix(cfg, music, out):
     w = wave.open(music); n = w.getnframes(); x = np.frombuffer(w.readframes(n), "<i2").reshape(-1, 2) / 32768 * cfg["music_gain"]
     fx = np.zeros(n)
     W = np.array(cfg["warp"]) if "warp" in cfg else None; wp = (lambda q: float(np.interp(q, W[:, 0], W[:, 1]))) if W is not None else (lambda q: q)
     for name, at, *a in cfg["sfx"]:
-        if name in ("rain", "sea", "train", "diesel") and len(a) == 2: a[0] = wp(at + a[0]) - wp(at)
+        if name in ("rain", "sea", "train", "diesel", "wind") and len(a) == 2: a[0] = wp(at + a[0]) - wp(at)
         at = wp(at)
         s = globals()[name](*a[:-1]) * a[-1]; i = int(at * SR); m = min(len(s), n - i); fx[i:i + m] += s[:m]
     if "voice" in cfg:   # ovoz ustun: u gapirganda musiqa va tovushlar pasayadi

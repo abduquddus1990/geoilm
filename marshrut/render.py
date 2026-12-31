@@ -22,7 +22,10 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: (errors.append(str(e)), print("XATO", e, flush=True)))
     pg.on("console", lambda m: print("JS", m.text[:600], flush=True) if m.type == "error" else None)
     pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/player.html?ep={ep}")
-    pg.wait_for_function("window.ready===true", timeout=300000 if not errors else 1)
+    for _ in range(1200):
+        if errors or pg.evaluate("window.ready===true"): break
+        pg.wait_for_timeout(250)
+    if errors: sys.exit("sahifa ochilmadi")
     if kind == "stills":
         out = sys.argv[4] if len(sys.argv) > 4 else "st"
         os.makedirs(out, exist_ok=True)

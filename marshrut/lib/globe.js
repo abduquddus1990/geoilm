@@ -1,7 +1,9 @@
 // Globus dvigateli: realistik Yer -> yaqinda yorqin xarita, marshrut chiziqlari, poyezd/kema, kamera.
 import * as THREE from 'three';
 import {W,H,D2R,cl,ss,eio,lerp,win,$} from './util.js';
-export async function makeGlobe(){
+import {makePost} from './fx.js';
+/** night: tun tomoni, shahar chiroqlari, bulut, "Yangi yil chizig'i" va porlash */
+export async function makeGlobe({night=false}={}){
 const ll2v=(lat,lon,r=1)=>new THREE.Vector3(r*Math.cos(lat*D2R)*Math.cos(lon*D2R),r*Math.sin(lat*D2R),-r*Math.cos(lat*D2R)*Math.sin(lon*D2R));
 const v2ll=v=>{const n=v.clone().normalize();return [Math.asin(n.y)/D2R,Math.atan2(-n.z,n.x)/D2R];};
 
@@ -14,10 +16,11 @@ const [tG,tR,tI,bj,tM]=await Promise.all([load('assets/earth_8k'+''+'.jpg'),load
 for(const t of [tG,tR,tM]){t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=THREE.RepeatWrapping;}
 tR.wrapS=tR.wrapT=tM.wrapS=tM.wrapT=THREE.ClampToEdgeWrapping;
 tI.minFilter=tI.magFilter=THREE.NearestFilter;tI.generateMipmaps=false;
-const hl=new Array(12).fill(0),hc=new Array(12).fill(0).map(()=>new THREE.Color(1,1,1));
-const earthMat=new THREE.ShaderMaterial({uniforms:{tG:{value:tG},tR:{value:tR},tM:{value:tM},uMap:{value:0},tI:{value:tI},hl:{value:hl},hc:{value:hc},camP:{value:new THREE.Vector3()},Ld:{value:new THREE.Vector3(1,1,1)}},
+let post;const hl=new Array(12).fill(0),hc=new Array(12).fill(0).map(()=>new THREE.Color(1,1,1));
+const [tN,tC]=night?await Promise.all([load('assets/night.jpg'),load('assets/clouds.jpg')]):[null,null];for(const t of [tN,tC])if(t){t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;}
+const earthMat=new THREE.ShaderMaterial({defines:night?{TUN:1}:{},uniforms:{tN:{value:tN},tC:{value:tC},uS:{value:new THREE.Vector3(1,0,0)},uN:{value:0},uL:{value:210},uG:{value:0},uT:{value:0},tG:{value:tG},tR:{value:tR},tM:{value:tM},uMap:{value:0},tI:{value:tI},hl:{value:hl},hc:{value:hc},camP:{value:new THREE.Vector3()},Ld:{value:new THREE.Vector3(1,1,1)}},
 vertexShader:`varying vec3 vN;varying vec3 vW;void main(){vN=normalize(position);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-fragmentShader:`uniform sampler2D tG,tR,tI,tM;uniform float uMap;uniform float hl[12];uniform vec3 hc[12];uniform vec3 camP,Ld;varying vec3 vN;varying vec3 vW;
+fragmentShader:`uniform sampler2D tG,tR,tI,tM;uniform float uMap;uniform float hl[12];uniform vec3 hc[12];uniform vec3 camP,Ld;varying vec3 vN;varying vec3 vW;uniform sampler2D tN,tC;uniform vec3 uS;uniform float uN,uL,uG,uT;
 const float PI=3.14159265;
 float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -31,6 +34,14 @@ if(uMap>0.){vec3 cm=textureGrad(tM,clamp(ur,0.,1.),dx*sc,dy*sc).rgb;c=mix(c,cm,e
 vec2 ui=vec2((lo+10.)/100.,(la-10.)/50.);float inb=step(0.,ui.x)*step(ui.x,1.)*step(0.,ui.y)*step(ui.y,1.);
 int k=int(floor(texture(tI,clamp(ui,0.,1.)).r*255./20.+.5));if(inb>.5&&k>0){float a=hl[k];c=mix(c,hc[k],a*.5);c+=hc[k]*a*.08;}
 vec3 V=normalize(camP-vW);float lam=max(dot(n,Ld),0.);c*=mix(.62+.55*lam,.92+.16*lam,uMap*e);
+
+#ifdef TUN
+{vec2 uc=ug+vec2(uT*.0006,0.);float cl=textureGrad(tC,uc,dx,dy).r;c=mix(c,vec3(.93),cl*.55);float sd=dot(n,uS),dy_=smoothstep(-.10,.16,sd);vec3 L=textureGrad(tN,ug,dx,dy).rgb;float li=max(L.r,max(L.g,L.b));
+ vec3 nt=c*vec3(.10,.15,.30)*1.15+vec3(1.,.72,.38)*pow(max(li-.06,0.),1.25)*5.2*(1.-cl*.5);vec3 dn=mix(nt,c*1.05,dy_)+vec3(.9,.35,.10)*c*exp(-sd*sd*160.)*.7;c=mix(c,dn,uN);
+ // Yangi yil allaqachon kelgan hudud: Layn orollari (Kiribati) 210 dan boshlanadi, qolgan joylar o'z uzunligida
+ float bx_=smoothstep(-165.,-159.,lo)*smoothstep(-145.,-151.,lo)*smoothstep(-17.,-11.,la)*smoothstep(11.,5.,la);float g=max(smoothstep(uL-.6,uL+.6,lo),bx_*smoothstep(uL-.6,uL+.6,lo+360.));c+=uG*g*(vec3(.26,.15,.02)*(.12+c*1.9)+c*vec3(.35,.2,.02));
+ float dl=lo-uL;dl-=360.*floor(dl/360.+.5);float cw=max(cos(lat),.12);float ln=abs(dl)*cw;c+=uG*(vec3(1.,.78,.30)*exp(-ln*ln*5.5)*2.4+vec3(1.,.5,.12)*exp(-ln*.75)*.38);}
+#endif
 float vd=max(dot(n,V),0.);c=mix(c,vec3(.55,.72,.95),pow(1.-vd,5.)*.75);
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -116,5 +127,5 @@ function setCam(c){const T=ll2v(c.lat,c.lon),n=T.clone().normalize();const e=new
 function proj(lat,lon,r=1.0){const p=ll2v(lat,lon,r);const vis=p.clone().normalize().dot(cam.position.clone().sub(p))>0;const q=p.clone().project(cam);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H,vis:vis&&q.z<1};}
 function frame(c){setCam(c);earthMat.uniforms.camP.value.copy(cam.position);earthMat.uniforms.Ld.value.copy(cam.position).normalize().add(new THREE.Vector3(0,.35,0)).normalize();
  earthMat.uniforms.uMap.value=1-ss((c.alt-.15)/.25);bord.material.opacity=c.alt>1.6?.35:.55;}
-return {THREE,cam,hl,hc,ll2v,v2ll,mkPath,at,nearest,ribbon,mkTrain,mkShip,mkGate,place,camAt,frame,proj,draw:()=>ren.render(scene,cam)};
+return {THREE,cam,hl,hc,ll2v,v2ll,mkPath,at,nearest,ribbon,mkTrain,mkShip,mkGate,place,camAt,frame,proj,U:earthMat.uniforms,scene,draw:()=>ren.render(scene,cam),drawFx:(P,t,o)=>{post??=makePost(ren);post(scene,cam,P,t,o);}};
 }

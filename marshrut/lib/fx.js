@@ -7,6 +7,8 @@ export const TOD={
  day:{sun:N(-.55,.62,-.42),hor:C('#b3d9ed'),zen:C('#1a5cc7'),glow:C('#ffd999'),cloud:C('#ffffff'),haze:'#cfe4ee',env:.55,key:['#fff0d6',3.4],ex:1,bk:.25,bt:1.5,warm:.02,vig:.45},
  morning:{sun:N(-.66,.42,-.60),hor:C('#c4e2f2'),zen:C('#1767cf'),glow:C('#ffd9a0'),cloud:C('#fff3e2'),ca:.75,haze:'#dfe3da',env:.55,key:['#ffd49a',4.3],ex:.98,bk:.28,bt:1.4,warm:.045,vig:.4},
  dusk:{sun:N(-.62,.20,.52),hor:C('#ff7a3a'),zen:C('#3a3f8f'),glow:C('#ff8a3c'),cloud:C('#ff9d7a'),haze:'#d98a66',env:.62,key:['#ff9a55',4.2],fill:['#b9a6ff',1.15,[-.4,.55,-.8]],ex:1.08,bk:.5,bt:1.15,warm:.07,vig:.6},
+ chol:{sun:N(-.60,.30,.50),hor:C('#ffa25a'),zen:C('#3b5a9c'),glow:C('#ff9a4a'),cloud:C('#ffc49a'),ca:.6,haze:'#e2a272',env:.50,key:['#ffb070',5.2],fill:['#c9b6d8',.95,[-.2,.6,-.8]],ex:1.0,bk:.27,bt:1.25,warm:.06,vig:.6},
+ oydin:{sun:N(-.45,.42,-.60),night:true,hor:C('#22406b'),zen:C('#03081a'),glow:C('#5f7fb8'),cloud:C('#4a628f'),haze:'#1d3050',env:.10,key:['#a9c4ff',1.5],ex:1.25,bk:.45,bt:1.0,warm:0,vig:.8},
  night:{sun:N(-.55,.62,-.42),night:true,hor:C('#0b1730'),zen:C('#02040c'),glow:C('#ffb060'),cloud:C('#22304f'),haze:'#0c1526',env:.07,key:['#8fb0ff',.75],ex:1.5,bk:.55,bt:1.0,warm:0,vig:.75}};
 export const skyMat=P=>new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{S:{value:P.sun},A:{value:P.hor},Z:{value:P.zen},G:{value:P.glow},K:{value:P.cloud},ca:{value:P.night?.35:P.ca??.8},n1:{value:P.night?1:0}},
  vertexShader:`varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -14,7 +16,7 @@ export const skyMat=P=>new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:
  float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p*=2.1;a*=.5;}return s;}
  void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(A,Z,pow(y,n1>.5?.4:.55));
  if(v.y>.01){vec2 q=v.xz/(v.y+.12)*1.5;float k=smoothstep(.50,.78,fb(q+3.))*smoothstep(.01,.12,v.y);c=mix(c,K,k*ca);}
- if(n1>.5){c+=G*exp(-y*11.)*.05;vec2 g=floor(vec2(atan(v.z,v.x)*220.,v.y*220.));c+=step(.9965,h(g))*smoothstep(.12,.4,v.y)*.45;}
+ if(n1>.5){c+=G*exp(-y*11.)*.05;vec2 g=floor(vec2(atan(v.z,v.x)*220.,v.y*220.));vec2 gf=fract(vec2(atan(v.z,v.x)*220.,v.y*220.))-.5;float hs=h(g);c+=step(.985,hs)*smoothstep(.12,.4,v.y)*smoothstep(.34,.0,length(gf))*(.25+fract(hs*913.)*1.1);}
  else{float s=max(dot(v,S),0.);c+=G*(pow(s,900.)*14.+pow(s,60.)*.5+pow(s,8.)*.28);}
  gl_FragColor=vec4(c,1.);}`});
 /** Ekran effektlari: hamma sahna bitta konveyerdan o'tadi */
