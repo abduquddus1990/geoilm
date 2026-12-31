@@ -1,0 +1,2 @@
+import {apia} from '../scenes/apia.js';import {initStage} from '../lib/kit3d.js';import {$,fonts} from '../lib/util.js';
+export default async()=>{await fonts();initStage();$('stage').style.opacity=1;for(const i of ['hud','cta','globe'])$(i).style.display='none';const a=apia('bosh'),b=apia('olomon');return {dur:6,render:t=>t<2?a.render(t,t*3,0,t/2):b.render(t<4?t:16+t,t<4?11.8:12,t<4?0:1,t<4?0:1)};};
