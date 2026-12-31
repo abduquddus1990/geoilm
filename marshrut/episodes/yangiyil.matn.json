@@ -1,0 +1,18 @@
+{
+ "voice_id": "xYNr7ASOv9x4zO9QtMy8",
+ "voice_name": "Akmal",
+ "model": "eleven_v4",
+ "stability": 0.0,
+ "language": "uz",
+ "lines": [
+  "[excited] Yangi yil kecha keldi deb o‘ylaysizmi? YO‘Q! Oxirgi orolga u BUGUN, soat beshda yetib bordi!",
+  "[mysterious] Hammasi Tinch okeanidagi Kiritimati orolidan boshlangan. Toshkentda hali kunduzi soat UCH edi... u yerda esa yarim tun.",
+  "[cheerful] Keyin Yangi Zelandiya... Sidney... Tokio... Va nihoyat, TOSHKENT!",
+  "[curious] Tamommi? Yo‘q! London, Nyu-York hali kutayotgan edi.",
+  "[whispers] Oxirgi bekat... Beyker oroli. U yerda odam YO‘Q. Yangi yilni faqat qushlar kutib oladi.",
+  "[dramatic tone] Birinchi oroldan oxirgisigacha... yigirma OLTI soat! Bir sutkadan ham ko‘p.",
+  "[curious] Nega? Bir ming to‘qqiz yuz to‘qson beshinchi yili Kiribati sana chizig‘ini surib qo‘ydi. Butun mamlakat BITTA kunda yashasin deb.",
+  "[whispers] Yana bir davlat esa... kalendaridan butun bir kunni O‘CHIRIB tashlagan. [pause] Bu haqda ertaga.",
+  "[warm] Siz Yangi yilni qaysi shaharda kutib oldingiz? [excited] Izohda yozing!"
+ ]
+}

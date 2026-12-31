@@ -14,9 +14,14 @@ jobs:
     timeout-minutes: 10
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      EP: ${{ inputs.epizod || 'okean' }}
+      EP: ${{ inputs.epizod }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: |   # push bo'lsa: qaysi matn o'zgargan bo'lsa, o'shani o'qitadi
+          [ -n "$EP" ] || EP=$(git diff --name-only HEAD~1 HEAD -- 'marshrut/episodes/*.matn.json' | head -1 | xargs -r basename | sed 's/\.matn\.json$//')
+          [ -n "$EP" ] || exit 1
+          echo "EP=$EP" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
@@ -29,6 +34,8 @@ jobs:
         continue-on-error: true
         run: |
           pip install -q faster-whisper numpy
+          command -v ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          python marshrut/audio/tez.py "$EP" --saqla >/dev/null
           python - <<'PY'
           import os, wave, numpy as np
           from faster_whisper import WhisperModel
