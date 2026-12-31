@@ -8,7 +8,6 @@ on:
 permissions: { contents: read }
 concurrency: { group: chiqar, cancel-in-progress: false }
 env:
-  ID: okean
   PYTHONUNBUFFERED: "1"
   TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
   TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
@@ -22,22 +21,55 @@ jobs:
   tayyorlash:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs: { id: "${{ steps.id.outputs.id }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: id   # qaysi chiqar/<id>.json yangi bo'lsa, o'sha chiqadi
+        run: |
+          ID=$(git diff --name-only HEAD~1 HEAD -- 'chiqar/*.json' | head -1 | xargs -r basename | sed 's/\.json$//')
+          [[ "$ID" =~ ^[a-z0-9_-]+$ ]] || exit 1
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "ID=$ID" >> "$GITHUB_ENV"
       - run: pip install -q requests
       - run: python chiqar/chiqar.py sina "$ID"
       - run: python chiqar/chiqar.py youtube "$ID"
-  kutish:
+  kutish1:
     needs: tayyorlash
     runs-on: ubuntu-latest
     timeout-minutes: 358
+    env: { ID: "${{ needs.tayyorlash.outputs.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 90
+  kutish2:
+    needs: [tayyorlash, kutish1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env: { ID: "${{ needs.tayyorlash.outputs.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 90
+  kutish3:
+    needs: [tayyorlash, kutish2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env: { ID: "${{ needs.tayyorlash.outputs.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 90
+  kutish4:
+    needs: [tayyorlash, kutish3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env: { ID: "${{ needs.tayyorlash.outputs.id }}" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 90
   nashr:
-    needs: kutish
+    needs: [tayyorlash, kutish4]
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    env: { ID: "${{ needs.tayyorlash.outputs.id }}" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests && python chiqar/chiqar.py kut "$ID" 25
