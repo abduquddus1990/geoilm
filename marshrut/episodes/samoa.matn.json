@@ -1,0 +1,18 @@
+{
+ "voice_id": "xYNr7ASOv9x4zO9QtMy8",
+ "voice_name": "Akmal",
+ "model": "eleven_v4",
+ "stability": 0.0,
+ "language": "uz",
+ "lines": [
+  "[mysterious] Ikki ming o‘n birinchi yil, o‘ttizinchi dekabr. Bu kuni Samoada HECH KIM tug‘ilmagan. Hech kim ishga bormagan.",
+  "[curious] Nega? Chunki u yerda bunday kun... BO‘LMAGAN!",
+  "[dramatic tone] Payshanba oqshomi odamlar soat minorasi oldiga yig‘ildi. Yarim tun... va birdan SHANBA!",
+  "[curious] Juma qayoqqa ketdi? [pause] Uni savdo uchun o‘chirishdi.",
+  "[serious] Samoa asosan Avstraliya va Yangi Zelandiya bilan savdo qiladi. Lekin Samoada juma bo‘lsa, u yerda allaqachon shanba, dam olish kuni.",
+  "[excited] Shunda mamlakat sana chizig‘ining narigi tomoniga SAKRADI!",
+  "[surprised] Eng qizig‘i, bu birinchi marta emas! Bir ming sakkiz yuz to‘qson ikkinchi yili Amerika bilan savdo uchun aksincha qilishgan: to‘rtinchi iyul IKKI marta kelgan.",
+  "[whispers] Bir kunni ikki marta yashashdi... keyin bir kunni qaytarib berishdi.",
+  "[warm] Siz qaysi kunni kalendardan o‘chirardingiz? [excited] Izohda yozing!"
+ ]
+}

@@ -1,0 +1,4 @@
+// Sinov: yangi sahnalar. t: 0-9 macro, 10+ angliya, 20+ qish, 30+ cho'l to'siq, 40+ tun
+import izlar from '../scenes/izlar.js';import arava from '../scenes/arava.js';import chol from '../scenes/chol.js';import {initStage} from '../lib/kit3d.js';import {$,fonts} from '../lib/util.js';
+export default async()=>{await fonts();initStage();$('stage').style.opacity=1;for(const i of ['hud','cta','globe'])$(i).style.display='none';const M=izlar(),A=arava(),Q=arava({qish:true}),C=chol({stop:true}),N=chol({tod:'oydin'});
+return {dur:50,render:t=>{if(t<2.5)M.yetmas(t,t>1.8?1:0,0);else if(t<4)M.olchov(t-2.5,1);else if(t<6)M.almash(t-4,(t-4)/2);else if(t<10)M.ikki(t-6);else if(t<13)A.poyezd(t-10);else if(t<17)A.arava(t-13,(t-15)/1);else if(t<20)A.yonma(t-17);else if(t<30)Q.poyezd(t-20);else if(t<40)C.render(t-30);else N.render(t-40);}};};

@@ -1,0 +1,34 @@
+// Apia (Samoa), soat minorasi maydoni. tur: 'olomon' - Payshanba oqshomi, mushaklar; 'bosh' - "bo'lmagan kun", odamsiz, tuman
+import * as THREE from 'three';
+import {ss,lerp} from '../lib/util.js';
+import {V,makeWorld,rnd,seed,std,sh,canvas} from '../lib/kit3d.js';
+import {lamps} from '../lib/fx.js';
+import {makeFireworks} from '../lib/mushak.js';
+export function palms(w,L){const lg=new THREE.PlaneGeometry(1,1,2,10);lg.translate(0,.5,0);const p=lg.attributes.position;for(let i=0;i<p.count;i++){const v=p.getY(i),x=p.getX(i);p.setXYZ(i,x*.22*Math.sin(Math.PI*Math.min(1,v*.9+.08)),.34*Math.sin(v*2.2)-.62*v*v-Math.abs(x)*.12,v);}lg.computeVertexNormals();
+ const A=[];for(const [x,y,z,h] of L){const le=(rnd()-.5)*7,q=u=>V(x+le*u*u,y+h*u,z+le*.3*u*u);for(let k=0;k<7;k++)w.beam(w.scene,q(k/7),q((k+1.1)/7),.95-k*.06,'#6a5238');for(let k=0;k<11;k++)A.push([x+le,y+h,z+le*.3,k/11*6.283+rnd()*.4,7+rnd()*3,(rnd()-.5)*.35]);}
+ const im=sh(new THREE.InstancedMesh(lg,new THREE.MeshStandardMaterial({color:'#3f6a33',side:THREE.DoubleSide,roughness:.7}),A.length)),m=new THREE.Matrix4();A.forEach(([x,y,z,a,s,t],i)=>im.setMatrixAt(i,m.compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(t,a,0,'YXZ')),V(s,s,s))));im.frustumCulled=false;w.scene.add(im);}
+export function apia(tur){const B=tur==='olomon';seed(B?12:12);const w=makeWorld({tod:B?'night':'oydin',shadow:70,fog:B?.0016:.0085,haze:B?undefined:'#31476b',env:B?.16:.22}),{scene}=w,g=w.group();
+ w.ground(g,{w:900,d:500,z:80,col:B?'#a59a86':'#8f99a8',rep:[7,4],spots:['70,60,50','220,210,190']});
+ // soat minorasi
+ const wh='#ece6d8',tr='#2f6f9f';w.bx(g,0,.5,0,15,1,15,'#cfc7b6');w.bx(g,0,1.4,0,11.5,.9,11.5,'#d9d2c2');w.bx(g,0,10,0,7,17,7,wh);for(const x of [-3.5,3.5])for(const z of [-3.5,3.5])w.bx(g,x,10,z,1.1,17,1.1,'#fbf7ee');w.bx(g,0,18.7,0,9.2,.8,9.2,tr);w.bx(g,0,23.4,0,7.8,8.8,7.8,wh);w.bx(g,0,28,0,9.6,.8,9.6,tr);
+ for(const y of [5.5,10,14.5])w.bx(g,0,y,-3.55,1.7,2.6,.15,'#24384c');w.bx(g,0,3,-3.6,2.4,4.2,.2,'#5a3a28');
+ {const r=sh(new THREE.Mesh(new THREE.ConeGeometry(6.6,6.4,4),std('#b5432f',.7)));r.rotation.y=Math.PI/4;r.position.set(0,31.6,0);g.add(r);w.beam(g,V(0,34,0),V(0,38.4,0),.22,'#d8c48a');}
+ const face=canvas(512,512,(x,W)=>{x.fillStyle='#fffaf0';x.beginPath();x.arc(256,256,250,0,7);x.fill();x.lineWidth=20;x.strokeStyle='#1d2b3a';x.beginPath();x.arc(256,256,240,0,7);x.stroke();for(let i=0;i<60;i++){const a=i*Math.PI/30,b=i%5==0;x.lineWidth=b?14:4;x.beginPath();x.moveTo(256+Math.sin(a)*(b?176:204),256-Math.cos(a)*(b?176:204));x.lineTo(256+Math.sin(a)*218,256-Math.cos(a)*218);x.stroke();}});
+ const hands=[];for(const ry of [Math.PI,Math.PI/2,-Math.PI/2]){const q=new THREE.Group();q.rotation.y=ry;scene.add(q);const m=new THREE.Mesh(new THREE.CircleGeometry(3.3,48),new THREE.MeshBasicMaterial({map:face,color:new THREE.Color(1,1,1).multiplyScalar(B?1.05:.85)}));m.position.set(0,23.5,3.96);q.add(m);
+  const mk=(l,t)=>{const p=new THREE.Group();p.position.set(0,23.5,4.06);const b=new THREE.Mesh(new THREE.BoxGeometry(t,l,.08),new THREE.MeshBasicMaterial({color:'#101a26'}));b.position.y=l/2-.3;p.add(b);q.add(p);return p;};hands.push([mk(1.9,.36),mk(2.75,.24)]);}
+ // fale uylari va palmalar
+ for(const [x,z,s] of [[-34,30,1.2],[33,34,1.3],[-62,58,1.4],[66,66,1.5],[0,74,1.6]]){for(let i=0;i<12;i++){const a=i/12*6.283;w.bx(g,x+Math.cos(a)*9*s,2.6*s,z+Math.sin(a)*6*s,.5,5.2*s,.5,'#7a5a3c');}w.bx(g,x,.5,z,19*s,1,13*s,'#b9ae98');const r=sh(new THREE.Mesh(new THREE.SphereGeometry(1,28,14,0,6.3,0,1.57),std('#8a6a42',.95)));r.scale.set(11*s,6*s,7.6*s);r.position.set(x,5*s,z);g.add(r);if(B){const l=new THREE.PointLight('#ffb765',130,40,1.6);l.position.set(x,3.5,z);scene.add(l);}}
+ palms(w,[[-19,0,16,19],[20,0,14,21],[-27,0,-6,17],[29,0,-9,18],[-46,0,22,22],[48,0,20,23],[-14,0,46,24],[17,0,52,22],[-78,0,40,24],[82,0,38,22],[-60,0,-14,19],[62,0,-18,20]]);
+ let fw,lit,set;const P=[];
+ if(B){const A=lamps(scene);for(const s of [-1,1])for(let i=0;i<=22;i++){const u=i/22,x=lerp(4.2,30,u)*s,y=lerp(28,15,u)-9*u*(1-u),z=lerp(-4,-12,u);A.add(x,y,z,['#ffd27a','#ff7a5a','#7ad0ff','#9dff9a'][i%4],.42,.42,.42,5);}for(let i=0;i<9;i++)for(const s of [-1,1])A.add(s*3.9,20+i,-3.95,'#ffd27a',.22,.22,.22,4);A.done();
+  for(const [x,z] of [[-12,-16],[12,-16]]){const l=new THREE.SpotLight('#ffe2b0',95,0,.42,.7,1.2);l.position.set(x,2,z);l.target.position.set(0,22,0);scene.add(l,l.target);}const l=new THREE.PointLight('#ffc27a',190,80,1.5);l.position.set(0,9,-20);scene.add(l);
+  const N=210,col=['#d9483a','#2f7fb5','#e8c14a','#4f9a62','#f0ece2','#b0568a','#e07a3a'];for(let i=0;i<N;i++){let x,z;do{x=(rnd()-.5)*62;z=-9-rnd()*44;}while(Math.abs(x)<1.5&&z<-44);P.push([x,z,rnd()*6,.86+rnd()*.24,col[i%7],rnd()<.35]);}
+  const body=sh(new THREE.InstancedMesh(new THREE.CapsuleGeometry(.52,1.5,4,10),std('#fff',.85),N)),head=sh(new THREE.InstancedMesh(new THREE.SphereGeometry(.42,12,10),std('#6e4a34',.7),N)),hair=sh(new THREE.InstancedMesh(new THREE.SphereGeometry(.46,12,8,0,6.3,0,1.7),std('#17120f',.9),N)),arm=sh(new THREE.InstancedMesh(new THREE.CapsuleGeometry(.14,1.3,3,6),std('#6e4a34',.7),N*2));for(const q of [body,head,hair,arm]){q.frustumCulled=false;scene.add(q);}P.forEach((p,i)=>body.setColorAt(i,new THREE.Color(p[4])));
+  set=(t,joy)=>{const m=new THREE.Matrix4(),Q=new THREE.Quaternion();P.forEach(([x,z,f,s,,up],i)=>{const j=Math.max(0,Math.sin(t*8+f))*.55*joy*s;body.setMatrixAt(i,m.compose(V(x,1.3*s+j,z),Q.identity(),V(s,s,s*.8)));head.setMatrixAt(i,m.compose(V(x,2.95*s+j,z),Q,V(s,s,s)));hair.setMatrixAt(i,m.compose(V(x,3*s+j,z-.04),Q.setFromAxisAngle(V(1,0,0),-.35),V(s,s,s)));for(const e of [0,1]){const o=e?1:-1,h=Math.max(up?.5:0,joy);Q.setFromAxisAngle(V(0,0,1),-o*lerp(2.9,.35+Math.sin(t*7+f+e)*.18,h));arm.setMatrixAt(i*2+e,m.compose(V(x+o*(.62+.1*h)*s,lerp(1.5,2.75,h)*s+j,z),Q,V(s,s,s)));}Q.identity();});for(const q of [body,head,hair,arm])q.instanceMatrix.needsUpdate=true;};
+  fw=makeFireworks(scene,{N:230,TR:9});const c=['#ffcf5a','#ff5a4a','#5ad0ff','#c98bff','#6dff9d','#ffe9b0'];[[0,-22,64,26],[.12,20,70,28],[.45,0,84,34],[.8,-34,74,24],[1.0,32,58,22],[1.4,-8,72,28],[1.7,24,86,26]].forEach(([d,x,y,R],i)=>fw.add(V(x,y,48),V(0,1,0),20+d,R,c[i%6],y-6));fw.done();lit=new THREE.PointLight('#fff',0,0,1.1);lit.position.set(0,60,-10);scene.add(lit);}
+ else{const l=new THREE.PointLight('#a9c4ff',120,60,1.4);l.position.set(0,24,-14);scene.add(l);}
+ w.flush();
+ // t: sahna vaqti; h: soat (soatlarda, 12 = yarim tun); joy: olomon quvonchi
+ return {w,render(t,h,joy=0,cam=0){for(const [a,b] of hands){a.rotation.z=-h/12*6.2832;b.rotation.z=-(h%1)*6.2832;}
+  if(B){set(t,joy);fw.set(t);const {g:e,c}=fw.glow(t);lit.color.copy(e>0?c.multiplyScalar(1/e):c);lit.intensity=Math.min(e,2)*260;const k=ss(cam);w.shoot(t,[lerp(-15,2,k),lerp(5.2,8.5,k),lerp(-66,-86,k),0,lerp(17,27,k),0]);}
+  else w.shoot(t,[lerp(20,6,cam),lerp(4,7,cam),lerp(-74,-50,cam),0,lerp(20,21.5,cam),0]);}};}

@@ -1,0 +1,8 @@
+// Albert Kan: 521 zavodni loyihalagan unutilgan amerikalik (o'zbekcha).
+import {film} from '../lib/kan_film.js';
+export default ()=>film({voice:'audio/voice/kan.tez.json',dur:43,
+ TEXT:["Bir amerikalik|Sovet Ittifoqi uchun|521 ta zavod#5|loyihalagan.|Ismini|eshitganmisiz?","Albert Kan.|Uni Fordning me‘mori|deyishardi.","1929-yil, may.#8|Moskva undan|bor-yo‘g‘i bitta|traktor zavodi|so‘raydi.","Besh oy o‘tib,|Amerika birjasi|qulaydi.|Kan esa Moskvada|butun boshli|byuro ochadi.","Uch yilda|4 000 dan ortiq#3|mutaxassis o‘rgatildi.|Zavodlar Kiyevdan|Yakutskkacha yetdi!","Keyin esa…|jimlik.|Uning nomi|deyarli tilga|olinmay qoldi.","Nega?|Bir versiya bor:|kapitalist yordamini|tan olish|noqulay edi.","Siz bu ismni|oldin eshitganmidingiz?|Izohda yozing!"],
+ KEY:/(521 ta zavod|Albert Kan|Fordning|1929-yil|bitta|qulaydi|byuro|4 000 dan ortiq|Kiyevdan|Yakutskkacha|jimlik|nomi|versiya|noqulay|bu ismni)/g,
+ c:{zavod:[0,8],ism:[0,11],albert:[1,0],ford:[1,3],yil:[2,0],bitta:[2,11],traktor:[2,12],besh:[3,0],qul:[3,5],kan3:[3,6],byuro:[3,11],uch:[4,0],zav:[4,7],keyin:[5,0],uning:[5,3],nomi:[5,4],nega:[6,0],ver:[6,1],kap:[6,4],siz:[7,0],cta:[7,4]},
+ s:{zavod:'TA ZAVOD',nom:'ALBERT KAN',laqab:'«Fordning me‘mori»',may:'8-MAY',bittaz:'TRAKTOR ZAVODI',mut:'MUTAXASSIS',zavod521:'521 ta zavod loyihasi',detroyt:'Detroyt',moskva:'Moskva',birja:'BIRJA QULADI · 1929',byuro:'MOSKVA · 1930',versiya:'VERSIYA',zavod1:'ZAVOD № 1',cta:'BU ISMNI<br>ESHITGANMIDINGIZ?',cta2:'Izohda yozing 👇',
+  shahar:[[50.45,30.5,'Kiyev'],[55.75,37.6,''],[56.3,44,''],[48.7,44.5,'Stalingrad'],[55.16,61.4,'Chelyabinsk'],[57.9,60,''],[53.76,87.1,''],[56,92.9,''],[62.03,129.7,'Yakutsk']]}});

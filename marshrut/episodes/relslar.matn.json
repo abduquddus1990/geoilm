@@ -1,0 +1,18 @@
+{
+ "voice_id": "xYNr7ASOv9x4zO9QtMy8",
+ "voice_name": "Akmal",
+ "model": "eleven_v4",
+ "stability": 0.0,
+ "language": "uz",
+ "lines": [
+  "[mysterious] Bu poyezd shu yerdan nariga... YURA OLMAYDI. Sababi bor-yo‘g‘i sakkiz yarim santimetr!",
+  "[curious] Nega dunyo bitta rels o‘lchamiga kelisha olmagan?",
+  "[serious] Angliya. Jorj Stefenson relslar orasini oddiy ot aravaning g‘ildiraklaridan olgan: ming to‘rt yuz o‘ttiz besh millimetr.",
+  "[excited] Bugun dunyo temir yo‘llarining yarmidan ko‘pi... o‘sha ARAVA o‘lchamida!",
+  "[dramatic tone] Peterburg-Moskva yo‘liga esa amerikalik muhandis Uistler boshqacha taklif berdi: roppa-rosa BESH fut.",
+  "[whispers] Mish-mish bor: buni begona poyezdlar kirolmasin deb qilishgan emish... [pause] Tarixchilar buni afsona deyishadi.",
+  "[serious] Natijada chegarada poyezd to‘xtaydi. Yuk boshqa vagonga olinadi yoki g‘ildiraklar almashtiriladi.",
+  "[surprised] O‘zbekiston relslari ham o‘sha besh futdan qolgan!",
+  "[warm] Siz qaysi birini tanlardingiz: kengmi yoki tor? [excited] Izohda yozing!"
+ ]
+}

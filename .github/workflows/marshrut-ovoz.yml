@@ -1,0 +1,44 @@
+name: Marshrut video ovozi (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs: { epizod: { description: "episodes/ dagi nom", default: okean, required: true } }
+  push:
+    branches: ["claude/marshrut*"]
+    paths: ["marshrut/episodes/*.matn.json"]
+permissions:
+  contents: write
+concurrency: { group: marshrut-ovoz }
+jobs:
+  ovoz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      EP: ${{ inputs.epizod }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: |   # push bo'lsa: qaysi matn o'zgargan bo'lsa, o'shani o'qitadi
+          [ -n "$EP" ] || EP=$(git diff --name-only HEAD~1 HEAD -- 'marshrut/episodes/*.matn.json' | head -1 | xargs -r basename | sed 's/\.matn\.json$//')
+          [ -n "$EP" ] || exit 1
+          echo "EP=$EP" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          [[ "$EP" =~ ^[a-z0-9_-]+$ ]] || exit 1
+          pip install -q requests && python marshrut/audio/voice.py "$EP"
+      - run: |
+          git config user.name geoilm-bot && git config user.email bot@users.noreply.github.com
+          git add marshrut/audio/voice && (git diff --cached --quiet || (git commit -qm "Marshrut ovozi: $EP [skip ci]" && git pull -q --rebase && git push -q))
+      - name: Tekshiruv (bepul Whisper nimani eshitdi)
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper numpy
+          command -v ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          python marshrut/audio/tez.py "$EP" --saqla >/dev/null
+          python - <<'PY'
+          import os, wave, numpy as np
+          from faster_whisper import WhisperModel
+          w = wave.open(f"marshrut/audio/voice/{os.environ['EP']}.tez.wav"); x = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768; x = np.convolve(x, np.ones(3) / 3, 'same'); x = np.interp(np.arange(0, len(x) / 44100, 1 / 16000) * 44100, np.arange(len(x)), x).astype('f4')
+          for s in WhisperModel("large-v3-turbo", compute_type="int8").transcribe(x, language="uz")[0]: print(f"WH {s.start:6.2f}-{s.end:6.2f} {s.text}")
+          PY
