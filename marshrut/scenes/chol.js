@@ -8,7 +8,18 @@ const fb=(x,y,n=5)=>{let s=0,a=.5;for(let i=0;i<n;i++){s+=a*vn(x,y);[x,y]=[x*1.6
 /** Barxan: shamol tomoni yotiq, orqasi tik */
 const dune=(x,z)=>{const u=x*.0135+fb(x*.006,z*.006,3)*2.6+z*.0045,p=u-Math.floor(u),c=p<.64?ss(p/.64)*.55+Math.pow(p/.64,1.5)*.45:1-ss((p-.64)/.36);return c*(.45+.9*vn(x*.004+9,z*.007))*13;};
 export const hgt=(x,z)=>{const d=Math.abs(z-3),k=ss((d-13)/46);return k*(dune(x,z)+fb(x*.03,z*.03,4)*2.4)-.35+k*ss((d-260)/900)*10;};
-export default function(){seed(33);const w=makeWorld({tod:'chol',shadow:120,fog:.00062}),{scene,cam}=w;
+/** tod: 'chol' | 'oydin'; stop: poyezd to'siq oldida to'xtaydi */
+const STX=36;
+/** Lokomotivga mayda qismlar: oyna ramkasi, tutqichlar, panjaralar, tirkagich, qor-qum tozalagich */
+export function lokoDetal(w,g,z){const {beam,bx}=w;for(const s of [-1,1]){const Z=z+s*2.32;for(let x=-8.5;x<6;x+=1.55)bx(g,x,3.02,Z,.08,.62,.06,'#0f1b17');beam(g,V(-9,5.0,Z+s*.12),V(8.4,5.0,Z+s*.12),.09,'#cfd6d6');for(let x=-9;x<=8.4;x+=2.9)bx(g,x,4.92,Z+s*.05,.08,.1,.22,'#cfd6d6');
+  bx(g,5.3,5,Z,1.25,3.3,.07,'#17724a');for(const q of [4.68,5.92])beam(g,V(q,3.2,Z+s*.14),V(q,6.3,Z+s*.14),.09,'#e6ebeb');for(let i=0;i<4;i++)bx(g,5.3,2.2-i*.42,z+s*(2.2+.05*i),1.3,.08,.42,'#4a5058');
+  for(let i=0;i<7;i++)bx(g,-9.2+i*.34,6.4,Z,.09,1.5,.08,'#0c2c20');for(const a of [-6.4,6.4])for(const o of [-1.7,0,1.7]){bx(g,a+o,1.55,z+s*2.55,.62,.62,.2,'#8a9095');bx(g,a+o+.72,2.15,z+s*2.5,.16,.7,.16,'#b7743a');}}
+ bx(g,9.5,6.65,z,.12,2.2,.12,'#1f8f5a');bx(g,10.75,2.15,z,.9,.42,.42,'#23272c');for(const s of [-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.5,16),std('#2b3036',.4,.5));c.rotation.z=Math.PI/2;c.position.set(10.75,2.3,z+s*1.35);g.add(sh(c));}beam(g,V(10.5,.95,z-2),V(10.5,.95,z+2),.5,'#f2c230',.9);for(let i=-3;i<=3;i+=2)bx(g,10.78,.95,z+i*.55,.06,.86,.5,'#1c1f22');
+ bx(g,-5.5,9.1,z,1.9,.16,1.9,'#20252a');bx(g,-2.6,9.1,z,1.9,.16,1.9,'#20252a');bx(g,.3,9.1,z,1.9,.16,1.9,'#20252a');for(const s of [-.5,.5])beam(g,V(6.6,8.55,z+s),V(7.9,8.6,z+s),.16,'#d8b25a');}
+/** Yo'l oxiridagi to'siq va qizil svetofor */
+function tosiq(w,x){const {beam,bx,scene}=w;const g=w.group();for(const z of [-3.2,9.2])bx(g,x,2.4,z,.7,4.8,.7,'#e9e5dc');for(let i=0;i<8;i++)beam(g,V(x,4.1,-3.2+i*1.55),V(x,4.1,-3.2+(i+1)*1.55),.75,i%2?'#f4f1ea':'#d6281f');
+ beam(g,V(x+1,0,12.4),V(x+1,13.5,12.4),.34,'#3a3f45');bx(g,x+.9,13,12.4,.9,3.1,1.7,'#14171a');const L=lamps(scene);L.add(x+1.4,13.6,12.4,'#ff2a1c',.25,.9,.9,16);L.add(x+.5,13.6,11.5,'#ff2a1c',.7,.9,.2,16);L.done();const l=new THREE.PointLight('#ff3a24',60,26,1.6);l.position.set(x+2.6,13.2,10.4);scene.add(l);}
+export default function({tod='chol',stop=false}={}){seed(33);const NT=tod=='oydin',w=makeWorld({tod,shadow:120,fog:NT?.0021:.00062,...(NT?{env:.2,haze:'#26395c'}:{})}),{scene,cam}=w;
  // yer
  const sand=o=>{const m=new THREE.MeshStandardMaterial({color:'#d59a5e',roughness:.96});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 wP,wN;').replace('#include <begin_vertex>','#include <begin_vertex>\nwP=(modelMatrix*vec4(position,1.)).xyz;wN=normal;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
@@ -34,25 +45,28 @@ export default function(){seed(33);const w=makeWorld({tod:'chol',shadow:120,fog:
  {const N=520,R=new THREE.IcosahedronGeometry(1,1),p=R.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.72+.5*vn(x*2.1+5,y*2.1+z*3);p.setXYZ(i,x*k,y*k*.7,z*k);}R.computeVertexNormals();const im=sh(new THREE.InstancedMesh(R,new THREE.MeshStandardMaterial({color:'#fff',roughness:.95,flatShading:true}),N)),m=new THREE.Matrix4();
   for(let i=0;i<N;i++){let x,z;do{x=-130+rnd()*420;z=-62+rnd()*190;}while(Math.abs(z-3)<9);const s=.16+Math.pow(rnd(),5)*2.4;im.setMatrixAt(i,m.compose(V(x,hgt(x,z)+s*.12,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd()*.6,rnd()*6,rnd()*.6)),V(s*(1+rnd()*.6),s,s)));im.setColorAt(i,new THREE.Color().setHSL(.06+rnd()*.03,.28,.20+rnd()*.16));}im.frustumCulled=false;scene.add(im);}
  // saksovul: egri shoxlar va mayda novdalar
- {const S=[],T=[];const br=(a,d,l,r,k)=>{const b=a.clone().addScaledVector(d,l);S.push([a,b,r]);if(k<=0){for(let i=0;i<7;i++){const e=d.clone().add(V((rnd()-.5)*1.5,(rnd()-.62)*1.3,(rnd()-.5)*1.5)).normalize();T.push([b.clone().addScaledVector(d,-l*rnd()*.8),e,.8+rnd()*1.0]);}return;}for(let i=0;i<(k>2?4:3);i++)br(b,d.clone().multiplyScalar(.75).add(V((rnd()-.5)*1.5,.12+rnd()*.5,(rnd()-.5)*1.5)).normalize(),l*(.6+rnd()*.3),r*.6,k-1);};
-  for(let i=0;i<120;i++){let x,z;do{x=-120+rnd()*380;z=-58+rnd()*150;}while(Math.abs(z-3)<13);const s=1.1+rnd()*1.5;br(V(x,hgt(x,z)-.2,z),V((rnd()-.5)*.6,1,(rnd()-.5)*.6).normalize(),.62*s,.15*s,3);}
+ {const S=[],T=[];const tw=(p,d,n,q)=>{for(let i=0;i<n;i++)T.push([p(rnd()),V(d.x*.5+(rnd()-.5)*1.5,.55-rnd()*1.15,d.z*.5+(rnd()-.5)*1.5).normalize(),q*(.35+rnd()*.5)]);};
+  const br=(a,d,l,r,k,q)=>{let p=a.clone(),e=d.clone();for(let i=0;i<2;i++){const b=p.clone().addScaledVector(e,l/2);S.push([p,b,r*(1-i*.18)]);const P=p.clone();if(k<2)tw(u=>P.clone().lerp(b,u),e,k?4:9,q);p=b;e.add(V((rnd()-.5)*.7,(rnd()-.4)*.4,(rnd()-.5)*.7)).normalize();}if(k<=0)return;for(let i=0;i<3;i++)br(p,e.clone().multiplyScalar(.8).add(V((rnd()-.5)*1.7,.05+rnd()*.45,(rnd()-.5)*1.7)).normalize(),l*(.55+rnd()*.3),r*.6,k-1,q);};
+  for(let i=0;i<92;i++){let x,z;do{x=-120+rnd()*380;z=-58+rnd()*150;}while(Math.abs(z-3)<13);const s=1+rnd()*1.3,n=2+Math.floor(rnd()*2.5);for(let j=0;j<n;j++){const a=j/n*6.28+rnd();br(V(x,hgt(x,z)-.2,z),V(Math.cos(a)*.75,.8,Math.sin(a)*.75).normalize(),.95*s,.15*s,2,s);}}
   const mk=(G,L,mat,f)=>{const im=sh(new THREE.InstancedMesh(G,mat,L.length)),m=new THREE.Matrix4();L.forEach((q,i)=>im.setMatrixAt(i,f(q,m)));im.frustumCulled=false;scene.add(im);};
   mk(new THREE.CylinderGeometry(.7,1,1,5),S,std('#5a4636',.95),([a,b,r],m)=>m.compose(a.clone().add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize()),V(r,a.distanceTo(b),r)));
-  mk(new THREE.ConeGeometry(.075,1,4),T,std('#76763f',.95),([a,d,l],m)=>m.compose(a.clone().addScaledVector(d,l/2),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d),V(1,l,1)));}
+  mk(new THREE.ConeGeometry(.05,1,3),T,std('#7d8050',.95),([a,d,l],m)=>m.compose(a.clone().addScaledVector(d,l/2),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d),V(1,l,1)));}
  // poyezd
- w.loco(tr,0,0,3);w.wagon(tr,-18.2,0,3);const L=[];for(let i=1;i<20;i++){w.wagon(tr,-18.2-i*14.2,0,3);if(i%7)L.push([-18.2-i*14.2,2.3+CH/2,3]);}w.boxes(tr,L);const our=w.ours();tr.add(our);our.position.set(-18.2,2.3+CH/2,3);
+ w.loco(tr,0,0,3);lokoDetal(w,tr,3);if(stop)tosiq(w,STX+13);w.wagon(tr,-18.2,0,3);const L=[];for(let i=1;i<20;i++){w.wagon(tr,-18.2-i*14.2,0,3);if(i%7)L.push([-18.2-i*14.2,2.3+CH/2,3]);}w.boxes(tr,L);const our=w.ours();tr.add(our);our.position.set(-18.2,2.3+CH/2,3);
  {const l=lamps(tr);for(const s of [-1,1])l.add(10.5,4.35,3+s*1.45,'#ffe9b8',.5,.6,.6,14);l.done();const s=new THREE.SpotLight('#ffe0a8',700,0,.35,.8,1.15);s.position.set(11,5,3);s.target.position.set(60,0,3);tr.add(s,s.target);}
  w.flush();
  // chang: poyezd ortida ko'tariladi, quyosh nurida yonadi
  const dT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),d=x.createImageData(128,128);for(let j=0;j<128;j++)for(let i=0;i<128;i++){const r=Math.hypot(i-64,j-64)/64,a=cl(1-r)**1.4*cl(fb(i*.05,j*.05,5)*2.1-.45),k=(j*128+i)*4;d.data[k]=d.data[k+1]=d.data[k+2]=255;d.data[k+3]=a*255;}x.putImageData(d,0,0);return new THREE.CanvasTexture(c);})();
  const DU=[];for(let i=0;i<320;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dT,color:i%3?'#e8a566':'#f6c48a',transparent:true,depthWrite:false,rotation:rnd()*6}));scene.add(s);DU.push([s,rnd(),rnd(),rnd(),rnd()<.5?-1:1]);}
- const SP=30,X0=-70,xT=t=>X0+SP*t;
- const setDust=t=>DU.forEach(([s,a,b,c,sg],i)=>{const life=2.6,ph=(t/life+a),k=ph-Math.floor(ph),tb=t-k*life,x=xT(tb)-b*190+9;s.position.set(x-k*7,1+k*(3+c*5),3+(i%3?-1:1)*(3+k*(5+c*11)));const q=2.4+k*(7+c*9);s.scale.set(q*1.7,q,1);s.material.opacity=.72*ss(k*6)*Math.pow(1-k,1.3)*(.5+.5*ss(b*4));});
+ const SP=30,X0=-70,xT=t=>stop?STX-46*Math.pow(1-cl(t/3.1),1.9):X0+SP*t;
+ const setDust=t=>DU.forEach(([s,a,b,c,sg],i)=>{const life=2.6,ph=(t/life+a),k=ph-Math.floor(ph),tb=t-k*life,x=xT(tb)-b*190+9;s.position.set(x-k*7,1+k*(3+c*5),3+(i%3?-1:1)*(3+k*(5+c*11)));const q=2.4+k*(7+c*9);s.scale.set(q*1.7,q,1);s.material.opacity=(stop?.5*(1-.9*ss(t/3)):.72)*(NT?.25:1)*ss(k*6)*Math.pow(1-k,1.3)*(.5+.5*ss(b*4));});
  // havodagi mayda qum
- const N=900,PP=new Float32Array(N*3),pr=Array.from({length:N},()=>[rnd(),rnd(),rnd(),rnd()]),pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(PP,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:'#ffcf94',size:.11,transparent:true,opacity:.55,depthWrite:false}));pts.frustumCulled=false;scene.add(pts);
+ const N=900,PP=new Float32Array(N*3),pr=Array.from({length:N},()=>[rnd(),rnd(),rnd(),rnd()]),pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(PP,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:'#ffcf94',size:.11,transparent:true,opacity:NT?.12:.55,depthWrite:false}));pts.frustumCulled=false;scene.add(pts);
  return {w,tag:()=>[tr.position.x-18.2,9.4,3],render(t){const x=xT(t);tr.position.x=x;setDust(t);
   // kamera: 0-3.4 baland, poyezd qum orasidan keladi; keyin past, yonma-yon uchish
-  let K,f={};if(t<3.7){const k=ss(t/3.7);K=[lerp(80,72,k),lerp(20,8,k),lerp(-58,-37,k),lerp(-34,30,k),lerp(4,5.5,k),lerp(14,3,k)];}
+  let K,f={};if(stop){const k=ss(t/3.9);K=[lerp(STX+40,STX+31,k),lerp(13,5.2,k),lerp(-44,-20,k),lerp(STX-16,STX+7,k),lerp(4,5.6,k),lerp(8,3,k)];K[1]=Math.max(K[1],hgt(K[0],K[2])+1.8);if(t>2.9&&t<3.6)K[1]+=Math.sin(t*60)*.05*(3.6-t);}
+  else if(NT){const k=t/7;K=[x+lerp(52,30,k),lerp(4.5,7.5,k),lerp(-17,-26,k),x+lerp(6,-4,k),lerp(7,6.4,k),3];K[1]=Math.max(K[1],hgt(K[0],K[2])+1.8);}
+  else if(t<3.7){const k=ss(t/3.7);K=[lerp(80,72,k),lerp(20,8,k),lerp(-58,-37,k),lerp(-34,30,k),lerp(4,5.5,k),lerp(14,3,k)];}
   else{const v=t-3.7,k=ss(v/4.2);K=[x+lerp(34,-2,k),lerp(3.4,13,k)+Math.sin(t*9)*.05,lerp(-19,-50,k),x+lerp(2,-34,k),lerp(4.8,6.4,k),lerp(3,14,k)];K[1]=Math.max(K[1],hgt(K[0],K[2])+1.7);f={blur:.045*(1-k*.6),cx:.4,cy:.5};}
   for(let i=0;i<N;i++){const [a,b,c,d]=pr[i];PP[i*3]=K[0]+(((a*70-t*(9+d*8))%70+70)%70)-35;PP[i*3+1]=Math.max(.2,K[1]-7+b*b*20+Math.sin(t*2+d*9)*.4);PP[i*3+2]=K[2]+2+c*44;}pg.attributes.position.needsUpdate=true;
   w.shoot(t,K,[K[0]*.5+K[3]*.5,0,10],[],f);}};}
