@@ -1,9 +1,4 @@
 {
- "2026-12-18": [
-  "futbolchi",
-  "globus",
-  "globus_poytaxt"
- ],
  "2026-12-19": [
   "globus",
   "globus_poytaxt",
@@ -64,5 +59,8 @@
  ],
  "2026-12-31": [
   "globus_poytaxt"
+ ],
+ "2027-01-01": [
+  "globus"
  ]
 }
