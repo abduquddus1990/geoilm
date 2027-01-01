@@ -1,0 +1,17 @@
+{
+ "voice_id": "xYNr7ASOv9x4zO9QtMy8",
+ "voice_name": "Akmal",
+ "model": "eleven_v4",
+ "stability": 0.0,
+ "language": "uz",
+ "lines": [
+  "[mysterious] Bir amerikalik Sovet Ittifoqi uchun BESH YUZ yigirma bitta zavod loyihalagan. Ismini eshitganmisiz?",
+  "[curious] Albert Kan. Uni Fordning me‘mori deyishardi.",
+  "[serious] Bir ming to‘qqiz yuz yigirma to‘qqizinchi yil, may. Moskva undan bor-yo‘g‘i BITTA traktor zavodi so‘raydi.",
+  "[dramatic tone] Besh oy o‘tib, Amerika birjasi QULAYDI. Kan esa Moskvada butun boshli byuro ochadi.",
+  "[excited] Uch yilda to‘rt mingdan ortiq mutaxassis o‘rgatildi. Zavodlar Kiyevdan Yakutskkacha yetdi!",
+  "[whispers] Keyin esa... jimlik. [pause] Uning nomi deyarli tilga olinmay qoldi.",
+  "[curious] Nega? Bir versiya bor: kapitalist yordamini tan olish noqulay edi.",
+  "[warm] Siz bu ismni oldin eshitganmidingiz? [excited] Izohda yozing!"
+ ]
+}
