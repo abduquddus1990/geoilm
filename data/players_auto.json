@@ -205,38 +205,6 @@
    ]
   },
   {
-   "id": "wd_Q26517",
-   "name": "Luiz Suarez",
-   "nat": "UY",
-   "clubs": [
-    [
-     "UY",
-     "Club Nacional de Football",
-     "2005–2006"
-    ],
-    [
-     "ES",
-     "Atlético Madrid",
-     "2020–2022"
-    ],
-    [
-     "UY",
-     "Club Nacional de Football",
-     "2022"
-    ],
-    [
-     "BR",
-     "Grêmio FBPA",
-     "2023"
-    ],
-    [
-     "US",
-     "Inter Miami",
-     "2024–"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q483837",
    "name": "Luka Modrić",
    "nat": "HR",
@@ -265,6 +233,38 @@
      "IT",
      "Milan",
      "2025–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q26517",
+   "name": "Luiz Suarez",
+   "nat": "UY",
+   "clubs": [
+    [
+     "UY",
+     "Club Nacional de Football",
+     "2005–2006"
+    ],
+    [
+     "ES",
+     "Atlético Madrid",
+     "2020–2022"
+    ],
+    [
+     "UY",
+     "Club Nacional de Football",
+     "2022"
+    ],
+    [
+     "BR",
+     "Grêmio FBPA",
+     "2023"
+    ],
+    [
+     "US",
+     "Inter Miami",
+     "2024–"
     ]
    ]
   },
@@ -469,8 +469,8 @@
    "clubs": [
     [
      "BR",
-     "São Paulo",
-     "2001–2003"
+     "Clube de Regatas do Flamengo",
+     "1999–2003"
     ],
     [
      "IT",
@@ -576,43 +576,6 @@
    ]
   },
   {
-   "id": "wd_Q42731",
-   "name": "Fernando Torres",
-   "nat": "ES",
-   "clubs": [
-    [
-     "ES",
-     "Atlético Madrid",
-     "1995–2007"
-    ],
-    [
-     "IT",
-     "Milan",
-     "2014–2015"
-    ],
-    [
-     "ES",
-     "Atlético Madrid",
-     "2015–2016"
-    ],
-    [
-     "IT",
-     "Milan",
-     "2015–2016"
-    ],
-    [
-     "ES",
-     "Atlético Madrid",
-     "2016–2018"
-    ],
-    [
-     "JP",
-     "Sagan Tosu",
-     "2018–2019"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q48892",
    "name": "Didier Drogba",
    "nat": "CI",
@@ -646,63 +609,6 @@
      "US",
      "Phoenix Rising",
      "2017–2018"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q129700",
-   "name": "Mario Balotelli",
-   "nat": "IT",
-   "clubs": [
-    [
-     "IT",
-     "Inter",
-     "2007–2010"
-    ],
-    [
-     "IT",
-     "Milan",
-     "2013–2016"
-    ],
-    [
-     "FR",
-     "OGC Nice",
-     "2016–2019"
-    ],
-    [
-     "FR",
-     "Olympique de Marseille",
-     "2019"
-    ],
-    [
-     "IT",
-     "Brescia Calcio",
-     "2019–2020"
-    ],
-    [
-     "IT",
-     "Monza",
-     "2020–2021"
-    ],
-    [
-     "TR",
-     "Adana Demirspor",
-     "2021–2022"
-    ],
-    [
-     "CH",
-     "Sion",
-     "2022–2023"
-    ],
-    [
-     "TR",
-     "Adana Demirspor",
-     "2023–2024"
-    ],
-    [
-     "IT",
-     "Genoa CFC",
-     "2024–2025"
     ]
    ]
   },
@@ -764,49 +670,86 @@
    ]
   },
   {
-   "id": "wd_Q1255625",
-   "name": "Samuel Eto'o",
-   "nat": "CM",
+   "id": "wd_Q42731",
+   "name": "Fernando Torres",
+   "nat": "ES",
    "clubs": [
     [
      "ES",
-     "CD Leganés",
-     "1997–1998"
-    ],
-    [
-     "ES",
-     "Real Madrid Club de Fútbol",
-     "1997–2000"
-    ],
-    [
-     "ES",
-     "RCD Espanyol de Barcelona",
-     "1999"
-    ],
-    [
-     "ES",
-     "RCD Mallorca",
-     "2000–2004"
+     "Atlético Madrid",
+     "1995–2007"
     ],
     [
      "IT",
-     "Inter",
-     "2009–2011"
+     "Milan",
+     "2014–2016"
     ],
     [
-     "TR",
-     "Antalyaspor",
+     "ES",
+     "Atlético Madrid",
      "2015–2018"
     ],
     [
-     "TR",
-     "Konyaspor",
-     "2018"
+     "JP",
+     "Sagan Tosu",
+     "2018–2019"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q129700",
+   "name": "Mario Balotelli",
+   "nat": "IT",
+   "clubs": [
+    [
+     "IT",
+     "Inter",
+     "2007–2010"
     ],
     [
-     "QA",
-     "Qatar",
-     "2018–2019"
+     "IT",
+     "Milan",
+     "2013–2016"
+    ],
+    [
+     "FR",
+     "OGC Nice",
+     "2016–2019"
+    ],
+    [
+     "FR",
+     "Olympique de Marseille",
+     "2019"
+    ],
+    [
+     "IT",
+     "Brescia Calcio",
+     "2019–2020"
+    ],
+    [
+     "IT",
+     "Monza",
+     "2020–2021"
+    ],
+    [
+     "TR",
+     "Adana Demirspor",
+     "2021–2022"
+    ],
+    [
+     "CH",
+     "Sion",
+     "2022–2023"
+    ],
+    [
+     "TR",
+     "Adana Demirspor",
+     "2023–2024"
+    ],
+    [
+     "IT",
+     "Genoa CFC",
+     "2024–2025"
     ]
    ]
   },
@@ -854,6 +797,48 @@
      "PL",
      "Górnik Zabrze",
      "2021–2026"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q1255625",
+   "name": "Samuel Eto'o",
+   "nat": "CM",
+   "clubs": [
+    [
+     "ES",
+     "CD Leganés",
+     "1997–1998"
+    ],
+    [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "1997–2000"
+    ],
+    [
+     "ES",
+     "RCD Espanyol de Barcelona",
+     "1999"
+    ],
+    [
+     "ES",
+     "RCD Mallorca",
+     "2000–2004"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2009–2011"
+    ],
+    [
+     "TR",
+     "Antalyaspor",
+     "2015–2018"
+    ],
+    [
+     "TR",
+     "Konyaspor",
+     "2018"
     ]
    ]
   },
@@ -1090,6 +1075,72 @@
    ]
   },
   {
+   "id": "wd_Q167790",
+   "name": "Edinson Kavani",
+   "nat": "UY",
+   "clubs": [
+    [
+     "IT",
+     "Napoli",
+     "2010–2013"
+    ],
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2013–2020"
+    ],
+    [
+     "ES",
+     "Valencia",
+     "2022–2023"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q131234",
+   "name": "Toni Kroos",
+   "nat": "DE",
+   "clubs": [
+    [
+     "DE",
+     "Bayern Munich",
+     "2007–2014"
+    ],
+    [
+     "DE",
+     "Bayer 04 Leverkusen",
+     "2009–2010"
+    ],
+    [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "2014–2024"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q17499",
+   "name": "Cesc Fàbregas",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "CE Mataró",
+     "1995–1997"
+    ],
+    [
+     "MC",
+     "Monaco",
+     "2019–2022"
+    ],
+    [
+     "IT",
+     "Como 1907",
+     "2022–2023"
+    ]
+   ]
+  },
+  {
    "id": "wd_Q43926",
    "name": "Andrea Pirlo",
    "nat": "IT",
@@ -1196,65 +1247,6 @@
    ]
   },
   {
-   "id": "wd_Q167790",
-   "name": "Edinson Kavani",
-   "nat": "UY",
-   "clubs": [
-    [
-     "IT",
-     "Napoli",
-     "2010–2013"
-    ],
-    [
-     "FR",
-     "Paris Saint-Germain",
-     "2013–2020"
-    ],
-    [
-     "ES",
-     "Valencia",
-     "2022–2023"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q172720",
-   "name": "Dani Alves",
-   "nat": "BR",
-   "clubs": [
-    [
-     "BR",
-     "Esporte Clube Bahia",
-     "2001–2002"
-    ],
-    [
-     "ES",
-     "Sevilla",
-     "2002–2008"
-    ],
-    [
-     "IT",
-     "Juventus",
-     "2016–2017"
-    ],
-    [
-     "FR",
-     "Paris Saint-Germain",
-     "2017–2019"
-    ],
-    [
-     "BR",
-     "São Paulo",
-     "2019–2021"
-    ],
-    [
-     "MX",
-     "Pumas UNAM",
-     "2022–2023"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q251683",
    "name": "Angel di Maria",
    "nat": "AR",
@@ -1297,45 +1289,38 @@
    ]
   },
   {
-   "id": "wd_Q131234",
-   "name": "Toni Kroos",
-   "nat": "DE",
+   "id": "wd_Q172720",
+   "name": "Dani Alves",
+   "nat": "BR",
    "clubs": [
     [
-     "DE",
-     "Bayern Munich",
-     "2007–2014"
-    ],
-    [
-     "DE",
-     "Bayer 04 Leverkusen",
-     "2009–2010"
+     "BR",
+     "Esporte Clube Bahia",
+     "2001–2002"
     ],
     [
      "ES",
-     "Real Madrid Club de Fútbol",
-     "2014–2024"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q17499",
-   "name": "Cesc Fàbregas",
-   "nat": "ES",
-   "clubs": [
-    [
-     "ES",
-     "CE Mataró",
-     "1995–1997"
-    ],
-    [
-     "MC",
-     "Monaco",
-     "2019–2022"
+     "Sevilla",
+     "2002–2008"
     ],
     [
      "IT",
-     "Como 1907",
+     "Juventus",
+     "2016–2017"
+    ],
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2017–2019"
+    ],
+    [
+     "BR",
+     "São Paulo",
+     "2019–2021"
+    ],
+    [
+     "MX",
+     "Pumas UNAM",
      "2022–2023"
     ]
    ]
@@ -1358,7 +1343,7 @@
     [
      "US",
      "Los Angeles",
-     "2024–"
+     "2024–2026"
     ]
    ]
   },
@@ -1471,6 +1456,28 @@
    ]
   },
   {
+   "id": "wd_Q439722",
+   "name": "Son Heung-min",
+   "nat": "KR",
+   "clubs": [
+    [
+     "DE",
+     "Hamburger SV",
+     "2010–2013"
+    ],
+    [
+     "DE",
+     "Bayer 04 Leverkusen",
+     "2013–2015"
+    ],
+    [
+     "US",
+     "Los Angeles",
+     "2025–"
+    ]
+   ]
+  },
+  {
    "id": "wd_Q616664",
    "name": "Casemiro",
    "nat": "BR",
@@ -1518,7 +1525,9 @@
      "2022–"
     ]
    ]
-  },
+  }
+ ],
+ "o‘rtacha": [
   {
    "id": "wd_Q151260",
    "name": "Jérôme Boateng",
@@ -1582,28 +1591,26 @@
      "2023–2025"
     ]
    ]
-  }
- ],
- "o‘rtacha": [
+  },
   {
-   "id": "wd_Q439722",
-   "name": "Son Heung-min",
-   "nat": "KR",
+   "id": "wd_Q8338725",
+   "name": "Riyad Mahrez",
+   "nat": "DZ",
    "clubs": [
     [
-     "DE",
-     "Hamburger SV",
-     "2010–2013"
+     "FR",
+     "Le Havre AC",
+     "2011–2013"
     ],
     [
-     "DE",
-     "Bayer 04 Leverkusen",
-     "2013–2015"
+     "SA",
+     "Al Ahli",
+     "2023–2026"
     ],
     [
-     "US",
-     "Los Angeles",
-     "2025–"
+     "QA",
+     "Al-Shamal Sports Club",
+     "2026–"
     ]
    ]
   },
@@ -1662,24 +1669,56 @@
    ]
   },
   {
-   "id": "wd_Q8338725",
-   "name": "Riyad Mahrez",
-   "nat": "DZ",
+   "id": "wd_Q184277",
+   "name": "Gnégnéri Yaya Touré",
+   "nat": "CI",
    "clubs": [
     [
-     "FR",
-     "Le Havre AC",
-     "2011–2013"
+     "CI",
+     "ASEC Mimosas",
+     "2000–2001"
     ],
     [
-     "SA",
-     "Al Ahli",
-     "2023–2026"
+     "BE",
+     "K.S.K. Beveren",
+     "2001–2003"
     ],
     [
-     "QA",
-     "Al-Shamal Sports Club",
-     "2026–"
+     "MC",
+     "Monaco",
+     "2006–2007"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q161069",
+   "name": "David Silva",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "Valencia CF Mestalla",
+     "2003–2004"
+    ],
+    [
+     "ES",
+     "SD Eibar",
+     "2004–2005"
+    ],
+    [
+     "ES",
+     "Valencia",
+     "2004–2010"
+    ],
+    [
+     "ES",
+     "Celta de Vigo",
+     "2005–2006"
+    ],
+    [
+     "ES",
+     "Real Sociedad",
+     "2020–2023"
     ]
    ]
   },
@@ -1770,28 +1809,6 @@
    ]
   },
   {
-   "id": "wd_Q184277",
-   "name": "Gnégnéri Yaya Touré",
-   "nat": "CI",
-   "clubs": [
-    [
-     "CI",
-     "ASEC Mimosas",
-     "2000–2001"
-    ],
-    [
-     "BE",
-     "K.S.K. Beveren",
-     "2001–2003"
-    ],
-    [
-     "MC",
-     "Monaco",
-     "2006–2007"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q187171",
    "name": "Mario Mandžukić",
    "nat": "HR",
@@ -1840,38 +1857,6 @@
      "IT",
      "Milan",
      "2021"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q161069",
-   "name": "David Silva",
-   "nat": "ES",
-   "clubs": [
-    [
-     "ES",
-     "Valencia CF Mestalla",
-     "2003–2004"
-    ],
-    [
-     "ES",
-     "SD Eibar",
-     "2004–2005"
-    ],
-    [
-     "ES",
-     "Valencia",
-     "2004–2010"
-    ],
-    [
-     "ES",
-     "Celta de Vigo",
-     "2005–2006"
-    ],
-    [
-     "ES",
-     "Real Sociedad",
-     "2020–2023"
     ]
    ]
   },
@@ -1940,33 +1925,6 @@
    ]
   },
   {
-   "id": "wd_Q485697",
-   "name": "Pepe Képler",
-   "nat": "PT",
-   "clubs": [
-    [
-     "PT",
-     "Porto",
-     "2004–2007"
-    ],
-    [
-     "ES",
-     "Real Madrid Club de Fútbol",
-     "2007–2017"
-    ],
-    [
-     "TR",
-     "Beşiktaş J.K.",
-     "2017–2019"
-    ],
-    [
-     "PT",
-     "Porto",
-     "2019–2024"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q483846",
    "name": "Gonzalo Higuaín",
    "nat": "AR",
@@ -2000,6 +1958,55 @@
      "US",
      "Inter Miami",
      "2020–2022"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q485697",
+   "name": "Pepe Képler",
+   "nat": "PT",
+   "clubs": [
+    [
+     "PT",
+     "Porto",
+     "2004–2007"
+    ],
+    [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "2007–2017"
+    ],
+    [
+     "TR",
+     "Beşiktaş J.K.",
+     "2017–2019"
+    ],
+    [
+     "PT",
+     "Porto",
+     "2019–2024"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q20994118",
+   "name": "Rodri (futbolchi, 1996)",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "CF Rayo Majadahonda",
+     "2006–2007"
+    ],
+    [
+     "ES",
+     "Villarreal",
+     "2015–2018"
+    ],
+    [
+     "ES",
+     "Atlético Madrid",
+     "2018–2019"
     ]
    ]
   },
@@ -2281,28 +2288,6 @@
    ]
   },
   {
-   "id": "wd_Q20994118",
-   "name": "Rodri (futbolchi, 1996)",
-   "nat": "ES",
-   "clubs": [
-    [
-     "ES",
-     "CF Rayo Majadahonda",
-     "2006–2007"
-    ],
-    [
-     "ES",
-     "Villarreal",
-     "2015–2018"
-    ],
-    [
-     "ES",
-     "Atlético Madrid",
-     "2018–2019"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q168740",
    "name": "Juan Manuel Mata García",
    "nat": "ES",
@@ -2331,38 +2316,6 @@
      "AU",
      "Melbourne Victory",
      "2025–2026"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q196219",
-   "name": "Genrix Mxitaryan",
-   "nat": "AM",
-   "clubs": [
-    [
-     "AM",
-     "Pyunik",
-     "2006–2009"
-    ],
-    [
-     "UA",
-     "Shakhtar Donetsk",
-     "2010–2013"
-    ],
-    [
-     "DE",
-     "Borussia Dortmund",
-     "2013–2016"
-    ],
-    [
-     "IT",
-     "Roma",
-     "2019–2022"
-    ],
-    [
-     "IT",
-     "Inter",
-     "2022–"
     ]
    ]
   },
@@ -2419,7 +2372,39 @@
     [
      "CA",
      "CF Montréal",
-     "2026–"
+     "2026"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q196219",
+   "name": "Genrix Mxitaryan",
+   "nat": "AM",
+   "clubs": [
+    [
+     "AM",
+     "Pyunik",
+     "2006–2009"
+    ],
+    [
+     "UA",
+     "Shakhtar Donetsk",
+     "2010–2013"
+    ],
+    [
+     "DE",
+     "Borussia Dortmund",
+     "2013–2016"
+    ],
+    [
+     "IT",
+     "Roma",
+     "2019–2022"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2022–"
     ]
    ]
   },
@@ -2499,6 +2484,38 @@
      "FR",
      "Paris Saint-Germain",
      "2021–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q487459",
+   "name": "Arda Turan",
+   "nat": "TR",
+   "clubs": [
+    [
+     "TR",
+     "Galatasaray S.K.",
+     "2004–2011"
+    ],
+    [
+     "TR",
+     "Manisaspor",
+     "2006"
+    ],
+    [
+     "ES",
+     "Atlético Madrid",
+     "2011–2015"
+    ],
+    [
+     "TR",
+     "İstanbul Başakşehir F.K.",
+     "2018–2020"
+    ],
+    [
+     "TR",
+     "Galatasaray S.K.",
+     "2020–2022"
     ]
    ]
   },
@@ -2681,6 +2698,48 @@
    ]
   },
   {
+   "id": "wd_Q969423",
+   "name": "Keylor Navas",
+   "nat": "CR",
+   "clubs": [
+    [
+     "CR",
+     "Deportivo Saprissa",
+     "2005–2010"
+    ],
+    [
+     "ES",
+     "Albacete Balompié",
+     "2010–2012"
+    ],
+    [
+     "ES",
+     "Levante UD",
+     "2011–2014"
+    ],
+    [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "2014–2019"
+    ],
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2019–2024"
+    ],
+    [
+     "AR",
+     "Newell's Old Boys",
+     "2025"
+    ],
+    [
+     "MX",
+     "Pumas UNAM",
+     "2025–"
+    ]
+   ]
+  },
+  {
    "id": "wd_Q161054",
    "name": "Ivan Perišić",
    "nat": "HR",
@@ -2728,6 +2787,43 @@
    ]
   },
   {
+   "id": "wd_Q252190",
+   "name": "Xherdan Shaqiri",
+   "nat": "CH",
+   "clubs": [
+    [
+     "CH",
+     "Basel",
+     "2007–2012"
+    ],
+    [
+     "DE",
+     "Bayern Munich",
+     "2012–2015"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2015"
+    ],
+    [
+     "FR",
+     "Olympique Lyonnais",
+     "2021–2022"
+    ],
+    [
+     "US",
+     "Chicago Fire",
+     "2022–2024"
+    ],
+    [
+     "CH",
+     "Basel",
+     "2024–"
+    ]
+   ]
+  },
+  {
    "id": "wd_Q602525",
    "name": "Roberto Firmino",
    "nat": "BR",
@@ -2755,82 +2851,8 @@
    ]
   },
   {
-   "id": "wd_Q969423",
-   "name": "Keylor Navas",
-   "nat": "CR",
-   "clubs": [
-    [
-     "CR",
-     "Deportivo Saprissa",
-     "2005–2010"
-    ],
-    [
-     "ES",
-     "Albacete Balompié",
-     "2010–2012"
-    ],
-    [
-     "ES",
-     "Levante UD",
-     "2011–2014"
-    ],
-    [
-     "ES",
-     "Real Madrid Club de Fútbol",
-     "2014–2019"
-    ],
-    [
-     "FR",
-     "Paris Saint-Germain",
-     "2019–2024"
-    ],
-    [
-     "AR",
-     "Newell's Old Boys",
-     "2025"
-    ],
-    [
-     "MX",
-     "Pumas UNAM",
-     "2025–"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q487459",
-   "name": "Arda Turan",
-   "nat": "TR",
-   "clubs": [
-    [
-     "TR",
-     "Galatasaray S.K.",
-     "2004–2011"
-    ],
-    [
-     "TR",
-     "Manisaspor",
-     "2006"
-    ],
-    [
-     "ES",
-     "Atlético Madrid",
-     "2011–2015"
-    ],
-    [
-     "TR",
-     "İstanbul Başakşehir F.K.",
-     "2018–2020"
-    ],
-    [
-     "TR",
-     "Galatasaray S.K.",
-     "2020–2022"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q45766",
-   "name": "Mario Gómez",
+   "name": "Mario Gomez",
    "nat": "DE",
    "clubs": [
     [
@@ -2866,6 +2888,33 @@
    ]
   },
   {
+   "id": "wd_Q185572",
+   "name": "Mikel Arteta",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "Antiguoko",
+     "1991–1997"
+    ],
+    [
+     "ES",
+     "Barcelona Atlètic",
+     "1999–2000"
+    ],
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2000–2002"
+    ],
+    [
+     "ES",
+     "Real Sociedad",
+     "2004–2005"
+    ]
+   ]
+  },
+  {
    "id": "wd_Q208050",
    "name": "Leonardo Bonucci",
    "nat": "IT",
@@ -2877,12 +2926,12 @@
     ],
     [
      "IT",
-     "Pisa",
+     "Genoa CFC",
      "2009"
     ],
     [
      "IT",
-     "Genoa CFC",
+     "Pisa",
      "2009"
     ],
     [
@@ -2914,43 +2963,6 @@
      "TR",
      "Fenerbahçe Istanbul",
      "2024"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q252190",
-   "name": "Xherdan Shaqiri",
-   "nat": "CH",
-   "clubs": [
-    [
-     "CH",
-     "Basel",
-     "2007–2012"
-    ],
-    [
-     "DE",
-     "Bayern Munich",
-     "2012–2015"
-    ],
-    [
-     "IT",
-     "Inter",
-     "2015"
-    ],
-    [
-     "FR",
-     "Olympique Lyonnais",
-     "2021–2022"
-    ],
-    [
-     "US",
-     "Chicago Fire",
-     "2022–2024"
-    ],
-    [
-     "CH",
-     "Basel",
-     "2024–"
     ]
    ]
   },
@@ -3046,6 +3058,11 @@
    "nat": "ES",
    "clubs": [
     [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "2010–2014"
+    ],
+    [
      "IT",
      "Juventus",
      "2014–2016"
@@ -3083,16 +3100,11 @@
     [
      "IT",
      "Como 1907",
-     "2025–2026"
+     "2025"
     ],
     [
      "ES",
      "CD Leganés",
-     "2026"
-    ],
-    [
-     "IT",
-     "Como 1907",
      "2026–"
     ]
    ]
@@ -3120,33 +3132,6 @@
    ]
   },
   {
-   "id": "wd_Q185572",
-   "name": "Mikel Arteta",
-   "nat": "ES",
-   "clubs": [
-    [
-     "ES",
-     "Antiguoko",
-     "1991–1997"
-    ],
-    [
-     "ES",
-     "Barcelona Atlètic",
-     "1999–2000"
-    ],
-    [
-     "FR",
-     "Paris Saint-Germain",
-     "2000–2002"
-    ],
-    [
-     "ES",
-     "Real Sociedad",
-     "2004–2005"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q127452",
    "name": "Dani Carvajal",
    "nat": "ES",
@@ -3165,6 +3150,33 @@
      "ES",
      "Getafe",
      "2026–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q294951",
+   "name": "Christian Eriksen",
+   "nat": "DK",
+   "clubs": [
+    [
+     "DK",
+     "Middelfart Boldklub",
+     "1995–2005"
+    ],
+    [
+     "DK",
+     "Odense Boldklub",
+     "2005–2008"
+    ],
+    [
+     "IT",
+     "Inter",
+     "2020–2021"
+    ],
+    [
+     "DE",
+     "VfL Wolfsburg",
+     "2025–2026"
     ]
    ]
   },
@@ -3200,6 +3212,30 @@
     ]
    ]
   },
+  {
+   "id": "wd_Q44297797",
+   "name": "Ferran Torres",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "Valencia CF Mestalla",
+     "2016–2017"
+    ],
+    [
+     "ES",
+     "Valencia",
+     "2017–2020"
+    ],
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2026–"
+    ]
+   ]
+  }
+ ],
+ "qiyin": [
   {
    "id": "wd_Q1939",
    "name": "Nicolas Anelka",
@@ -3357,9 +3393,7 @@
      "2026–"
     ]
    ]
-  }
- ],
- "qiyin": [
+  },
   {
    "id": "wd_Q1916",
    "name": "Patrice Evra",
@@ -3394,33 +3428,6 @@
      "FR",
      "Olympique de Marseille",
      "2017"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q294951",
-   "name": "Christian Eriksen",
-   "nat": "DK",
-   "clubs": [
-    [
-     "DK",
-     "Middelfart Boldklub",
-     "1995–2005"
-    ],
-    [
-     "DK",
-     "Odense Boldklub",
-     "2005–2008"
-    ],
-    [
-     "IT",
-     "Inter",
-     "2020–2021"
-    ],
-    [
-     "DE",
-     "VfL Wolfsburg",
-     "2025–2026"
     ]
    ]
   },
@@ -3600,24 +3607,24 @@
    ]
   },
   {
-   "id": "wd_Q44297797",
-   "name": "Ferran Torres",
-   "nat": "ES",
+   "id": "wd_Q161089",
+   "name": "İlkay Gündoğan",
+   "nat": "DE",
    "clubs": [
     [
-     "ES",
-     "Valencia CF Mestalla",
-     "2016–2017"
+     "DE",
+     "1. FC Nürnberg",
+     "2009–2011"
     ],
     [
-     "ES",
-     "Valencia",
-     "2017–2020"
+     "DE",
+     "Borussia Dortmund",
+     "2011–2016"
     ],
     [
-     "FR",
-     "Paris Saint-Germain",
-     "2026–"
+     "TR",
+     "Galatasaray S.K.",
+     "2025–"
     ]
    ]
   },
@@ -3645,28 +3652,6 @@
      "DE",
      "Eintracht Frankfurt",
      "2014–2024"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q166984",
-   "name": "Mikel John Obi",
-   "nat": "NG",
-   "clubs": [
-    [
-     "NO",
-     "Lyn 1896",
-     "2004–2006"
-    ],
-    [
-     "TR",
-     "Trabzonspor",
-     "2019–2020"
-    ],
-    [
-     "KW",
-     "Kuwait",
-     "2021"
     ]
    ]
   },
@@ -3704,6 +3689,48 @@
      "JP",
      "Tokyo",
      "2021–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q61780902",
+   "name": "Khvicha Kvaratskhelia",
+   "nat": "GE",
+   "clubs": [
+    [
+     "GE",
+     "Dinamo Tbilisi",
+     "2017–2018"
+    ],
+    [
+     "GE",
+     "Rustavi",
+     "2018–2019"
+    ],
+    [
+     "RU",
+     "Lokomotiv Moscow",
+     "2019"
+    ],
+    [
+     "RU",
+     "Rubin Kazan",
+     "2019–2022"
+    ],
+    [
+     "GE",
+     "Dinamo Batumi",
+     "2022"
+    ],
+    [
+     "IT",
+     "Napoli",
+     "2022–2025"
+    ],
+    [
+     "FR",
+     "Paris Saint-Germain",
+     "2025–"
     ]
    ]
   },
@@ -3878,6 +3905,65 @@
    ]
   },
   {
+   "id": "wd_Q19509544",
+   "name": "Q19509544",
+   "nat": "UY",
+   "clubs": [
+    [
+     "UY",
+     "Club Atlético Peñarol",
+     "2015–2016"
+    ],
+    [
+     "ES",
+     "Deportivo de A Coruña",
+     "2017–2018"
+    ],
+    [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "2018–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q80892",
+   "name": "Isco",
+   "nat": "ES",
+   "clubs": [
+    [
+     "ES",
+     "Valencia CF Mestalla",
+     "2009–2011"
+    ],
+    [
+     "ES",
+     "Valencia",
+     "2010–2011"
+    ],
+    [
+     "ES",
+     "Málaga",
+     "2011–2013"
+    ],
+    [
+     "ES",
+     "Real Madrid Club de Fútbol",
+     "2013–2022"
+    ],
+    [
+     "ES",
+     "Sevilla",
+     "2022"
+    ],
+    [
+     "ES",
+     "Real Betis Balompié",
+     "2023–"
+    ]
+   ]
+  },
+  {
    "id": "wd_Q96755",
    "name": "Antonio Rüdiger",
    "nat": "DE",
@@ -3900,66 +3986,24 @@
    ]
   },
   {
-   "id": "wd_Q161089",
-   "name": "İlkay Gündoğan",
-   "nat": "DE",
+   "id": "wd_Q166984",
+   "name": "Mikel John Obi",
+   "nat": "NG",
    "clubs": [
     [
-     "DE",
-     "1. FC Nürnberg",
-     "2009–2011"
-    ],
-    [
-     "DE",
-     "Borussia Dortmund",
-     "2011–2016"
+     "NO",
+     "Lyn 1896",
+     "2004–2006"
     ],
     [
      "TR",
-     "Galatasaray S.K.",
-     "2025–"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q61780902",
-   "name": "Khvicha Kvaratskhelia",
-   "nat": "GE",
-   "clubs": [
-    [
-     "GE",
-     "Dinamo Tbilisi",
-     "2017–2018"
+     "Trabzonspor",
+     "2019–2020"
     ],
     [
-     "GE",
-     "Rustavi",
-     "2018–2019"
-    ],
-    [
-     "RU",
-     "Lokomotiv Moscow",
-     "2019"
-    ],
-    [
-     "RU",
-     "Rubin Kazan",
-     "2019–2022"
-    ],
-    [
-     "GE",
-     "Dinamo Batumi",
-     "2022"
-    ],
-    [
-     "IT",
-     "Napoli",
-     "2022–2025"
-    ],
-    [
-     "FR",
-     "Paris Saint-Germain",
-     "2025–"
+     "KW",
+     "Kuwait",
+     "2021"
     ]
    ]
   },
@@ -4017,6 +4061,28 @@
      "JP",
      "Júbilo Iwata",
      "2026–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q694014",
+   "name": "Shkodran Mustafi",
+   "nat": "DE",
+   "clubs": [
+    [
+     "ES",
+     "Valencia",
+     "2014–2016"
+    ],
+    [
+     "DE",
+     "Schalke 04",
+     "2021"
+    ],
+    [
+     "ES",
+     "Levante UD",
+     "2021–2023"
     ]
    ]
   },
@@ -4081,104 +4147,6 @@
      "DE",
      "VfB Stuttgart",
      "2019–2023"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q19509544",
-   "name": "Q19509544",
-   "nat": "UY",
-   "clubs": [
-    [
-     "UY",
-     "Club Atlético Peñarol",
-     "2015–2016"
-    ],
-    [
-     "ES",
-     "Deportivo de A Coruña",
-     "2017–2018"
-    ],
-    [
-     "ES",
-     "Real Madrid Club de Fútbol",
-     "2018–"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q1920",
-   "name": "Samir Nasri",
-   "nat": "FR",
-   "clubs": [
-    [
-     "FR",
-     "Olympique de Marseille",
-     "2004–2008"
-    ],
-    [
-     "ES",
-     "Sevilla",
-     "2016–2017"
-    ],
-    [
-     "TR",
-     "Antalyaspor",
-     "2017–2018"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q20469",
-   "name": "Alan Dzagoev",
-   "nat": "RU",
-   "clubs": [
-    [
-     "RU",
-     "Krylia Sovetov Samara",
-     "2006–2007"
-    ],
-    [
-     "RU",
-     "PFC CSKA Moscow",
-     "2008–2022"
-    ],
-    [
-     "RU",
-     "Rubin Kazan",
-     "2022–2023"
-    ],
-    [
-     "GR",
-     "P.A.S. Lamia 1964",
-     "2023"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q181921",
-   "name": "Branislav Ivanović",
-   "nat": "RS",
-   "clubs": [
-    [
-     "RS",
-     "Srem",
-     "2002–2003"
-    ],
-    [
-     "RS",
-     "OFK Beograd",
-     "2003–2006"
-    ],
-    [
-     "RU",
-     "Lokomotiv Moscow",
-     "2006–2008"
-    ],
-    [
-     "RU",
-     "Zenit Saint Petersburg",
-     "2017–2020"
     ]
    ]
   },
@@ -4273,12 +4241,12 @@
     ],
     [
      "RU",
-     "Sokol Saratov",
+     "Energiya Volzhsky",
      "1996"
     ],
     [
      "RU",
-     "Energiya Volzhsky",
+     "Sokol Saratov",
      "1996"
     ],
     [
@@ -4519,33 +4487,6 @@
    ]
   },
   {
-   "id": "wd_Q1085244",
-   "name": "Anzur Ismoilov",
-   "nat": "UZ",
-   "clubs": [
-    [
-     "UZ",
-     "Dinamo Samarqand",
-     "2001–2002"
-    ],
-    [
-     "UZ",
-     "Traktor Tashkent",
-     "2002–2003"
-    ],
-    [
-     "UZ",
-     "Pakhtakor Tashkent",
-     "2003–2009"
-    ],
-    [
-     "UZ",
-     "Dinamo Samarqand",
-     "2006"
-    ]
-   ]
-  },
-  {
    "id": "wd_Q16235461",
    "name": "Jamshid Iskanderov",
    "nat": "UZ",
@@ -4579,6 +4520,33 @@
      "UZ",
      "Neftchi Fergana",
      "2025–"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q1085244",
+   "name": "Anzur Ismoilov",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "UZ",
+     "Dinamo Samarqand",
+     "2001–2002"
+    ],
+    [
+     "UZ",
+     "Traktor Tashkent",
+     "2002–2003"
+    ],
+    [
+     "UZ",
+     "Pakhtakor Tashkent",
+     "2003–2009"
+    ],
+    [
+     "UZ",
+     "Dinamo Samarqand",
+     "2006"
     ]
    ]
   },
@@ -4719,13 +4687,13 @@
      "2012"
     ],
     [
-     "UZ",
-     "Lokomotiv Tashkent",
+     "RU",
+     "Orenburg",
      "2013"
     ],
     [
-     "RU",
-     "Orenburg",
+     "UZ",
+     "Lokomotiv Tashkent",
      "2013"
     ],
     [
@@ -4759,6 +4727,120 @@
      "AZ",
      "Neftchi Baku PFC",
      "2010–2014"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q640222",
+   "name": "Ulugʻbek Baqoyev",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "UZ",
+     "Buxoro",
+     "2003"
+    ],
+    [
+     "UZ",
+     "Andijan",
+     "2003"
+    ],
+    [
+     "KZ",
+     "Tobol",
+     "2004–2007"
+    ],
+    [
+     "UZ",
+     "Dinamo Samarqand",
+     "2009"
+    ],
+    [
+     "KZ",
+     "Tobol",
+     "2010"
+    ],
+    [
+     "AE",
+     "Dubai CSC",
+     "2011"
+    ],
+    [
+     "KZ",
+     "Zhetysu",
+     "2011"
+    ],
+    [
+     "KZ",
+     "Irtysh Pavlodar",
+     "2012–2014"
+    ],
+    [
+     "UZ",
+     "Buxoro",
+     "2014"
+    ],
+    [
+     "UZ",
+     "Navbahor Namangan",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "id": "wd_Q1764932",
+   "name": "Vladimir Shishelov",
+   "nat": "UZ",
+   "clubs": [
+    [
+     "UZ",
+     "Pakhtakor Tashkent",
+     "2004"
+    ],
+    [
+     "RU",
+     "Khimki",
+     "2005"
+    ],
+    [
+     "RU",
+     "Oryol",
+     "2006"
+    ],
+    [
+     "RU",
+     "Ural Yekaterinburg",
+     "2008–2009"
+    ],
+    [
+     "RU",
+     "Zhemchuzhina-Sochi",
+     "2010–2011"
+    ],
+    [
+     "RU",
+     "Fakel Voronezh",
+     "2011"
+    ],
+    [
+     "UZ",
+     "Andijan",
+     "2012"
+    ],
+    [
+     "UZ",
+     "Nasaf Qarshi",
+     "2012"
+    ],
+    [
+     "RU",
+     "Metallurg-Kuzbass Novokuznetsk",
+     "2013–2014"
+    ],
+    [
+     "UZ",
+     "PFK Qizilqum",
+     "2014"
     ]
    ]
   },
@@ -4820,116 +4902,76 @@
    ]
   },
   {
-   "id": "wd_Q640222",
-   "name": "Ulugʻbek Baqoyev",
+   "id": "wd_Q128133456",
+   "name": "Sherzod Esanov",
    "nat": "UZ",
    "clubs": [
     [
-     "RU",
-     "Neftekhimik Nizhnekamsk",
-     "2003"
+     "UZ",
+     "Chigatoy",
+     "2021"
     ],
     [
      "UZ",
      "Andijan",
-     "2003"
-    ],
-    [
-     "KZ",
-     "Tobol",
-     "2004–2007"
+     "2022–2024"
     ],
     [
      "UZ",
-     "Dinamo Samarqand",
-     "2009"
+     "Olympic Tashkent",
+     "2023"
     ],
     [
-     "KZ",
-     "Tobol",
-     "2010"
+     "RU",
+     "Akron Tolyatti",
+     "2024–2025"
     ],
     [
-     "KZ",
-     "Zhetysu",
-     "2011"
-    ],
-    [
-     "AE",
-     "Dubai CSC",
-     "2011"
-    ],
-    [
-     "KZ",
-     "Irtysh Pavlodar",
-     "2012–2014"
+     "BY",
+     "Dynamo Brest",
+     "2025"
     ],
     [
      "UZ",
      "Buxoro",
-     "2014"
-    ],
-    [
-     "UZ",
-     "Navbahor Namangan",
-     "2015"
+     "2026–"
     ]
    ]
   },
   {
-   "id": "wd_Q1764932",
-   "name": "Vladimir Shishelov",
+   "id": "wd_Q1321419",
+   "name": "Vagiz Galiulin",
    "nat": "UZ",
    "clubs": [
     [
      "UZ",
-     "Pakhtakor Tashkent",
+     "Andijan",
      "2004"
     ],
     [
-     "RU",
-     "Khimki",
+     "UZ",
+     "Buxoro",
      "2005"
     ],
     [
-     "RU",
-     "Oryol",
+     "UZ",
+     "Traktor Tashkent",
      "2006"
     ],
     [
      "RU",
-     "Ural Yekaterinburg",
-     "2008–2009"
+     "Rubin Kazan",
+     "2006–2014"
     ],
     [
      "RU",
-     "Zhemchuzhina-Sochi",
-     "2010–2011"
-    ],
-    [
-     "RU",
-     "Fakel Voronezh",
-     "2011"
-    ],
-    [
-     "UZ",
-     "Nasaf Qarshi",
-     "2012"
-    ],
-    [
-     "UZ",
-     "Andijan",
+     "Neftekhimik Nizhnekamsk",
      "2012"
     ],
     [
      "RU",
-     "Metallurg-Kuzbass Novokuznetsk",
-     "2013–2014"
-    ],
-    [
-     "UZ",
-     "PFK Qizilqum",
-     "2014"
+     "FC Ufa",
+     "2014–2016"
     ]
    ]
   },
@@ -4967,43 +5009,6 @@
      "UZ",
      "Lokomotiv Tashkent",
      "2009"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q128133456",
-   "name": "Sherzod Esanov",
-   "nat": "UZ",
-   "clubs": [
-    [
-     "UZ",
-     "Chigatoy",
-     "2021"
-    ],
-    [
-     "UZ",
-     "Andijan",
-     "2022–2024"
-    ],
-    [
-     "UZ",
-     "Olympic Tashkent",
-     "2023"
-    ],
-    [
-     "RU",
-     "Akron Tolyatti",
-     "2024–2025"
-    ],
-    [
-     "BY",
-     "Dynamo Brest",
-     "2025"
-    ],
-    [
-     "UZ",
-     "Buxoro",
-     "2026–"
     ]
    ]
   },
@@ -5061,65 +5066,6 @@
      "AE",
      "Al-Shaab CSC",
      "2016–"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q6084423",
-   "name": "Islom Toʻxtaxoʻjayev",
-   "nat": "UZ",
-   "clubs": [
-    [
-     "AZ",
-     "Neftchi Baku PFC",
-     "2009–2011"
-    ],
-    [
-     "UZ",
-     "Neftchi Fergana",
-     "2009–2012"
-    ],
-    [
-     "UZ",
-     "Lokomotiv Tashkent",
-     "2012–"
-    ]
-   ]
-  },
-  {
-   "id": "wd_Q1321419",
-   "name": "Vagiz Galiulin",
-   "nat": "UZ",
-   "clubs": [
-    [
-     "UZ",
-     "Andijan",
-     "2004"
-    ],
-    [
-     "UZ",
-     "Buxoro",
-     "2005"
-    ],
-    [
-     "UZ",
-     "Traktor Tashkent",
-     "2006"
-    ],
-    [
-     "RU",
-     "Rubin Kazan",
-     "2006–2014"
-    ],
-    [
-     "RU",
-     "Neftekhimik Nizhnekamsk",
-     "2012"
-    ],
-    [
-     "RU",
-     "FC Ufa",
-     "2014–2016"
     ]
    ]
   }
